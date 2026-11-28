@@ -1,0 +1,16 @@
+{
+  "slug": "stress-dysentery-fix",
+  "name": "Stress Dysentery Fix (PROJECT Z)",
+  "game": "7-days-to-die",
+  "description": "For PROJECT Z 3.4.2: stops Moderate and Severe Stress from giving you dysentery every few seconds in a fight (it looked like bleeding gave dysentery). Food and water dysentery and every other stress effect are unchanged. Server-side: players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "stress-dysentery-fix-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

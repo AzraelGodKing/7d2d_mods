@@ -13,6 +13,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
+| [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
 | [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.13.3 |
@@ -171,6 +172,23 @@ and they share the business glass upgrade, so hitting one with a hammer turns it
 - The bulletproof stained plates are also in the forge's Bulletproof Glass Block shape menu, so you can craft them directly.
 - Only the stained panels change. Plain business and industrial glass still upgrade to wood as in vanilla.
 - Change the costs in `Config/recipes.xml`, and the upgrade item in `Config/blocks.xml`.
+
+**Changelog**
+- 1.0.0: first version.
+
+---
+## Stress Dysentery Fix
+
+**Server only (XML), for PROJECT Z 3.4.2; players install nothing.** Without PROJECT Z it does nothing.
+
+PROJECT Z's Stress meter drops every time a zombie or animal hits you. At **Moderate Stress** the
+buff rolls a 1% chance to give you dysentery every second, and at **Severe Stress** 2% every
+second (about a 45% chance per minute at Moderate). In a fight you bleed and catch dysentery at
+the same time, so it looks like bleeding gives dysentery.
+
+- Removes only those two dysentery rolls (`buffStressModerate` / `buffStressSevere` in `Config/buffs.xml`).
+- Every other stress effect stays (damage, loot stage, food and water use, weapon sway), and so does dysentery from food and water.
+- **Keep the folder name `ZZ_AzraelStressDysenteryFix`.** Mods load in folder-name order, and this one has to load after `Project Z 3.4.2`.
 
 **Changelog**
 - 1.0.0: first version.
