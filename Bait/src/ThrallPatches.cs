@@ -59,6 +59,7 @@ public static class ThrallDamagePatch
         // catches any that were already on.
         if (victimThrall && attacker == null && _damageSource.BuffClass != null && _damageSource.damageType != EnumDamageTypes.Suicide)
         {
+            if (BaitConfig.ThrallsImmuneToDebuffs && ThrallHarmfulBuffPatch.IsDebuff(__instance, _damageSource.BuffClass, -1)) { __result = -1; return false; }
             BuffValue bv = null;
             try { bv = __instance.Buffs != null ? __instance.Buffs.GetBuff(_damageSource.BuffClass.Name) : null; } catch { }
             if (bv != null && !ThrallHarmfulBuffPatch.MayHarm(__instance, _damageSource.BuffClass, bv.InstigatorId, bv.InstigatorPos)) { __result = -1; return false; }
@@ -202,12 +203,49 @@ public static class ThrallHarmfulBuffPatch
             var bc = BuffManager.GetBuff(_name);
             if (bc == null) return true;
             int instigator = _fromElectrical ? -1 : _instigatorId;   // electrical buffs carry the block's id here instead
+            if (BaitConfig.ThrallsImmuneToDebuffs && IsDebuff(e, bc, _fromElectrical ? -2 : instigator))
+            {
+                if (BaitConfig.Debug) Log.Out("[Bait] refused " + _name + " on thrall #" + e.entityId);
+                __result = EntityBuffs.BuffStatus.FailedImmune;
+                return false;
+            }
             if (MayHarm(e, bc, instigator, _instigatorPos) && !(_fromElectrical && BaitConfig.TrapsSpareThralls && bc.DamageType != EnumDamageTypes.None))
                 return true;
             __result = EntityBuffs.BuffStatus.FailedFriendlyFire;
             return false;
         }
         catch (Exception ex) { Log.Warning("[Bait] buff patch: " + ex); return true; }
+    }
+
+    // A negative status effect, for ThrallsImmuneToDebuffs: it does damage, its name has one of DebuffWords, or another
+    // creature, player or block put it on (that is how hits add stun, broken limbs, slows and so on). The creature's own
+    // buffs (boss auras, infernal looks, AI states) are kept unless their name marks them, and so are Bait's own.
+    // instigatorId: -1 none, -2 a block (electric), otherwise an entity id.
+    public static bool IsDebuff(EntityAlive thrall, BuffClass bc, int instigatorId)
+    {
+        if (bc == null || bc.Name == null) return false;
+        string n = bc.Name;
+        if (n.StartsWith("azrael", StringComparison.OrdinalIgnoreCase) || BaitConfig.DebuffAllow.Contains(n)) return false;
+        if (bc.DamageType != EnumDamageTypes.None && bc.DamageType != EnumDamageTypes.Suicide) return true;
+        string low = n.ToLowerInvariant();
+        foreach (string w in BaitConfig.DebuffWords) if (w.Length > 0 && low.Contains(w)) return true;
+        if (instigatorId == -2) return true;
+        return instigatorId >= 0 && thrall != null && instigatorId != thrall.entityId;
+    }
+
+    // Strips negative effects a thrall already has (one it was tamed with, or one added before this check existed).
+    public static void StripDebuffs(EntityAlive e)
+    {
+        if (!BaitConfig.ThrallsImmuneToDebuffs || e == null || e.Buffs == null || e.Buffs.ActiveBuffs == null) return;
+        List<string> drop = null;
+        foreach (var bv in e.Buffs.ActiveBuffs)
+        {
+            if (bv == null || bv.BuffClass == null || bv.Remove) continue;
+            if (IsDebuff(e, bv.BuffClass, bv.InstigatorId)) (drop ?? (drop = new List<string>())).Add(bv.BuffClass.Name);
+        }
+        if (drop == null) return;
+        foreach (string n in drop) e.Buffs.RemoveBuff(n);
+        // cvars the removed buffs left behind (bleed counters and so on) are cleaned up by the buffs' own onSelfBuffRemove
     }
 
     public static bool IsBleed(BuffClass bc)
