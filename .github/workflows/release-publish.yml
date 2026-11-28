@@ -43,6 +43,7 @@ on:
           - craftable-signs
           - stained-glass
           - no-ding-sound
+          - stress-dysentery-fix
           - storage-backpack
           - turret-claim-guard
           - drag-spread

@@ -1,0 +1,12 @@
+<configs>
+	<!--
+		PROJECT Z 3.4.2 (Z_Stress module) gives buffStressModerate and buffStressSevere an
+		onSelfBuffUpdate roll that adds buffDysenteryCatchDrink: 1% per second at Moderate,
+		2% per second at Severe. Taking hits from zombies and animals lowers stress, so players
+		catch dysentery mid-fight and it looks like bleeding causes it.
+		This removes only those two rolls. Without PROJECT Z the xpaths match nothing (harmless).
+		The folder must load after "Project Z 3.4.2", hence the ZZ_ prefix.
+	-->
+	<remove xpath="/buffs/buff[@name='buffStressModerate']//triggered_effect[@action='AddBuff'][@buff='buffDysenteryCatchDrink']" />
+	<remove xpath="/buffs/buff[@name='buffStressSevere']//triggered_effect[@action='AddBuff'][@buff='buffDysenteryCatchDrink']" />
+</configs>

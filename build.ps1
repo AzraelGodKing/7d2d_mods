@@ -43,6 +43,8 @@ $mods = @(
     @{ Dir = 'CraftableSigns';     Name = 'AzraelCraftableSigns' },
     @{ Dir = 'StainedGlass';       Name = 'AzraelStainedGlass' },
     @{ Dir = 'NoDingSound';        Name = 'AzraelNoDingSound' },
+    # ZZ_ prefix: must load after the "Project Z 3.4.2" folder it patches
+    @{ Dir = 'StressDysenteryFix'; Name = 'ZZ_AzraelStressDysenteryFix' },
     # Private = gitignored files (e.g. a copyrighted sound clip) kept OUT of the public zip.
     # If present, a second "-with-sound" zip is made and -Install uses that version.
     # Exclude = gitignored files kept out of EVERY zip (e.g. discord.txt holds a secret webhook URL).
