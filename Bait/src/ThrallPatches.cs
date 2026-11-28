@@ -146,6 +146,26 @@ public static class ThrallRemoteHitPatch
     }
 }
 
+// A zombie's melee hit on a player who is on a remote client never reaches DamageEntity on the server: the server
+// sends it to that player's client (NetPackageRangeCheckDamageEntity), which checks the range and applies the damage
+// itself. So the "a thrall never hurts a player" rule in ThrallDamagePatch has to be checked here as well, or a
+// thrall swinging at a zombie next to its owner hurts the owner on a dedicated server.
+[HarmonyPatch(typeof(EntityPlayer), nameof(EntityPlayer.ServerNetSendRangeCheckedDamage))]
+public static class ThrallRangeCheckedHitPatch
+{
+    static bool Prefix(EntityPlayer __instance, DamageSourceEntity _damageSource)
+    {
+        try
+        {
+            if (!Thralls.IsServer || Thralls.Live.Count == 0 || _damageSource == null) return true;
+            int attackerId = _damageSource.getEntityId();
+            if (!Thralls.IsThrall(attackerId)) return true;
+            return Thralls.ThrallMayHitPlayer(attackerId, __instance);
+        }
+        catch (Exception e) { Log.Warning("[Bait] range-checked hit patch: " + e); return true; }
+    }
+}
+
 // Thralls must not pick players or each other as targets, and taunted wild zombies stay off players while taunted.
 [HarmonyPatch(typeof(EntityAlive), "SetAttackTarget")]
 public static class ThrallTargetPatch
