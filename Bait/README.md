@@ -34,6 +34,10 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.13.2
+
+- Fix: thralls hurt their owner on dedicated servers. When a zombie swings at a player who is on another PC, the server does not apply the hit itself: it sends it to that player's game to check the range and apply it. That path skipped Bait's "a thrall never hurts a player" rule, so a thrall fighting a zombie next to you could hit you. Bait now drops those hits too (unless `/thrall pvp` allows them). Hosts playing on their own server were never affected, only players who join it.
+
 ## New in 1.13.1
 
 - The mod no longer hooks every Unity log to write `AzraelBaitTrace.log`, and no longer prints health, buffs and a stack trace to the server log on every thrall death. Death toasts still name the killing blow when `Kill` runs without `DamageEntity`.
