@@ -39,6 +39,7 @@ public static class BaitConfig
     public static bool TrapsSpareThralls = true;    // spikes, barbed wire, blade traps and electric fence shocks do not hurt thralls (or wear the trap down)
     public static bool BleedCanKillThralls = false; // false: bleeding (and other blood loss) stops at 1 HP on a thrall; only a real hit can finish it
     public static bool ThrallsImmuneToBleed = true;  // true: thralls never start bleeding at all
+    public static bool ThrallsImmuneToDebuffs = true; // true: no negative status effect goes on a thrall (bleeding, burning, poison, infection, stun, broken limbs, slows...)
     // (AutoStowInVehicle above: thralls go inactive while you ride a vehicle and come back when you get off)
     public static bool OwnerCanHurtThralls = false;
     // tether (daycare)
@@ -150,6 +151,18 @@ public static class BaitConfig
     {
         // empty: every creature can be tamed. Add class names with  Exclude=name1,name2  to protect some.
     };
+
+    // Words that mark a buff name as a negative status effect for ThrallsImmuneToDebuffs (DebuffWords=a,b,c replaces them).
+    // Any buff that does damage, or that someone else put on the thrall, also counts.
+    public static readonly List<string> DebuffWords = new List<string>
+    {
+        "bleed", "injury", "broken", "sprain", "laceration", "abrasion", "concuss", "stun", "knockdown", "stagger", "daze",
+        "cripple", "infect", "illness", "disease", "dysentery", "poison", "toxic", "venom", "burn", "shock", "electrocut",
+        "radiat", "slow", "snare", "fatigue", "drunk", "blind", "fear", "weaken", "sick", "frozen", "freez", "chill",
+        "hypotherm", "hypertherm", "debuff", "stress", "nausea", "wound"
+    };
+    // Buffs that are never stripped (DebuffAllow=a,b). Bait's own azrael* buffs are always kept.
+    public static readonly HashSet<string> DebuffAllow = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
     // Per-creature limits an admin set with "/thrall config cap.<class> <n>" (0 removes it).
     public static readonly Dictionary<string, int> Caps = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -286,6 +299,18 @@ public static class BaitConfig
                 {
                     Exclude.Clear();
                     foreach (string n in v.Split(',')) if (n.Trim().Length > 0) Exclude.Add(n.Trim());
+                    continue;
+                }
+                if (string.Equals(k, "DebuffWords", StringComparison.OrdinalIgnoreCase))
+                {
+                    DebuffWords.Clear();
+                    foreach (string n in v.Split(',')) if (n.Trim().Length > 0) DebuffWords.Add(n.Trim().ToLowerInvariant());
+                    continue;
+                }
+                if (string.Equals(k, "DebuffAllow", StringComparison.OrdinalIgnoreCase))
+                {
+                    DebuffAllow.Clear();
+                    foreach (string n in v.Split(',')) if (n.Trim().Length > 0) DebuffAllow.Add(n.Trim());
                     continue;
                 }
                 if (string.Equals(k, "BannedNames", StringComparison.OrdinalIgnoreCase))
