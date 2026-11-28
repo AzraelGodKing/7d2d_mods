@@ -38,8 +38,8 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 - Fix: thralls could bleed to death. Bleeding (and other damage over time like burning or poison) has no attacker, so it went around Bait's damage rules. The bleed from a hit Bait had blocked still landed, so your own bladed weapon, another player, another thrall or barbed wire could start a bleed that killed the thrall.
   - A harmful buff now only goes on a thrall when whoever caused it is allowed to hurt it (same rules as a hit: `OwnerCanHurtThralls`, `OthersCanHurtThralls`, PvP, duels, `TrapsSpareThralls`, grace and invulnerable mode).
-  - Bleeding from a wild zombie or animal still happens, but stops at 1 HP: only a real hit can finish a thrall (`BleedCanKillThralls=false`, the default).
-  - `ThrallsImmuneToBleed=true` stops thralls bleeding at all.
+  - Thralls are now immune to bleeding by default (`ThrallsImmuneToBleed=true`).
+  - With `ThrallsImmuneToBleed=false`, bleeding from a wild zombie or animal still happens but stops at 1 HP, so only a real hit can finish a thrall (`BleedCanKillThralls=false`, the default).
 
 ## New in 1.13.2
 
