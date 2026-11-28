@@ -140,6 +140,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "k9-death-sound",
+    "modDir": "K9DeathSound",
+    "zipName": "AzraelK9DeathSound",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "drag-spread",
     "modDir": "DragSpread",
     "zipName": "AzraelDragSpread",

@@ -47,6 +47,7 @@ on:
           - turret-claim-guard
           - drag-spread
           - repair-pad
+          - k9-death-sound
       create_github_release:
         description: "Create a versioned GitHub Release (tag Name-vVERSION, not marked latest)"
         required: true

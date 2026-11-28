@@ -21,7 +21,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.9.0 |
 | [Spawn Tuner](#spawn-tuner) | Code (Harmony) | Server only | 1.1.0 |
 | [Slot Lock Fix](#slot-lock-fix) | Code (Harmony) | Players only | 1.0.0 |
-| [K9 Death Sound](#k9-death-sound) | XML (+ optional own clip) | Server; players optional | 1.1.0 |
+| [K9 Death Sound](#k9-death-sound) | XML + Code (Harmony) | Server (sounds for everyone); players optional (own clip) | 1.1.0 |
 | [Storage Backpack](#storage-backpack) | Code (Harmony) + XML | Server only | 1.0.4 |
 | [Turret Claim Guard](#turret-claim-guard) | Code (Harmony) | Server only | 1.0.0 |
 | [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
@@ -866,12 +866,18 @@ needs nothing.
 
 ## K9 Death Sound
 
-Wolves, dire wolves, coyotes and zombie dogs honk a bicycle horn when they die, and make a random silly
-noise from the game when they're hurt. Install it on the server and everyone hears the horn. Players who
-also install it and drop `k9death.ogg` / `.wav` / `.mp3` in its folder hear their own clip instead
-(EAC off). `settings.txt` (each player's own copy): `Volume`, `MaxDistance`.
+Wolves, dire wolves, coyotes and zombie dogs honk a **bicycle horn** when they die, and make a random silly
+noise from the game when they're hurt.
 
-This folder is the built mod as shipped; its source isn't in this repository.
+- **Server:** install it and everyone hears the horn and the hurt noises. Players install nothing and can keep EAC on.
+- **Players (optional):** install it on your own PC (EAC off) and drop `k9death.ogg` / `.wav` / `.mp3` into the mod folder. You hear your clip instead of the horn. Other players still hear the horn.
+
+How it works: the death sound is set to `AzraelK9Death/bicycle_horn`. The game ignores the part before the `/`, so without the mod's code it plays `bicycle_horn`. With the code and a clip loaded, that sound is swapped for your clip at the animal's position. Change `bicycle_horn` in `Config/entityclasses.xml` to use a different vanilla sound. The hurt noises are a pool of the game's own silly clips in `Config/sounds.xml` (`azraelK9Silly`); add or remove `AudioClip` lines to change it.
+
+`settings.txt` (your PC): `Volume=1.0`, `MaxDistance=50`.
+
+Your clip is gitignored and never goes in the public zip.
 
 **Changelog**
-- 1.1.0: the version in this folder (earlier history wasn't recorded).
+- 1.1.0: hurt sounds, a random silly noise from the game each time one of them is hurt. Source now in this repository.
+- 1.0.0: first version.
