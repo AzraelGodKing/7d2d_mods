@@ -507,14 +507,15 @@ public static partial class Thralls
         }
     }
 
-    // Passive thralls drop any target they already have (the AI patch stops new fights).
+    // Strips negative effects (ThrallsImmuneToDebuffs). Passive thralls drop any target they already have (the AI patch stops new fights).
     static void Calm()
     {
         foreach (var lt in new List<LiveThrall>(Live.Values))
         {
-            if (lt.Mode < 2) continue;
             var e = W != null ? W.GetEntity(lt.EntityId) as EntityAlive : null;
             if (e == null || e.IsDead()) continue;
+            ThrallHarmfulBuffPatch.StripDebuffs(e);   // every thrall, twice a second
+            if (lt.Mode < 2) continue;
             if (lt.Mode == 3) { e.Stats.Health.Value = e.GetMaxHealth(); ClearAttackers(e); }   // invulnerable: also covers bleeding, poison and fire
             if (e.GetAttackTarget() != null) e.SetAttackTarget(null, 0);
             e.SetRevengeTarget(null);

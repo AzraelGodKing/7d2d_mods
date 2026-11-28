@@ -34,6 +34,14 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.14.0
+
+**Thralls are immune to negative status effects** (`ThrallsImmuneToDebuffs`, on by default). Bleeding, burning, poison, infection, stuns, knockdowns, broken or sprained limbs, slows, radiation, electric shocks and PROJECT Z's debuffs no longer go on a thrall, and any it already has (say, from before it was tamed) are taken off within half a second. Damage over time from a buff can't hurt a thrall either.
+- A buff counts as negative when it does damage, when its name has one of `DebuffWords` (bleed, injury, broken, stun, poison, burn, infect, slow, ... editable in `AzraelBait.cfg`), or when another creature, player or block put it on.
+- Kept: Bait's own `azrael*` buffs (perks, ward, whistle) and a creature's own buffs (boss auras, infernal or charged looks, AI states) unless their name marks them. `DebuffAllow=name1,name2` keeps any buff you name.
+- `ThrallsImmuneToDebuffs=false` goes back to 1.13.3 (bleed immunity with `ThrallsImmuneToBleed`, friendly effects blocked).
+- Being thrown back by a heavy hit is physics, not a status effect, so it still happens.
+
 ## New in 1.13.3
 
 - Fix: thralls could bleed to death. Bleeding (and other damage over time like burning or poison) has no attacker, so it went around Bait's damage rules. The bleed from a hit Bait had blocked still landed, so your own bladed weapon, another player, another thrall or barbed wire could start a bleed that killed the thrall.
