@@ -1,0 +1,16 @@
+{
+  "slug": "k9-death-sound",
+  "name": "K9 Death Sound",
+  "game": "7-days-to-die",
+  "description": "Wolves, dire wolves, coyotes and zombie dogs honk a bicycle horn when they die, and make a random silly noise from the game when they are hurt. Install it on the server and everyone hears it, players install nothing. Players who also install it (EAC off) and add k9death.ogg / .wav / .mp3 hear their own death clip instead.",
+  "version": "1.1.0",
+  "screenshots": [],
+  "download": {
+    "file": "k9-death-sound-1.1.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}
