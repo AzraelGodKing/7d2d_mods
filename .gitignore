@@ -36,6 +36,7 @@ BloodMoonSound/mod/night*.mp3
 BloodMoonSound/mod/survived*.ogg
 BloodMoonSound/mod/survived*.wav
 BloodMoonSound/mod/survived*.mp3
+K9DeathSound/mod/k9death.*
 
 # Discord webhook URL (secret). The repo ships discord.example.txt instead.
 BloodMoonSound/mod/discord.txt
