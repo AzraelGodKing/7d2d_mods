@@ -119,6 +119,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "stress-dysentery-fix",
+    "modDir": "StressDysenteryFix",
+    "zipName": "ZZ_AzraelStressDysenteryFix",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "storage-backpack",
     "modDir": "StorageBackpack",
     "zipName": "AzraelStorageBackpack",
