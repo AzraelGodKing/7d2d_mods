@@ -53,6 +53,17 @@ public static class ThrallDamagePatch
         // traps and damage blocks (spikes, barbed wire, blade traps, electric fence shocks) leave thralls alone
         if (victimThrall && BaitConfig.TrapsSpareThralls && IsTrapHit(_damageSource)) { __result = -1; return false; }
 
+        // damage over time (bleeding, burning, poison) has no attacker: it comes from a buff. The buff remembers who put
+        // it on, so a bleed started by someone who may not hurt the thrall (its owner, another player, another thrall,
+        // a trap) does no damage either. Buffs like that are mostly refused up front (ThrallHarmfulBuffPatch); this
+        // catches any that were already on.
+        if (victimThrall && attacker == null && _damageSource.BuffClass != null && _damageSource.damageType != EnumDamageTypes.Suicide)
+        {
+            BuffValue bv = null;
+            try { bv = __instance.Buffs != null ? __instance.Buffs.GetBuff(_damageSource.BuffClass.Name) : null; } catch { }
+            if (bv != null && !ThrallHarmfulBuffPatch.MayHarm(__instance, _damageSource.BuffClass, bv.InstigatorId, bv.InstigatorPos)) { __result = -1; return false; }
+        }
+
         // a thrall never hurts a player or another thrall (except a PvP foe, and the other thrall in a duel)
         if (attackerThrall && __instance is EntityPlayer && !Thralls.ThrallMayHitPlayer(attacker.entityId, (EntityPlayer)__instance)) { __result = -1; return false; }
         bool duel = attackerThrall && victimThrall && Thralls.InDuel(attacker.entityId, __instance.entityId);
@@ -81,6 +92,14 @@ public static class ThrallDamagePatch
                 _strength = (int)(_strength * (1f + BaitConfig.AnimalDamagePct / 100f) + 0.5f);
             if (victimThrall && BaitConfig.AnimalToughPct > 0f && IsAnimal(__instance))
                 _strength = Math.Max(1, (int)(_strength / (1f + BaitConfig.AnimalToughPct / 100f) + 0.5f));
+        }
+
+        // bleeding never lands the killing blow on a thrall (BleedCanKillThralls): it stops at 1 HP
+        if (victimThrall && !BaitConfig.BleedCanKillThralls && _damageSource.damageType == EnumDamageTypes.BloodLoss && _strength > 0)
+        {
+            int hp = __instance.Health;
+            if (hp <= 1) { __result = -1; return false; }
+            if (_strength >= hp) _strength = hp - 1;
         }
 
         if (duel) Thralls.DuelHit(attacker, __instance, ref _strength);
@@ -163,6 +182,61 @@ public static class ThrallRangeCheckedHitPatch
             return Thralls.ThrallMayHitPlayer(attackerId, __instance);
         }
         catch (Exception e) { Log.Warning("[Bait] range-checked hit patch: " + e); return true; }
+    }
+}
+
+// Harmful buffs (the ones that do damage: bleeding, burning, poison, infection) only go on a thrall when whoever put
+// them on is allowed to hurt it. A weapon's bleed is added as its own step after the hit, so the hit being blocked
+// (owner, other players, another thrall, a trap) did not stop the bleed, and the bleed alone could kill the thrall.
+// A client's hit adds the buff on its own copy and sends it here, which also goes through AddBuff.
+[HarmonyPatch(typeof(EntityBuffs), nameof(EntityBuffs.AddBuff), new[] { typeof(string), typeof(Vector3i), typeof(int), typeof(bool), typeof(bool), typeof(float) })]
+public static class ThrallHarmfulBuffPatch
+{
+    static bool Prefix(EntityBuffs __instance, string _name, Vector3i _instigatorPos, int _instigatorId, bool _fromElectrical, ref EntityBuffs.BuffStatus __result)
+    {
+        try
+        {
+            if (!Thralls.IsServer || Thralls.Live.Count == 0) return true;
+            var e = __instance.parent;
+            if (e == null || !Thralls.IsThrall(e.entityId)) return true;
+            var bc = BuffManager.GetBuff(_name);
+            if (bc == null) return true;
+            int instigator = _fromElectrical ? -1 : _instigatorId;   // electrical buffs carry the block's id here instead
+            if (MayHarm(e, bc, instigator, _instigatorPos) && !(_fromElectrical && BaitConfig.TrapsSpareThralls && bc.DamageType != EnumDamageTypes.None))
+                return true;
+            __result = EntityBuffs.BuffStatus.FailedFriendlyFire;
+            return false;
+        }
+        catch (Exception ex) { Log.Warning("[Bait] buff patch: " + ex); return true; }
+    }
+
+    public static bool IsBleed(BuffClass bc)
+    {
+        if (bc == null) return false;
+        if (bc.DamageType == EnumDamageTypes.BloodLoss) return true;
+        return bc.Name != null && bc.Name.StartsWith("buffInjuryBleeding", StringComparison.OrdinalIgnoreCase) && !bc.Name.EndsWith("Cooldown", StringComparison.OrdinalIgnoreCase);
+    }
+
+    // May this buff, put on by instigatorId (or a block at instigatorPos), hurt the thrall?
+    public static bool MayHarm(EntityAlive thrall, BuffClass bc, int instigatorId, Vector3i instigatorPos)
+    {
+        bool bleed = IsBleed(bc);
+        if (bc.DamageType == EnumDamageTypes.None && !bleed) return true;   // not a harmful buff
+        if (bc.DamageType == EnumDamageTypes.Suicide) return true;
+        if (bleed && BaitConfig.ThrallsImmuneToBleed) return false;
+        int id = thrall.entityId;
+        LiveThrall lt;
+        if (Thralls.Live.TryGetValue(id, out lt) && lt.Mode == 3) return false;   // invulnerable
+        if (Thralls.InGrace(id)) return false;
+        if (instigatorId == id) return true;
+        if (instigatorId == -1)
+            return !(BaitConfig.TrapsSpareThralls && instigatorPos != Vector3i.zero);   // a trap or other block
+        var world = thrall.world;
+        var src = world != null ? world.GetEntity(instigatorId) as EntityAlive : null;
+        if (src == null) return true;
+        if (src is EntityPlayer) return Thralls.PlayerMayHurt(id, src.entityId);
+        if (Thralls.IsThrall(src.entityId)) return Thralls.InDuel(src.entityId, id);
+        return true;   // a wild zombie or animal: a fair fight
     }
 }
 

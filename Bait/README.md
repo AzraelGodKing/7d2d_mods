@@ -34,6 +34,13 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.13.3
+
+- Fix: thralls could bleed to death. Bleeding (and other damage over time like burning or poison) has no attacker, so it went around Bait's damage rules. The bleed from a hit Bait had blocked still landed, so your own bladed weapon, another player, another thrall or barbed wire could start a bleed that killed the thrall.
+  - A harmful buff now only goes on a thrall when whoever caused it is allowed to hurt it (same rules as a hit: `OwnerCanHurtThralls`, `OthersCanHurtThralls`, PvP, duels, `TrapsSpareThralls`, grace and invulnerable mode).
+  - Bleeding from a wild zombie or animal still happens, but stops at 1 HP: only a real hit can finish a thrall (`BleedCanKillThralls=false`, the default).
+  - `ThrallsImmuneToBleed=true` stops thralls bleeding at all.
+
 ## New in 1.13.2
 
 - Fix: thralls hurt their owner on dedicated servers. When a zombie swings at a player who is on another PC, the server does not apply the hit itself: it sends it to that player's game to check the range and apply it. That path skipped Bait's "a thrall never hurts a player" rule, so a thrall fighting a zombie next to you could hit you. Bait now drops those hits too (unless `/thrall pvp` allows them). Hosts playing on their own server were never affected, only players who join it.
