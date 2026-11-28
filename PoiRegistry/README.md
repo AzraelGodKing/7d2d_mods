@@ -42,7 +42,7 @@ Never commit a real token. `settings.txt` in the repo has it blank.
 | `poi` | Summary and last push status |
 | `poi list [player]` | Claimed POIs, optionally one player's |
 | `poi here` | The POI you stand in (in game) |
-| `poi now` | Recompute and push right away |
+| `poi now` | Recompute and push right away, even while it is waiting after a failed push |
 | `poi reload` | Re-read `settings.txt` |
 | `poi map` | Upload the world map to the page again |
 | `poi find <text>` | Look a POI up by name and say why it is or isn't on the page |
@@ -71,3 +71,7 @@ with `ShowCoordinates=off` the positions and sizes are `null` and POI ids are ha
 
 Built and compiled against V3.4, never run on a server. First things to check: `poi` right after loading a
 world, a claim in a POI, a claim next to one, two players (allied and not), and an expired claim.
+
+## Changelog
+
+- 1.2.1: `poi now` pushes at once even while the mod is waiting (up to 10 minutes) after a failed push.

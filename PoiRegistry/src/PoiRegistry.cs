@@ -658,6 +658,9 @@ public static class PrRunner
             posting = false;
             Log.Warning(AzraelPoiRegistry.Tag + " A push never finished; trying again.");
         }
+        // poi now skips the wait after a failure (up to 10 minutes), so a fix on the page side can be tried at once.
+        // The page's own rate limit (MinPostGap) still applies.
+        if (force && !posting) nextPostAllowed = 0f;
         if (posting || now < nextPostAllowed || now - lastAttemptAt < MinPostGap) return;
         bool changed = snap.Signature != lastPostedSignature;
         bool heartbeat = now - lastPostAt >= PrConfig.HeartbeatMinutes * 60f;
@@ -745,7 +748,7 @@ public class ConsoleCmdPoiRegistry : ConsoleCmdAbstract
         return "poi              - summary and push status\n" +
                "poi list [name]  - POIs with an owner (optionally only a player's, part of the name works)\n" +
                "poi here         - the POI you are standing in (in game)\n" +
-               "poi now          - recompute and push now (the page allows one post per 5 seconds)\n" +
+               "poi now          - recompute and push now, even while waiting after a failed push\n" +
                "poi reload       - re-read settings.txt\n" +
                "poi map          - upload the world map (biomes.png, splat3.png) to the page again\n" +
                "poi find <text>  - look up a POI by name, and why it is or isn't on the page";
