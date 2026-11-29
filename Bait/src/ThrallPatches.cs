@@ -199,7 +199,18 @@ public static class ThrallHarmfulBuffPatch
         {
             if (!Thralls.IsServer || Thralls.Live.Count == 0) return true;
             var e = __instance.parent;
-            if (e == null || !Thralls.IsThrall(e.entityId)) return true;
+            if (e == null) return true;
+            // a player never gets a buff from a thrall that may not hit them (any path: hits, auras, explosions)
+            var pl = e as EntityPlayer;
+            if (pl != null)
+            {
+                if (_fromElectrical || !Thralls.IsThrall(_instigatorId) || Thralls.ThrallMayHitPlayer(_instigatorId, pl)) return true;
+                var pb = BuffManager.GetBuff(_name);
+                if (pb == null || (pb.Name != null && pb.Name.StartsWith("azrael", StringComparison.OrdinalIgnoreCase))) return true;
+                __result = EntityBuffs.BuffStatus.FailedFriendlyFire;
+                return false;
+            }
+            if (!Thralls.IsThrall(e.entityId)) return true;
             var bc = BuffManager.GetBuff(_name);
             if (bc == null) return true;
             int instigator = _fromElectrical ? -1 : _instigatorId;   // electrical buffs carry the block's id here instead
@@ -275,6 +286,26 @@ public static class ThrallHarmfulBuffPatch
         if (src is EntityPlayer) return Thralls.PlayerMayHurt(id, src.entityId);
         if (Thralls.IsThrall(src.entityId)) return Thralls.InDuel(src.entityId, id);
         return true;   // a wild zombie or animal: a fair fight
+    }
+}
+
+// The first check in a melee or ranged hit (ItemActionAttack.Hit) is victim.CanDamageEntity(attacker). Saying no there
+// stops the whole hit: no damage, and no on-hit effects. Those effects (broken or sprained limbs, stun, bleeding,
+// PROJECT Z injuries) run on the attacker as "onSelfAttackedOther" BEFORE the hit is sent to a remote player's game, so
+// dropping the hit later (ThrallRangeCheckedHitPatch) still let a thrall break its owner's arm and leg.
+[HarmonyPatch(typeof(Entity), nameof(Entity.CanDamageEntity))]
+public static class ThrallCanDamagePatch
+{
+    static void Postfix(Entity __instance, int _sourceEntityId, ref bool __result)
+    {
+        try
+        {
+            if (!__result || !Thralls.IsServer || Thralls.Live.Count == 0 || __instance == null || !Thralls.IsThrall(_sourceEntityId)) return;
+            var p = __instance as EntityPlayer;
+            if (p != null) { if (!Thralls.ThrallMayHitPlayer(_sourceEntityId, p)) __result = false; return; }
+            if (Thralls.IsThrall(__instance.entityId) && !Thralls.InDuel(_sourceEntityId, __instance.entityId)) __result = false;
+        }
+        catch { }
     }
 }
 

@@ -34,6 +34,10 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.14.1
+
+- Fix: a thrall could still hurt its owner. Seen live: a thrall broke its owner's arm and leg and took half their HP. When a creature hits a player who joined the server, the game runs the hit's effects (broken or sprained limbs, stun, bleeding, PROJECT Z injuries) on the server first and only then sends the damage to that player's game. 1.13.2 dropped the damage, but those effects had already landed. Bait now refuses the whole hit at the game's first check ("can this attacker damage this player?"), so a thrall's swing does nothing at all to a player it may not hit, wherever that player is playing. Any buff a thrall would put on such a player is refused as well. `/thrall pvp` still allows hits between PvP opponents.
+
 ## New in 1.14.0
 
 **Thralls are immune to negative status effects** (`ThrallsImmuneToDebuffs`, on by default). Bleeding, burning, poison, infection, stuns, knockdowns, broken or sprained limbs, slows, radiation, electric shocks and PROJECT Z's debuffs no longer go on a thrall, and any it already has (say, from before it was tamed) are taken off within half a second. Damage over time from a buff can't hurt a thrall either.
