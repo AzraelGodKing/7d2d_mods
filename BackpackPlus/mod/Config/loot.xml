@@ -1,0 +1,4 @@
+<configs>
+	<!-- Death backpack: room for the full 119 bag plus the toolbelt (8 x 18 = 144). -->
+	<set xpath="/lootcontainers/lootcontainer[@name='playerBackpack']/@size">8,18</set>
+</configs>

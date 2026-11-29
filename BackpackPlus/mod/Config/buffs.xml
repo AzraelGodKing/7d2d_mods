@@ -1,0 +1,11 @@
+<configs>
+	<!-- God mode: never encumbered. -->
+	<set xpath="/buffs/buff[@name='god']/effect_group/passive_effect[@name='CarryCapacity']/@value">119</set>
+	<!-- Steroids and the Twitch Pack Mule buff: no encumbrance while active (works whether the game adds or sets this value). -->
+	<set xpath="/buffs/buff[@name='buffDrugSteroids']/effect_group/passive_effect[@name='CarryCapacity']/@value">124</set>
+	<set xpath="/buffs/buff[@name='twitch_buffPackMule']/effect_group/passive_effect[@name='CarryCapacity']/@value">124</set>
+	<!-- Twitch Encumbered: about a third of the bag stays free. -->
+	<set xpath="/buffs/buff[@name='twitch_buffEncumbered']/effect_group/passive_effect[@name='CarryCapacity']/@value">37</set>
+	<!-- Slowdown per encumbered slot, scaled for 77 possible encumbered slots so a full bag feels like vanilla. -->
+	<set xpath="/buffs/buff[@name='buffEncumberedInv']/effect_group/triggered_effect[@cvar='$encumbranceEffect'][@operation='multiply']/@value">0.00603695</set>
+</configs>

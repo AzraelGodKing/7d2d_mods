@@ -14,6 +14,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
+| [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
 | [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.14.0 |
@@ -172,6 +173,25 @@ and they share the business glass upgrade, so hitting one with a hammer turns it
 - The bulletproof stained plates are also in the forge's Bulletproof Glass Block shape menu, so you can craft them directly.
 - Only the stained panels change. Plain business and industrial glass still upgrade to wood as in vanilla.
 - Change the costs in `Config/recipes.xml`, and the upgrade item in `Config/blocks.xml`.
+
+**Changelog**
+- 1.0.0: first version.
+
+---
+## Backpack Plus
+
+**Server only (XML); players install nothing.** Works with or without PROJECT Z 3.4.2.
+
+A bigger backpack that you can see all at once. Inspired by AuroraGiggleFairy's BackpackPlus 119 Slots, but every patch here is our own.
+
+- **119 slots**, shown as one 17 x 7 grid with **no scrolling**. The cells are 48 px, so the window (822 px) still fits next to the loot window.
+- The window keeps the 3.4 header buttons: category and text filters, lock mode, sort, and the two move buttons. It works with [Slot Lock Fix](#slot-lock-fix).
+- **Carry capacity:** 42 slots before you slow down. **Pack Mule** adds 15 / 30 / 45 / 61 / 77, so rank 5 covers the whole bag, and the perk text shows the new numbers. The slowdown per extra slot is scaled down so a full bag feels like vanilla.
+- God mode, Steroids, the Twitch Pack Mule buff, Fireman's Almanac (complete) and Night Stalker Thief Adrenaline still remove encumbrance completely. Twitch Encumbered leaves 37 slots free.
+- **Death backpack:** 8 x 18 (144 slots), so the full bag plus the toolbelt fits. The loot window gets enough cells to show all of it.
+- **PROJECT Z:** it replaces PROJECT Z's backpack window and sets the bag back from 60 to 119. PROJECT Z's backpack items still add slots, but the bag is capped at 119.
+- **Keep the folder name `ZZ_AzraelBackpackPlus`.** Mods load in folder-name order, and this one has to load after `Project Z 3.4.2`.
+- Remove AGF BackpackPlus (and the AGF temp fixes) first. Don't run both.
 
 **Changelog**
 - 1.0.0: first version.
