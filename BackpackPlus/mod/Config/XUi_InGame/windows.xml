@@ -1,0 +1,56 @@
+<configs>
+	<!--
+		Backpack Plus: the backpack window as one 17 x 7 grid (119 slots), no scrolling.
+		The existing windowBackpack (vanilla, or PROJECT Z's when it is loaded first) is replaced
+		by this one under the same name, so every window group that shows the backpack picks it up.
+		Header and buttons follow vanilla 3.4 (filters, lock mode, sort, move), so the game's own
+		controllers and Slot Lock Fix keep working.
+		Size: 17 cells x 48 px = 816 px wide, so it still fits beside an 8-column loot window.
+	-->
+	<remove xpath="/windows/window[@name='windowBackpack']" />
+
+	<append xpath="/windows">
+		<window name="windowBackpack" width="822" height="425" panel="Center" controller="BackpackWindow" cursor_area="true">
+			<rect name="header" height="43" depth="1">
+				<headerbg />
+				<sprite depth="3" name="windowIcon" style="icon32px" pivot="center" pos="21,-21" sprite="ui_game_symbol_backpack" />
+				<label depth="3" name="windowName" pos="42,-6" width="180" height="32" text="INVENTORY" text_key="xuiInventory" font_size="32" />
+				<button depth="3" name="btnClearInventory" sprite="ui_game_symbol_trash" tooltip_key="lblClearInventory" pos="600,-22" style="icon32px, press, hover" pivot="center" sound="[paging_click]" visible="{creativewindowopen}" defaultcolor="[iconColor]" hovercolor="[hoverColor]" selectedcolor="[selectedColor]" />
+				<label depth="2" pos="708,-8" width="80" height="28" text="{currencyamount}" justify="right" />
+				<sprite depth="4" name="costIcon" sprite="ui_game_symbol_coin" size="24,24" pos="793,-10" color="[white]" foregroundlayer="true" />
+			</rect>
+
+			<rect name="actions" pos="0,-46" height="40" controller="ContainerStandardControls">
+				<boxbg bordersprite="menu_empty2px" />
+				<rect name="filters" pos="2,0" width="600">
+					<iconbutton name="btnFilterCategory" sprite="server_filter" pos="20,${ -Round(parentinnerheight/2,0) }" width="30" height="30" selectable="true" tooltip_key="xuiInventoryFilterByCategory" />
+					<iconbutton name="btnFilterText" sprite="ui_game_symbol_search" pos="60,${ -Round(parentinnerheight/2,0) }" width="30" height="30" selectable="true" tooltip_key="xuiInventoryFilterByText" />
+					<grid name="categoryFiltersArea" pos="100,${ -Round(parentinnerheight/2,0) }" cols="10" rows="1" cell_width="34" repeat_content="true" controller="CategoryList" allow_key_paging="false" visible="{% filter_categories }">
+						<category_icon size="30" collider_scale="1" />
+					</grid>
+					<rect name="textSearchArea" pos="80,-5" width="250" height="30" visible="{% filter_text_selected }">
+						<textfield depth="5" width="${parentinnerwidth}" height="${parentinnerheight}" name="txtFilterText" focus_on_open="false" search_field="false" close_group_on_tab="true" clear_button="true" />
+					</rect>
+				</rect>
+				<rect pos="${parentinnerwidth-162},0" width="160" move_start_bottom_left="true">
+					<iconbutton depth="3" name="btnToggleLockMode" sprite="ui_game_symbol_lock" tooltip_key="xuiStashLockModeToggle" pos="20,-20" width="30" height="30" selectable="true" selected_blink="true" enabled="{% !filtering_active }" disabled_tooltip_key="xuiCanNotBeUsedWhileFiltering" />
+					<button depth="3" name="btnSort" sprite="ui_game_symbol_sort" tooltip_key="lblSortContainer" pos="60,-20" style="icon30px, press, hover" pivot="center" sound="[paging_click]" enabled="{% !filtering_active }" disabledcolor="[disabledColor]" disabled_tooltip_key="xuiCanNotBeUsedWhileFiltering" />
+					<button depth="3" name="btnMoveFillAndSmart" sprite="ui_game_symbol_store_similar_down" tooltip_key="lblStashFillAndSmart" pos="100,-20" style="icon30px, press, hover" pivot="center" sound="[paging_click]" enabled="{% lootingorvehiclestorage and !filtering_active }" disabledcolor="[disabledColor]" disabled_tooltip_key="{% !lootingorvehiclestorage ? 'xuiNoContainerOpen' : 'xuiCanNotBeUsedWhileFiltering' }" />
+					<button depth="3" name="btnMoveAll" sprite="ui_game_symbol_store_all_down" tooltip_key="lblStashAll" pos="140,-20" style="icon30px, press, hover" pivot="center" sound="[paging_click]" enabled="{% lootingorvehiclestorage and !filtering_active }" disabledcolor="[disabledColor]" disabled_tooltip_key="{% !lootingorvehiclestorage ? 'xuiNoContainerOpen' : 'xuiCanNotBeUsedWhileFiltering' }" />
+				</rect>
+			</rect>
+
+			<!-- 7 rows x 48 px + 6 px border = 342 px. No scrollview: every slot is on screen. -->
+			<rect name="content" height="342" depth="0" pos="0,-83" on_press="true" on_hover="true" snap="false" gamepad_selectable="false" controller="Backpack">
+				<sprite depth="20" name="sprBorder" pivot="topleft" type="sliced" fillcenter="false" sprite="menu_empty3px" color="[black]" globalopacitymod="0" ignoreparentpadding="true" />
+				<sprite depth="0" name="sprBackground" pivot="topleft" type="sliced" fillcenter="true" sprite="menu_empty" color="[darkGrey]" globalopacitymod="0" ignoreparentpadding="true" />
+				<grid depth="1" name="inventory" pos="3,-3" rows="7" cols="17" cell_width="48" cell_height="48" repeat_content="true">
+					<item_stack name="0" cell_size="48" />
+				</grid>
+			</rect>
+		</window>
+	</append>
+
+	<!-- Loot window: enough cells for the 8 x 18 death backpack (144). The game sets the shown columns and rows itself. -->
+	<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/scrollview/grid[@name='queue']/@rows">16</set>
+</configs>

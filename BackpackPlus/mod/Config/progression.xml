@@ -1,0 +1,8 @@
+<configs>
+	<!-- Pack Mule: total extra slots per rank, up to the full 119 bag (42 + 77). -->
+	<set xpath="/progression/perks/perk[@name='perkPackMule']/effect_group/passive_effect[@name='CarryCapacity']/@value">15,30,45,61,77</set>
+
+	<!-- Books that remove encumbrance entirely: cover the whole bag. -->
+	<set xpath="/progression/perks/book[@name='perkFiremansAlmanacComplete']/effect_group/passive_effect[@name='CarryCapacity']/@value">119</set>
+	<set xpath="/progression/perks/book[@name='perkNightStalkerThiefAdrenaline']/effect_group/passive_effect[@name='CarryCapacity']/@value">119</set>
+</configs>
