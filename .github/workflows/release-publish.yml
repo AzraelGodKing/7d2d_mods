@@ -44,6 +44,7 @@ on:
           - stained-glass
           - no-ding-sound
           - stress-dysentery-fix
+          - backpack-plus
           - storage-backpack
           - turret-claim-guard
           - drag-spread

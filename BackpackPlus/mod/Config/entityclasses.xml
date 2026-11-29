@@ -1,0 +1,15 @@
+<configs>
+	<!-- Backpack Plus: 119-slot bag. Loads after PROJECT Z (ZZ_ folder name), so these win there too. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@name='MaxBagSize']/@value">119</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/passive_effect[@name='BagSize']/@value">119</set>
+
+	<!-- Slots you can fill before you slow down, with no perks: 119 - 77 (max Pack Mule) = 42. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.carryCapacityBase'][@operation='set']/@value">42</set>
+
+	<!-- Numbers shown in the Pack Mule perk text ("Carry X more items"): the extra slots each rank adds. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL1'][@operation='set']/@value">15</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL2'][@operation='set']/@value">15</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL3'][@operation='set']/@value">15</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL4'][@operation='set']/@value">16</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL5'][@operation='set']/@value">16</set>
+</configs>

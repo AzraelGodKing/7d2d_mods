@@ -1,0 +1,16 @@
+{
+  "slug": "backpack-plus",
+  "name": "Backpack Plus",
+  "game": "7-days-to-die",
+  "description": "A 119-slot backpack shown as one 17x7 grid with no scrolling, with carry capacity, Pack Mule and encumbrance rebalanced to match, and a death backpack big enough for it all. Works with or without PROJECT Z. Server-side: players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "backpack-plus-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

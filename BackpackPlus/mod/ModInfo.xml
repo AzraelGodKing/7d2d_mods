@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="ZZ_AzraelBackpackPlus" />
+	<DisplayName value="Backpack Plus" />
+	<Description value="119-slot backpack shown as one 17x7 grid with no scrolling, with carry capacity, Pack Mule and encumbrance rebalanced to match. Works with or without PROJECT Z (keep the ZZ_ folder name so it loads after it). Inspired by AuroraGiggleFairy's BackpackPlus. Server-side: players install nothing." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>
