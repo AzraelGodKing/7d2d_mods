@@ -16,7 +16,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
-| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.14.0 |
+| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.14.1 |
 | [Gyro Safe](#gyro-safe) | Code (Harmony) | Server and players who fly | 1.0.0 |
 | [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server only | 1.2.0 |
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.9.0 |
@@ -501,6 +501,7 @@ Companion for tehAon's Drone Automation. Each player chooses items their Auto-Lo
 - **Limits:** turret bullets are credited to the turret's owner, so a stray bullet from the thrower's own turret can still hit a baited creature in its line of fire (the turret just won't aim at it). Hits from other players are not blocked (their client sends that damage to the server).
 - Tune the radius, time and eat ticks in `Config/items.xml`.
 - Taming, thralls and every `/thrall` command: see [Bait/README.md](Bait/README.md).
+- **1.14.1:** fix: thralls could still break their owner's limbs and hurt them. The on-hit effects ran before the hit was sent to a remote player, so Bait now refuses the whole hit at `CanDamageEntity`, and refuses any buff a thrall would put on a player it may not hit.
 - **1.14.0:** thralls are immune to negative status effects (bleeding, burning, poison, infection, stun, broken limbs, slows, PROJECT Z debuffs): `ThrallsImmuneToDebuffs` (default on), `DebuffWords`, `DebuffAllow`.
 - **1.13.3:** fix: thralls no longer bleed to death. Bleeds from someone who may not hurt the thrall (owner, other players, other thralls, traps) are refused, and thralls are immune to bleeding by default (`ThrallsImmuneToBleed`; with it off, wild bleeds stop at 1 HP, `BleedCanKillThralls`).
 - **1.13.2:** fix: thralls no longer hurt their owner (or any player) on a dedicated server. A zombie's melee hit on a remote player is applied by that player's client, so it went around the "thralls never hurt players" check.
