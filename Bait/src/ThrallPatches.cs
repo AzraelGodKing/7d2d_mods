@@ -466,6 +466,41 @@ public static class ThrallNoDigPatch
     }
 }
 
+// Thralls never damage blocks (ThrallsSpareBlocks). Dropping the dig and break-block AI is not enough: a swing at an
+// enemy that hits the wall behind it, a ranged zombie's spit or shot, and every other melee or projectile hit on a
+// block goes through ItemActionAttack.Hit. PROJECT Z hands do up to 7500 block damage, so those stray hits shred bases.
+// The hit on a block is skipped outright: lowering the damage is not enough, because Hit always does at least 1.
+[HarmonyPatch(typeof(ItemActionAttack), nameof(ItemActionAttack.Hit))]
+public static class ThrallNoBlockHitPatch
+{
+    static bool Prefix(WorldRayHitInfo hitInfo, int _attackerEntityId, int ownedEntityId)
+    {
+        try
+        {
+            if (!BaitConfig.ThrallsSpareBlocks || hitInfo == null || hitInfo.tag == null || Thralls.Live.Count == 0) return true;
+            if (!GameUtils.IsBlockOrTerrain(hitInfo.tag)) return true;
+            return !(Thralls.IsThrall(_attackerEntityId) || Thralls.IsThrall(ownedEntityId));
+        }
+        catch { return true; }
+    }
+}
+
+// Explosions a thrall sets off (PROJECT Z Demolition elites when their charge is hit, cops' death blast, explosive spit,
+// buff explosions) do no block damage. The blast still hurts entities, under the usual thrall damage rules.
+[HarmonyPatch(typeof(Explosion), nameof(Explosion.AttackBlocks))]
+public static class ThrallNoBlastBlocksPatch
+{
+    static bool Prefix(Explosion __instance, int _entityThatCausedExplosion)
+    {
+        try
+        {
+            if (!BaitConfig.ThrallsSpareBlocks || !Thralls.IsServer) return true;
+            return !(Thralls.IsOrWasThrall(_entityThatCausedExplosion) || Thralls.IsOrWasThrall(__instance.entityId));
+        }
+        catch { return true; }
+    }
+}
+
 // Motion sensors (what sets off dart traps and other powered traps) skip thralls like the turrets do.
 [HarmonyPatch(typeof(MotionSensorController), nameof(MotionSensorController.shouldIgnoreTarget))]
 public static class BaitMotionSensorIgnore

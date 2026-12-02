@@ -77,6 +77,8 @@ public static partial class Thralls
     // Such an entity must never be saved or restored, and a copy that still turns up is removed.
     static readonly HashSet<int> pastIds = new HashSet<int>();
     static bool idsDirty;
+    // A thrall, or one that just died or was put away (a dying Demolisher still explodes after it leaves the live list).
+    public static bool IsOrWasThrall(int entityId) { return entityId >= 0 && (Live.ContainsKey(entityId) || pastIds.Contains(entityId)); }
     public static bool NeverSave(int entityId) { return Live.ContainsKey(entityId) || pastIds.Contains(entityId); }
     public static bool OwnedBy(int thrallEntityId, int playerEntityId)
     {

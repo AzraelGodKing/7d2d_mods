@@ -37,6 +37,7 @@ public static class BaitConfig
     public static bool AutoStowInVehicle = true;
     public static bool DronesIgnoreSpikes = true;   // spikes and other damage blocks do not hurt drones
     public static bool TrapsSpareThralls = true;    // spikes, barbed wire, blade traps and electric fence shocks do not hurt thralls (or wear the trap down)
+    public static bool ThrallsSpareBlocks = true;   // true: thralls never damage blocks (swings, spit and other shots, explosions such as a Demolisher's)
     public static bool BleedCanKillThralls = false; // false: bleeding (and other blood loss) stops at 1 HP on a thrall; only a real hit can finish it
     public static bool ThrallsImmuneToBleed = true;  // true: thralls never start bleeding at all
     public static bool ThrallsImmuneToDebuffs = true; // true: no negative status effect goes on a thrall (bleeding, burning, poison, infection, stun, broken limbs, slows...)
