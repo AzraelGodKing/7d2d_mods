@@ -34,6 +34,15 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.14.2
+
+- Fix: thralls still damaged players' blocks, badly with PROJECT Z installed (its zombie hands do up to 7500 block damage, and its Demolition elites blow up with 6250-7500). Bait already took away a thrall's dig and break-block AI, but a swing at an enemy that lands on the wall behind it, a ranged zombie's spit or shot, and explosions all damage blocks by other routes. Now:
+  - A thrall's melee hits, spit and other shots do nothing to any block or terrain.
+  - An explosion a thrall sets off (a Demolisher's charge when it is hit, a cop's death blast, explosive spit, a buff explosion) does no block damage. It still hurts creatures under the usual thrall rules, so it never hurts players it may not hit.
+  - `ThrallsSpareBlocks=true` (the default) turns this on; set it to false to have thralls damage blocks again.
+- Fix: thralls set to aggressive didn't go for zombies on their own, only hit back when attacked. The game's target search only looks at the single closest creature, and next to a thrall that is nearly always another thrall, which Bait refuses as a target, so the search came up empty. Thralls now run their own search: the closest creature they can see that isn't a thrall, a player or a baited creature (defensive thralls still only take ones close to them or you, and sneak follow still holds them back).
+- Server only: players need nothing new.
+
 ## New in 1.14.1
 
 - Fix: a thrall could still hurt its owner. Seen live: a thrall broke its owner's arm and leg and took half their HP. When a creature hits a player who joined the server, the game runs the hit's effects (broken or sprained limbs, stun, bleeding, PROJECT Z injuries) on the server first and only then sends the damage to that player's game. 1.13.2 dropped the damage, but those effects had already landed. Bait now refuses the whole hit at the game's first check ("can this attacker damage this player?"), so a thrall's swing does nothing at all to a player it may not hit, wherever that player is playing. Any buff a thrall would put on such a player is refused as well. `/thrall pvp` still allows hits between PvP opponents.
