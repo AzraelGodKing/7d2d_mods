@@ -454,6 +454,7 @@ public static partial class Thralls
         string alpha;
         bool isAlpha = alphas.TryGetValue(z.entityId, out alpha);
         if (isAlpha && item != BaitCheck.FeastItem) { Notify(ownerId, "Only Feast Bait tames an Alpha. " + alpha + " ignores that meal."); return; }
+        if (!isAlpha && BaitConfig.BossesNeedFeast && item != BaitCheck.FeastItem && IsBoss(z)) { Notify(ownerId, "Only Feast Bait tames a boss. " + Pretty(cls) + " ignores that meal."); return; }
         Feed f;
         if (!feeds.TryGetValue(z.entityId, out f) || f.Key != key) { f = new Feed { Owner = ownerId, Key = key }; feeds[z.entityId] = f; }
         f.Owner = ownerId;

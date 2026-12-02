@@ -240,6 +240,29 @@ public static partial class Thralls
         return false;
     }
 
+    // ------------------------------------------------------------------ bosses need Feast Bait (like Alphas)
+    // A boss is a creature whose entity class tags or name say so: PROJECT Z uses boss, bossMajor, bigBoss, miniboss,
+    // smallboss, mediumBoss, hardBoss, ultraboss and boss<Name> tags.
+    static readonly Dictionary<int, bool> bossCache = new Dictionary<int, bool>();
+    public static bool IsBoss(EntityAlive z)
+    {
+        if (z == null) return false;
+        bool b;
+        if (bossCache.TryGetValue(z.entityClass, out b)) return b;
+        b = false;
+        try
+        {
+            string cls = ClassName(z) ?? "";
+            if (cls.IndexOf("boss", StringComparison.OrdinalIgnoreCase) >= 0) b = true;
+            EntityClass ec;
+            if (!b && EntityClass.list.TryGetValue(z.entityClass, out ec) && ec != null && ec.Properties != null && ec.Properties.Values.ContainsKey("Tags"))
+                b = ec.Properties.Values["Tags"].IndexOf("boss", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+        catch (Exception ex) { Dbg("boss check failed: " + ex.Message); }
+        bossCache[z.entityClass] = b;
+        return b;
+    }
+
     // ------------------------------------------------------------------ ticks
     static void Batch4Second(World world, float now) { FetchTick(world, now); }
     static void Batch4Slow() { HungerTick(); }

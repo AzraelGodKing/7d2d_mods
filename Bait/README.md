@@ -39,6 +39,7 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 - **Treats** (`/thrall treat <n|all> [damage|speed] [plain|rich|feast]`): one bait per thrall for a 2 minute buff. Damage: +15% plain, +30% Rich, +50% Feast. Speed: +15%, +25%, +40%. `TreatSeconds` sets the length (0 turns treats off).
 - **Loot fetch** (`/thrall fetch on|off`, off for each player until they turn it on): animal thralls following you pick up items lying within 12 m (`FetchRange`) and drop them at your feet. Bait, items a player dropped or threw, and items next to another player are left alone. `LootFetch=false` turns it off server-wide.
 - **Hunger** (server setting, off by default; admins: `/thrall config Hunger true`): a thrall needs a bait meal every 3 game days (`HungerDays`). A hungry thrall goes passive until fed and shows `[hungry]` in `/thrall list`; its own mode comes back once it eats. `/thrall feed <n|all>` costs 1 meal each, and a treat counts as a meal too. While hunger is off every thrall counts as fed, so turning it on never makes the whole roster hungry at once.
+- **Bosses need Feast Bait** (`BossesNeedFeast`, on): like Alphas, a boss only counts Feast Bait meals toward taming. A boss is any creature with `boss` in its entity tags or class name, which covers PROJECT Z's bosses (boss, bossMajor, bigBoss, miniboss, smallboss, mediumBoss, hardBoss, ultraboss, boss<Name>).
 - **Daily taming bonus** (`DailyTameBonus`, on): until you finish your first tame of the game day, your meals count double, so that tame takes half the bait.
 
 
