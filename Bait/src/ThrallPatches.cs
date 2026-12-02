@@ -339,6 +339,54 @@ public static class ThrallTargetPatch
     }
 }
 
+// Aggressive (and defensive) thralls finding their own targets. The game's nearest-target search only looks at the single
+// closest creature of each class and gives up if that one doesn't qualify. For a thrall that closest "enemy" is nearly
+// always a fellow thrall walking next to it, which the target patch above then refuses, so a group of thralls never
+// picked a fight on its own and only hit back when hurt. For thralls the search skips other thralls, players, baited
+// creatures and anything the mode rules refuse, and takes the closest one left that it can see.
+[HarmonyPatch(typeof(EAISetNearestEntityAsTarget), nameof(EAISetNearestEntityAsTarget.FindTarget))]
+public static class ThrallFindTargetPatch
+{
+    static readonly System.Type[] Classes = { typeof(EntityEnemy), typeof(EntityEnemyAnimal), typeof(EntityBandit) };
+    static readonly List<Entity> found = new List<Entity>();
+
+    static bool Prefix(EAISetNearestEntityAsTarget __instance)
+    {
+        try
+        {
+            var self = __instance.theEntity;
+            LiveThrall lt;
+            if (self == null || !Thralls.IsServer || Thralls.Live.Count == 0 || !Thralls.Live.TryGetValue(self.entityId, out lt)) return true;
+            __instance.closeTargetDist = float.MaxValue;
+            __instance.closeTargetEntity = null;
+            if (lt.Mode >= 2 || self.IsSleeping) return false;
+            float range = self.GetSeeDistance();
+            EntityAlive best = null; float bestDist = float.MaxValue;
+            foreach (var ty in Classes)
+            {
+                found.Clear();
+                self.world.GetEntitiesInBounds(ty, BoundsUtils.ExpandBounds(self.boundingBox, range, 4f, range), found);
+                foreach (Entity en in found)
+                {
+                    var e = en as EntityAlive;
+                    if (e == null || e is EntityDrone || e is EntityPlayer || Thralls.IsThrall(e.entityId)) continue;
+                    float d = self.GetDistance(e);
+                    if (d >= bestDist || d > range) continue;
+                    if (BaitCheck.ActiveBait(e) != null || Thralls.InGrace(e.entityId)) continue;
+                    if (Thralls.SneakBlocks(self, lt, e)) continue;
+                    if (lt.Mode == 1 && !Thralls.DefendOk(self, lt, e)) continue;
+                    if (!__instance.check(e)) continue;
+                    best = e; bestDist = d;
+                }
+            }
+            found.Clear();
+            if (best != null) { __instance.closeTargetEntity = best; __instance.closeTargetDist = bestDist; __instance.lastSeenPos = best.position; }
+            return false;
+        }
+        catch (Exception ex) { Log.Warning("[Bait] thrall target search: " + ex.Message); found.Clear(); return true; }
+    }
+}
+
 // Live thralls come from the roster, never from the world save. Nor does anything that used to be a thrall (see Thralls.NeverSave).
 [HarmonyPatch(typeof(EntityEnemy), "IsSavedToFile")]
 public static class ThrallNoSave

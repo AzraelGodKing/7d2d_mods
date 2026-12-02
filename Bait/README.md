@@ -40,6 +40,7 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
   - A thrall's melee hits, spit and other shots do nothing to any block or terrain.
   - An explosion a thrall sets off (a Demolisher's charge when it is hit, a cop's death blast, explosive spit, a buff explosion) does no block damage. It still hurts creatures under the usual thrall rules, so it never hurts players it may not hit.
   - `ThrallsSpareBlocks=true` (the default) turns this on; set it to false to have thralls damage blocks again.
+- Fix: thralls set to aggressive didn't go for zombies on their own, only hit back when attacked. The game's target search only looks at the single closest creature, and next to a thrall that is nearly always another thrall, which Bait refuses as a target, so the search came up empty. Thralls now run their own search: the closest creature they can see that isn't a thrall, a player or a baited creature (defensive thralls still only take ones close to them or you, and sneak follow still holds them back).
 - Server only: players need nothing new.
 
 ## New in 1.14.1
