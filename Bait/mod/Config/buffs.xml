@@ -62,4 +62,56 @@
 			<stack_type value="ignore"/>
 		</buff>
 	</append>
+
+	<!-- Treats (/thrall treat): the mod puts one on a thrall with the duration from TreatSeconds. 1 = plain bait, 2 = Rich, 3 = Feast. -->
+	<append xpath="/buffs">
+		<buff name="azraelTreatDamage1" hidden="true" remove_on_death="true">
+			<stack_type value="replace"/>
+			<duration value="120"/>
+			<effect_group>
+				<passive_effect name="EntityDamage" operation="perc_add" value="0.15"/>
+			</effect_group>
+		</buff>
+		<buff name="azraelTreatDamage2" hidden="true" remove_on_death="true">
+			<stack_type value="replace"/>
+			<duration value="120"/>
+			<effect_group>
+				<passive_effect name="EntityDamage" operation="perc_add" value="0.3"/>
+			</effect_group>
+		</buff>
+		<buff name="azraelTreatDamage3" hidden="true" remove_on_death="true">
+			<stack_type value="replace"/>
+			<duration value="120"/>
+			<effect_group>
+				<passive_effect name="EntityDamage" operation="perc_add" value="0.5"/>
+			</effect_group>
+		</buff>
+		<buff name="azraelTreatSpeed1" hidden="true" remove_on_death="true">
+			<stack_type value="replace"/>
+			<duration value="120"/>
+			<effect_group>
+				<passive_effect name="WalkSpeed" operation="perc_add" value="0.15"/>
+				<passive_effect name="RunSpeed" operation="perc_add" value="0.15"/>
+				<passive_effect name="CrouchSpeed" operation="perc_add" value="0.15"/>
+			</effect_group>
+		</buff>
+		<buff name="azraelTreatSpeed2" hidden="true" remove_on_death="true">
+			<stack_type value="replace"/>
+			<duration value="120"/>
+			<effect_group>
+				<passive_effect name="WalkSpeed" operation="perc_add" value="0.25"/>
+				<passive_effect name="RunSpeed" operation="perc_add" value="0.25"/>
+				<passive_effect name="CrouchSpeed" operation="perc_add" value="0.25"/>
+			</effect_group>
+		</buff>
+		<buff name="azraelTreatSpeed3" hidden="true" remove_on_death="true">
+			<stack_type value="replace"/>
+			<duration value="120"/>
+			<effect_group>
+				<passive_effect name="WalkSpeed" operation="perc_add" value="0.4"/>
+				<passive_effect name="RunSpeed" operation="perc_add" value="0.4"/>
+				<passive_effect name="CrouchSpeed" operation="perc_add" value="0.4"/>
+			</effect_group>
+		</buff>
+	</append>
 </configs>

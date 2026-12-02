@@ -35,6 +35,7 @@ public class ThrallRecord
     public int Xp;           // 1.12.0: kills toward the next level (catch-up kills count double, see ThrallsBatch3.cs)
     public bool SecondChance;   // 1.12.0: on a permadeath server, one saved life (bought with Feast Bait)
     public bool Alpha;       // 1.12.0: tamed from a weekly Alpha creature
+    public int LastFed;      // 1.15.0: game day of its last meal (hunger, see ThrallsBatch4.cs; 0 = not counted yet)
 }
 public class LiveThrall
 {
@@ -279,7 +280,7 @@ public static partial class Thralls
                       .Append('\t').Append(r.AutoRevive ? "1" : "0").Append('\t').Append(r.AutoHeal ? "1" : "0")
                       .Append('\t').Append(r.Perks ?? "").Append('\t').Append(r.Guard ? "1" : "0").Append('\t').Append(r.Patrol ? "1" : "0").Append('\t').Append(r.PatrolPts ?? "")
                       .Append('\t').Append(r.BmCalled ? "1" : "0").Append('\t').Append(r.BmPrevMode).Append('\t').Append(r.Deaths).Append('\t').Append(r.TamedAt)
-                      .Append('\t').Append(r.Xp).Append('\t').Append(r.SecondChance ? "1" : "0").Append('\t').Append(r.Alpha ? "1" : "0").Append('\n');
+                      .Append('\t').Append(r.Xp).Append('\t').Append(r.SecondChance ? "1" : "0").Append('\t').Append(r.Alpha ? "1" : "0").Append('\t').Append(r.LastFed).Append('\n');
             string text = sb.ToString();
             WriteSafe(FilePath, text);
             KeepCopy(text);
@@ -463,9 +464,10 @@ public static partial class Thralls
             Notify(ownerId, Pretty(cls) + " fought the bait off and broke away (" + f.Count + "/" + need + ").");
             return;
         }
-        f.Count += Math.Max(1, meals);
+        int given = DailyBonus(key, Math.Max(1, meals));
+        f.Count += given;
         UiFeed(ownerId, z.entityId, Math.Min(f.Count, need), need);
-        if (f.Count < need) { Notify(ownerId, Pretty(cls) + " fed " + f.Count + "/" + need + (meals > 1 ? " (+" + meals + ")" : "") + "."); return; }
+        if (f.Count < need) { Notify(ownerId, Pretty(cls) + " fed " + f.Count + "/" + need + (given > 1 ? " (+" + given + (given > Math.Max(1, meals) ? ", daily bonus x2" : "") + ")" : "") + "."); return; }
 
         var list = RosterOf(key);
         if (list.Count >= MaxOwnedFor(key))
@@ -481,7 +483,7 @@ public static partial class Thralls
             Notify(ownerId, "This server lets each player hold " + cap + " " + Pretty(cls) + ". Release one first.");
             return;
         }
-        var rec = new ThrallRecord { Id = NewId(), OwnerKey = key, ClassName = cls, Level = LevelOf(z.entityId), Active = ActiveCount(key) < MaxActiveFor(key), TamedAt = NowSec() };
+        var rec = new ThrallRecord { Id = NewId(), OwnerKey = key, ClassName = cls, Level = LevelOf(z.entityId), Active = ActiveCount(key) < MaxActiveFor(key), TamedAt = NowSec(), LastFed = Today() };
         if (isAlpha) MakeAlphaThrall(rec, alpha, z);
         if (feederAt.HasValue)
         {
@@ -493,6 +495,7 @@ public static partial class Thralls
         dirty = true;
         feeds.Remove(z.entityId);
         CountStat(key, "tamed", 1);
+        DailyTamed(key);
         // A zombie from a POI sleeper volume or an infestation counts as dead for that volume once tamed.
         try { z.NotifySleeperDeath(); } catch (Exception ex) { Dbg("sleeper notify failed: " + ex.Message); }
         if (owner == null)

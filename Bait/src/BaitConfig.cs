@@ -37,6 +37,13 @@ public static class BaitConfig
     public static bool AutoStowInVehicle = true;
     public static bool DronesIgnoreSpikes = true;   // spikes and other damage blocks do not hurt drones
     public static bool TrapsSpareThralls = true;    // spikes, barbed wire, blade traps and electric fence shocks do not hurt thralls (or wear the trap down)
+    // 1.15.0
+    public static int TreatSeconds = 120;       // /thrall treat: how long the damage or speed buff lasts (0 = treats off)
+    public static bool LootFetch = true;        // animal thralls may fetch items lying near their owner (each player: /thrall fetch on)
+    public static float FetchRange = 12f;       // how far from the owner an item may lie
+    public static bool Hunger = false;          // thralls need a bait meal every HungerDays game days, or they go passive until fed
+    public static int HungerDays = 3;
+    public static bool DailyTameBonus = true;   // a player's meals count double until they finish their first tame of the game day
     public static bool ThrallsSpareBlocks = true;   // true: thralls never damage blocks (swings, spit and other shots, explosions such as a Demolisher's)
     public static bool BleedCanKillThralls = false; // false: bleeding (and other blood loss) stops at 1 HP on a thrall; only a real hit can finish it
     public static bool ThrallsImmuneToBleed = true;  // true: thralls never start bleeding at all

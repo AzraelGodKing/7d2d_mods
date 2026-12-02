@@ -34,7 +34,13 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
-## New in 1.14.2
+## New in 1.15.0
+
+- **Treats** (`/thrall treat <n|all> [damage|speed] [plain|rich|feast]`): one bait per thrall for a 2 minute buff. Damage: +15% plain, +30% Rich, +50% Feast. Speed: +15%, +25%, +40%. `TreatSeconds` sets the length (0 turns treats off).
+- **Loot fetch** (`/thrall fetch on|off`, off for each player until they turn it on): animal thralls following you pick up items lying within 12 m (`FetchRange`) and drop them at your feet. Bait, items a player dropped or threw, and items next to another player are left alone. `LootFetch=false` turns it off server-wide.
+- **Hunger** (server setting, off by default; admins: `/thrall config Hunger true`): a thrall needs a bait meal every 3 game days (`HungerDays`). A hungry thrall goes passive until fed and shows `[hungry]` in `/thrall list`; its own mode comes back once it eats. `/thrall feed <n|all>` costs 1 meal each, and a treat counts as a meal too. While hunger is off every thrall counts as fed, so turning it on never makes the whole roster hungry at once.
+- **Daily taming bonus** (`DailyTameBonus`, on): until you finish your first tame of the game day, your meals count double, so that tame takes half the bait.
+
 
 - Fix: thralls still damaged players' blocks, badly with PROJECT Z installed (its zombie hands do up to 7500 block damage, and its Demolition elites blow up with 6250-7500). Bait already took away a thrall's dig and break-block AI, but a swing at an enemy that lands on the wall behind it, a ranged zombie's spit or shot, and explosions all damage blocks by other routes. Now:
   - A thrall's melee hits, spit and other shots do nothing to any block or terrain.
