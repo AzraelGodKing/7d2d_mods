@@ -907,6 +907,7 @@ public static partial class Thralls
         PvpTick(world);
         DuelTick(world, now);
         GotoTick(world, now);
+        Batch4Second(world, now);
     }
 
     static void Batch3Slow(World world, Dictionary<string, EntityPlayer> online, float now)
@@ -914,5 +915,6 @@ public static partial class Thralls
         StationScan(world, now);
         FeederTick(world, online, now);
         AlphaTick(world, online);
+        Batch4Slow();
     }
 }

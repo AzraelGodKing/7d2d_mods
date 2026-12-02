@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>AzraelBait</AssemblyName>
     <RootNamespace>AzraelBaitCode</RootNamespace>
-    <Version>1.14.2</Version>
+    <Version>1.15.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony"><HintPath>$(HarmonyDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>

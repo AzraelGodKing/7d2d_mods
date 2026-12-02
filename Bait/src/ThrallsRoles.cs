@@ -44,7 +44,7 @@ public static partial class Thralls
     static void SyncLive(ThrallRecord r)
     {
         int lid; LiveThrall l;
-        if (liveByRecord.TryGetValue(r.Id, out lid) && Live.TryGetValue(lid, out l)) { l.Perks = r.Perks ?? ""; l.Mode = r.Mode; }
+        if (liveByRecord.TryGetValue(r.Id, out lid) && Live.TryGetValue(lid, out l)) { l.Perks = r.Perks ?? ""; l.Mode = IsHungry(r) && r.Mode < 2 ? 2 : r.Mode; }
     }
 
     static void PerkCommand(int me, EntityPlayer owner, string arg, string arg2, List<ThrallRecord> list)
@@ -390,6 +390,7 @@ public static partial class Thralls
         Scout s;
         if (scouts.TryGetValue(entityId, out s)) { goal = s.Goal; return true; }
         if (GotoGoal(entityId, out goal)) return true;
+        if (FetchGoal(entityId, out goal)) return true;
         goal = Vector3.zero; return false;
     }
 
