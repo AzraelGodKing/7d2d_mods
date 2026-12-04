@@ -65,6 +65,8 @@ public static class Tips
         { "teamsave", "Save the thralls that are out now as this team" },
         { "teamnew", "Save the thralls that are out now as a new team" },
         { "bloodmoon2", "Your blood moon mode. Call: daycare thralls come to you for the horde. Fight: thralls with you turn aggressive. Both. Back to normal at dawn" },
+        { "distdown", "Your thralls follow closer (1 block less)" }, { "distup", "Your thralls follow farther back (1 block more)" },
+        { "distreset", "Follow distance back to the server default" },
         { "pvp", "Your thralls fight players who turned PvP on too. Never your party or allies. The server has to allow it" },
         { "kennelall", "Every thrall walks to your nearest Thrall Kennel and stays there (they heal faster in it)" },
         { "thrallpage", "Stats and every action for the selected thrall (or the first one)" },

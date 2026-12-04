@@ -263,6 +263,45 @@ public static partial class Thralls
         return b;
     }
 
+    // ------------------------------------------------------------------ per-player follow distance (1.16.0)
+    // /thrall distance <blocks>|default: how close a player's followers stay. Saved per player (fd=), the server's
+    // FollowDistance is the default, and PlayerFollowMin / PlayerFollowMax bound what players may pick.
+    public static float FollowDistanceFor(int thrallEntityId)
+    {
+        LiveThrall lt;
+        return Live.TryGetValue(thrallEntityId, out lt) ? FollowDistanceOf(lt.OwnerKey) : BaitConfig.FollowDistance;
+    }
+
+    public static float FollowDistanceOf(string key)
+    {
+        float v;
+        string s = PGet(key, "fd");
+        if (s != null && float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v))
+            return Mathf.Clamp(v, Mathf.Max(1f, BaitConfig.PlayerFollowMin), Mathf.Max(BaitConfig.PlayerFollowMin, BaitConfig.PlayerFollowMax));
+        return BaitConfig.FollowDistance;
+    }
+
+    static void DistanceCommand(int me, string key, string arg)
+    {
+        float lo = Mathf.Max(1f, BaitConfig.PlayerFollowMin), hi = Mathf.Max(lo, BaitConfig.PlayerFollowMax);
+        string cur = PGet(key, "fd");
+        if (arg == null)
+        {
+            Tell(me, "Follow distance: " + (cur ?? F(BaitConfig.FollowDistance) + " (server default)") + " blocks.   /thrall distance <" + F(lo) + "-" + F(hi) + ">|default   (also near = " + F(lo) + ", far = " + F(hi) + ")");
+            return;
+        }
+        if (arg == "default" || arg == "reset" || arg == "off") { PSet(key, "fd", null); Tell(me, "Follow distance back to the server default, " + F(BaitConfig.FollowDistance) + " blocks."); return; }
+        float v;
+        if (arg == "near") v = lo;
+        else if (arg == "far") v = hi;
+        else if (arg == "mid") v = (lo + hi) / 2f;
+        else if (!float.TryParse(arg, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v))
+        { Tell(me, "Usage: /thrall distance <" + F(lo) + "-" + F(hi) + ">|near|mid|far|default"); return; }
+        v = Mathf.Clamp(v, lo, hi);
+        PSet(key, "fd", v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture));
+        Tell(me, "Your thralls now follow within " + F(v) + " blocks.");
+    }
+
     // ------------------------------------------------------------------ ticks
     static void Batch4Second(World world, float now) { FetchTick(world, now); }
     static void Batch4Slow() { HungerTick(); }

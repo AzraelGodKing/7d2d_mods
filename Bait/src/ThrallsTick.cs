@@ -473,6 +473,8 @@ public static partial class Thralls
             case "treat": TreatCommand(me, owner, a, list); break;
             case "feed": FeedCommand(me, owner, arg, list); break;
             case "fetch": FetchCommand(me, key, arg); break;
+            case "distance":
+            case "dist": DistanceCommand(me, key, arg); break;
             case "admin":
             {
                 if (!IsAdmin(me)) { Tell(me, "Admins only."); break; }
@@ -589,7 +591,7 @@ public static partial class Thralls
                 break;
             }
             default:
-                Tell(me, "/thrall list | hp | name <n> <name> | call <n> | stow [n|all|active|tethered] | stay/follow <n|all> | mode <n|all> aggressive|defensive|passive|invulnerable | heal <n> | revive <n> | autorevive/autoheal <n|all> [on|off] | here [n] | where [n] | team list|save|call|delete | move <n> <pos|top|up|down> | deaths | perk <n> [perk] | guard <n|all> [radius] | patrol <n> add|start|stop|clear | bloodmoon off|call|fight|both | top [kills] | scout <n> | evolve <n> | tether <n|all> [radius] | untether <n|all> | release <n> | kill <n|all> | exclude list|add|remove <class> | config [name value] | config preset casual|default|hardcore | scream <n> | pvp on|off | duel <player> <n> | secondchance <n> | retire <n> | kennel <n|all> | goto <n> x y z | stats [server] | treat <n|all> [damage|speed] [plain|rich|feast] | feed <n|all> | fetch on|off | alias <name> <command> | last | admin ...   (/t works too)");
+                Tell(me, "/thrall list | hp | name <n> <name> | call <n> | stow [n|all|active|tethered] | stay/follow <n|all> | mode <n|all> aggressive|defensive|passive|invulnerable | heal <n> | revive <n> | autorevive/autoheal <n|all> [on|off] | here [n] | where [n] | team list|save|call|delete | move <n> <pos|top|up|down> | deaths | perk <n> [perk] | guard <n|all> [radius] | patrol <n> add|start|stop|clear | bloodmoon off|call|fight|both | top [kills] | scout <n> | evolve <n> | tether <n|all> [radius] | untether <n|all> | release <n> | kill <n|all> | exclude list|add|remove <class> | config [name value] | config preset casual|default|hardcore | scream <n> | pvp on|off | duel <player> <n> | secondchance <n> | retire <n> | kennel <n|all> | goto <n> x y z | stats [server] | treat <n|all> [damage|speed] [plain|rich|feast] | feed <n|all> | fetch on|off | distance <blocks>|default | alias <name> <command> | last | admin ...   (/t works too)");
                 break;
         }
         Flush();

@@ -68,6 +68,8 @@ public static class BaitData
     public static string BmMode = "";   // this player's blood moon mode (Bait 1.10.0+): off, call, fight, both
     // Bait 1.12.0+
     public static bool PvpOn, PvpAllowed;
+    public static bool HasFollow, FollowOwn;          // Bait 1.16.0+: per-player follow distance
+    public static float FollowDist = 5f, FollowMin = 2f, FollowMax = 15f;
     public static int Kennels;
     public static readonly Dictionary<string, int> AnimalFeeds = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
     public static readonly Dictionary<string, int> Caps = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -97,7 +99,7 @@ public static class BaitData
     public static void Reset()
     {
         Thralls.Clear(); Teams.Clear(); Look = null; BmMode = ""; Kills.Clear(); LevelUpAt.Clear(); BaitCounts = false; Config.Clear(); Exclude.Clear(); Feeds.Clear(); All.Clear(); Owner.Clear(); HelloGaveUp = false; ServerVersion = ""; ServerHasOwners = false;
-        AnimalFeeds.Clear(); Caps.Clear(); Alphas.Clear(); Targets.Clear(); AdminPlayers.Clear(); AdminRoster.Clear(); PvpOn = false; PvpAllowed = false; Kennels = 0; SelectedIdx = -1; Session.Clear(); seenRoster = false;
+        AnimalFeeds.Clear(); Caps.Clear(); Alphas.Clear(); Targets.Clear(); AdminPlayers.Clear(); AdminRoster.Clear(); PvpOn = false; PvpAllowed = false; HasFollow = false; FollowOwn = false; Kennels = 0; SelectedIdx = -1; Session.Clear(); seenRoster = false;
         HasData = false; Admin = false; Status = ""; Version++;
     }
 
@@ -123,6 +125,7 @@ public static class BaitData
     static long L(string s) { long v; long.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out v); return v; }
     static float Fl(string s) { float v; float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v); return v; }
     static string At(string[] f, int i) { return i < f.Length ? f[i] : ""; }
+    static float Fl(string s, float d) { float v; return float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) ? v : d; }
 
     static void Parse(string payload)
     {
@@ -136,6 +139,8 @@ public static class BaitData
                     MaxOwned = I(At(f, 2)); MaxActive = I(At(f, 3)); ActiveCount = I(At(f, 4)); Admin = I(At(f, 5)) == 1; Power = I(At(f, 6)); ServerVersion = At(f, 7);
                     BaitCounts = f.Length > 10; Plain = I(At(f, 8)); Rich = I(At(f, 9)); Feast = I(At(f, 10)); BmMode = At(f, 11);
                     PvpOn = At(f, 12) == "1"; PvpAllowed = At(f, 13) == "1"; Kennels = I(At(f, 14));
+                    HasFollow = f.Length > 18;
+                    if (HasFollow) { FollowDist = Fl(At(f, 15), 5f); FollowOwn = At(f, 16) == "1"; FollowMin = Fl(At(f, 17), 2f); FollowMax = Fl(At(f, 18), 15f); }
                     Session.Bait(Plain, Rich, Feast, BaitCounts);
                     if (pendTn == 0) CommitT();
                     break;

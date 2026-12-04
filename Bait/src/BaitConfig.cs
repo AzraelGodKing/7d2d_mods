@@ -29,6 +29,8 @@ public static class BaitConfig
     // follow and fight
     public static float FollowDistance = 5f;
     public static float TeleportDistance = 45f;
+    public static float PlayerFollowMin = 2f;   // /thrall distance: the closest a player may set their own follow distance
+    public static float PlayerFollowMax = 15f;  // ...and the farthest
     public static float TauntRadius = 14f;
     public static float TauntShare = 0.5f;
     public static float TauntSeconds = 8f;
@@ -45,6 +47,7 @@ public static class BaitConfig
     public static int HungerDays = 3;
     public static bool DailyTameBonus = true;   // a player's meals count double until they finish their first tame of the game day
     public static bool BossesNeedFeast = true;  // bosses (boss in their entity tags or class name) only eat Feast Bait toward taming, like Alphas
+    public static bool ThrallsStripAuras = true;   // thralls lose aura buffs that put effects on everything near them (PROJECT Z elite radiation, boss auras)
     public static bool ThrallsSpareBlocks = true;   // true: thralls never damage blocks (swings, spit and other shots, explosions such as a Demolisher's)
     public static bool BleedCanKillThralls = false; // false: bleeding (and other blood loss) stops at 1 HP on a thrall; only a real hit can finish it
     public static bool ThrallsImmuneToBleed = true;  // true: thralls never start bleeding at all

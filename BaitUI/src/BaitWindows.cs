@@ -29,6 +29,21 @@ public class XUiC_AzraelBaitRoster : XUiController
     void HookB3(string id, Action a) { Hook(id, () => { if (BaitData.ServerHasBatch3) a(); else BaitData.SetStatus("That needs Bait " + BaitData.Batch3Need + " or newer on the server."); }); }
     void Toggle(string id, Func<bool> get, Action<bool> set) { Hook(id, () => { set(!get()); UiSettings.Save(); seen = -1; }); }
 
+    // Follow distance (Bait 1.16.0+): - and + step one block within the server's range, the middle button resets.
+    static bool FollowReady()
+    {
+        if (BaitData.HasFollow) return true;
+        BaitData.SetStatus("Follow distance per player needs Bait 1.16.0 or newer on the server.");
+        return false;
+    }
+    static void FollowStep(float d)
+    {
+        if (!FollowReady()) return;
+        float v = Mathf.Clamp(Mathf.Round(BaitData.FollowDist) + d, BaitData.FollowMin, BaitData.FollowMax);
+        BaitData.FollowDist = v; BaitData.FollowOwn = true;
+        BaitData.Cmd("/thrall distance " + v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture));
+    }
+
     static void CloseAll(XUiController c) { var wm = c.xui.playerUI.windowManager; foreach (string g in BaitData.RosterGroups) wm.Close(g); }
     void OpenOther(string group) { CloseAll(this); xui.playerUI.windowManager.Open(group, true); }
 
@@ -85,6 +100,9 @@ public class XUiC_AzraelBaitRoster : XUiController
         });
         HookB3("pvp", () => BaitData.Cmd("/thrall pvp " + (BaitData.PvpOn ? "off" : "on")));
         HookB3("kennelall", () => BaitData.Cmd("/thrall kennel all"));
+        Hook("distdown", () => FollowStep(-1f));
+        Hook("distup", () => FollowStep(1f));
+        Hook("distreset", () => { if (FollowReady()) BaitData.Cmd("/thrall distance default"); });
         // Display
         Toggle("tgltags", () => UiSettings.Nameplates, v => UiSettings.Nameplates = v);
         Toggle("tglparty", () => UiSettings.Party, v => UiSettings.Party = v);
@@ -357,9 +375,13 @@ public class XUiC_AzraelBaitRoster : XUiController
             case "bmtxt": value = BaitData.ServerHasRoles ? L.T("Blood moon") + ": " + (string.IsNullOrEmpty(BaitData.BmMode) ? "off" : BaitData.BmMode) : ""; return true;
             case "pvptxt": value = !BaitData.ServerHasBatch3 ? "" : BaitData.PvpAllowed ? "PvP: " + OnOff(BaitData.PvpOn) : "PvP: server off"; return true;
             case "kennelalltxt": value = BaitData.ServerHasBatch3 ? L.T("All to kennel") + " (" + BaitData.Kennels + ")" : ""; return true;
+            case "disttxt": value = BaitData.HasFollow ? L.T("Follow") + ": " + BaitData.FollowDist.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " m" + (BaitData.FollowOwn ? "" : "*") : ""; return true;
+            case "distdowntxt": value = BaitData.HasFollow ? "-" : ""; return true;
+            case "distuptxt": value = BaitData.HasFollow ? "+" : ""; return true;
             case "grouphelp":
                 value = "Teams save which thralls are out. Blood moon: call brings daycare thralls to you for the horde, fight turns the ones with you aggressive.\n"
-                      + (BaitData.ServerHasBatch3 ? "PvP thralls only fight players who turned it on too, never your party or allies. Kennels are crafted blocks: thralls heal faster there." : "");
+                      + (BaitData.ServerHasBatch3 ? "PvP thralls only fight players who turned it on too, never your party or allies. Kennels are crafted blocks: thralls heal faster there. " : "")
+                      + (BaitData.HasFollow ? "Follow: how close your thralls stay (- / +; click the middle to go back to the server default, marked *)." : "");
                 return true;
             // Display
             case "tagstxt": value = L.T("Name tags") + ": " + OnOff(UiSettings.Nameplates); return true;

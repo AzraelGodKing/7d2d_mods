@@ -515,6 +515,7 @@ public static partial class Thralls
             var e = W != null ? W.GetEntity(lt.EntityId) as EntityAlive : null;
             if (e == null || e.IsDead()) continue;
             ThrallHarmfulBuffPatch.StripDebuffs(e);   // every thrall, twice a second
+            ThrallHarmfulBuffPatch.StripAuras(e);
             if (lt.Mode < 2) continue;
             if (lt.Mode == 3) { e.Stats.Health.Value = e.GetMaxHealth(); ClearAttackers(e); }   // invulnerable: also covers bleeding, poison and fire
             if (e.GetAttackTarget() != null) e.SetAttackTarget(null, 0);
