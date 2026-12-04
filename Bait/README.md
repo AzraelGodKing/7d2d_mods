@@ -34,6 +34,10 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.16.0
+
+- **Follow distance per player:** `/thrall distance <blocks>` (or `near`, `mid`, `far`) sets how close your own followers stay; `/thrall distance default` goes back to the server's `FollowDistance` (5); `/thrall distance` shows your current value. Admins set the allowed range with `PlayerFollowMin` (2) and `PlayerFollowMax` (15). Saved per player with the world.
+
 ## New in 1.15.1
 
 - Fix: PROJECT Z elite radiated thralls gave nearby players radiation sickness. Those zombies carry an aura buff that puts active radiation on every player within 10 m each second. Because every player's game also runs the creature's buffs on its own copy, blocking it on the server wasn't enough. Thralls now lose every aura buff (one that puts effects on things around it), and new ones are refused. This also covers boss radiation auras and similar ones. `ThrallsStripAuras=true`, on by default.

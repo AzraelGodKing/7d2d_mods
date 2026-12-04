@@ -29,14 +29,14 @@ public class EAIFollowMaster : EAIBase
         var o = Owner();
         if (o == null || Held()) return false;
         if (theEntity.GetAttackTarget() != null) return false;
-        return (o.position - theEntity.position).magnitude > BaitConfig.FollowDistance;
+        return (o.position - theEntity.position).magnitude > Thralls.FollowDistanceFor(theEntity.entityId);
     }
 
     public override bool Continue()
     {
         var o = Owner();
         if (o == null || Held() || theEntity.GetAttackTarget() != null) return false;
-        return (o.position - theEntity.position).magnitude > BaitConfig.FollowDistance * 0.6f;
+        return (o.position - theEntity.position).magnitude > Thralls.FollowDistanceFor(theEntity.entityId) * 0.6f;
     }
 
     public override void Start() { nextRepath = 0f; }

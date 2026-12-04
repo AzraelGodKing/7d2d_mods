@@ -29,6 +29,8 @@ public static class BaitConfig
     // follow and fight
     public static float FollowDistance = 5f;
     public static float TeleportDistance = 45f;
+    public static float PlayerFollowMin = 2f;   // /thrall distance: the closest a player may set their own follow distance
+    public static float PlayerFollowMax = 15f;  // ...and the farthest
     public static float TauntRadius = 14f;
     public static float TauntShare = 0.5f;
     public static float TauntSeconds = 8f;
