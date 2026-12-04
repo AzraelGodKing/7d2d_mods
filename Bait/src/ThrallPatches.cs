@@ -213,6 +213,7 @@ public static class ThrallHarmfulBuffPatch
             if (!Thralls.IsThrall(e.entityId)) return true;
             var bc = BuffManager.GetBuff(_name);
             if (bc == null) return true;
+            if (BaitConfig.ThrallsStripAuras && IsAura(bc)) { __result = EntityBuffs.BuffStatus.FailedImmune; return false; }
             int instigator = _fromElectrical ? -1 : _instigatorId;   // electrical buffs carry the block's id here instead
             if (BaitConfig.ThrallsImmuneToDebuffs && IsDebuff(e, bc, _fromElectrical ? -2 : instigator))
             {
@@ -257,6 +258,56 @@ public static class ThrallHarmfulBuffPatch
         if (drop == null) return;
         foreach (string n in drop) e.Buffs.RemoveBuff(n);
         // cvars the removed buffs left behind (bleed counters and so on) are cleaned up by the buffs' own onSelfBuffRemove
+    }
+
+    // Auras (ThrallsStripAuras): a creature's own buff that puts other buffs on everything around it. PROJECT Z's elite
+    // radiated zombies carry BuffAcRadEliteZombieAOEself, which gives every player within 10 m active radiation each
+    // second, and bosses have similar ones. A thrall keeps none of them. Blocking the aura on the server isn't enough:
+    // buffs also tick on each player's own copy of the creature, so the aura lands on that player on their own PC.
+    // Taking the buff off the thrall (synced to every client) is the only fix that needs no client mod.
+    static readonly Dictionary<string, bool> auraCache = new Dictionary<string, bool>();
+    public static bool IsAura(BuffClass bc)
+    {
+        if (bc == null || bc.Name == null) return false;
+        bool r;
+        if (auraCache.TryGetValue(bc.Name, out r)) return r;
+        r = false;
+        try
+        {
+            if (!bc.Name.StartsWith("azrael", StringComparison.OrdinalIgnoreCase) && bc.Effects != null && bc.Effects.EffectGroups != null)
+                foreach (var g in bc.Effects.EffectGroups)
+                {
+                    if (g == null || g.TriggeredEffects == null) continue;
+                    foreach (var list in g.TriggeredEffects.Values)
+                    {
+                        if (list == null) continue;
+                        foreach (var act in list)
+                        {
+                            var t = act as MinEventActionTargetedBase;
+                            if (t == null) continue;
+                            var tt = t.targetType;
+                            if (tt == MinEventActionTargetedBase.TargetTypes.selfAOE || tt == MinEventActionTargetedBase.TargetTypes.otherAOE
+                                || tt == MinEventActionTargetedBase.TargetTypes.positionAOE || tt == MinEventActionTargetedBase.TargetTypes.selfOtherPlayers)
+                            { r = true; break; }
+                        }
+                        if (r) break;
+                    }
+                    if (r) break;
+                }
+        }
+        catch (Exception ex) { Log.Warning("[Bait] aura check " + bc.Name + ": " + ex.Message); }
+        auraCache[bc.Name] = r;
+        return r;
+    }
+
+    public static void StripAuras(EntityAlive e)
+    {
+        if (!BaitConfig.ThrallsStripAuras || e == null || e.Buffs == null || e.Buffs.ActiveBuffs == null) return;
+        List<string> drop = null;
+        foreach (var bv in e.Buffs.ActiveBuffs)
+            if (bv != null && bv.BuffClass != null && !bv.Remove && IsAura(bv.BuffClass)) (drop ?? (drop = new List<string>())).Add(bv.BuffClass.Name);
+        if (drop == null) return;
+        foreach (string n in drop) { e.Buffs.RemoveBuff(n); if (BaitConfig.Debug) Log.Out("[Bait] took aura " + n + " off thrall #" + e.entityId); }
     }
 
     public static bool IsBleed(BuffClass bc)
