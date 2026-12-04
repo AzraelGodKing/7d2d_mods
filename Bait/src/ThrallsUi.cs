@@ -59,7 +59,9 @@ public static partial class Thralls
         l.Add("S|" + list.Count + "|" + MaxOwnedFor(key) + "|" + MaxActiveFor(key) + "|" + ActiveCount(key) + "|" + (IsAdmin(me) ? 1 : 0) + "|" + PowerOf(key) + "|" + ModVersion
               + "|" + plain + "|" + rich + "|" + feast + "|" + BmOf(key)
               // 1.12.0: your PvP switch, whether the server allows PvP thralls, kennels you own
-              + "|" + (PvpOn(key) ? 1 : 0) + "|" + (BaitConfig.PvpThralls ? 1 : 0) + "|" + KennelsOf(key).Count);
+              + "|" + (PvpOn(key) ? 1 : 0) + "|" + (BaitConfig.PvpThralls ? 1 : 0) + "|" + KennelsOf(key).Count
+              // 1.16.0: your follow distance, whether it is your own (1) or the server default (0), and the allowed range
+              + "|" + F(FollowDistanceOf(key)) + "|" + (PGet(key, "fd") != null ? 1 : 0) + "|" + F(UnityEngine.Mathf.Max(1f, BaitConfig.PlayerFollowMin)) + "|" + F(UnityEngine.Mathf.Max(BaitConfig.PlayerFollowMin, BaitConfig.PlayerFollowMax)));
         for (int i = 0; i < list.Count; i++)
         {
             var r = list[i];

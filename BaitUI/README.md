@@ -3,6 +3,11 @@
 Optional **client side** add-on for [Zombie and Animal Bait](../Bait/README.md). Players install it; the server does not need it.
 It needs the Bait mod (1.3.0 or newer) on the server. Players without it lose nothing: the server only sends data to players whose client says hello.
 
+
+## New in 1.10.0
+
+- **Follow distance** on the Groups tab: `-` and `+` move your thralls' follow distance one block closer or farther, and the middle button ("Follow: 5 m") goes back to the server default (shown with a `*`). Needs Bait 1.16.0 on the server; the range is the server's `PlayerFollowMin` to `PlayerFollowMax`.
+
 ## What you get
 
 - **Roster window (Home key)**, in tabs. Drag the title bar to move it; the spot is saved.

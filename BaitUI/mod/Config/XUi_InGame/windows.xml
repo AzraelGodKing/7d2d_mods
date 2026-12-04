@@ -476,6 +476,21 @@
 				<button name="kennelall" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{kennelalltxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
+			<rect pos="856,-306" width="40" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distdown" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{distdowntxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="904,-306" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distreset" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{disttxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="1092,-306" width="40" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distup" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{distuptxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
 			<label depth="3" pos="12,-356" width="1126" height="60" font_size="18" text="{grouphelp}" color="{textcol}" />
 			</rect>
 			<rect name="tab2area" pos="0,0" width="1150" height="662" depth="2" visible="{tab2vis}">
@@ -1373,6 +1388,21 @@
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="kennelall" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{kennelalltxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="856,-306" width="40" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distdown" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{distdowntxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="904,-306" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distreset" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{disttxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="1092,-306" width="40" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distup" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{distuptxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
 			<label depth="3" pos="12,-356" width="1126" height="60" font_size="18" text="{grouphelp}" color="{textcol}" />
 			</rect>
@@ -2431,6 +2461,21 @@
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="kennelall" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{kennelalltxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="856,-306" width="40" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distdown" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{distdowntxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="904,-306" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distreset" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{disttxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="1092,-306" width="40" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="distup" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{distuptxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
 			<label depth="3" pos="12,-356" width="1126" height="60" font_size="18" text="{grouphelp}" color="{textcol}" />
 			</rect>

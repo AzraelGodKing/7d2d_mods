@@ -268,13 +268,16 @@ public static partial class Thralls
     // FollowDistance is the default, and PlayerFollowMin / PlayerFollowMax bound what players may pick.
     public static float FollowDistanceFor(int thrallEntityId)
     {
-        LiveThrall lt; float v;
-        if (Live.TryGetValue(thrallEntityId, out lt))
-        {
-            string s = PGet(lt.OwnerKey, "fd");
-            if (s != null && float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v))
-                return Mathf.Clamp(v, Mathf.Max(1f, BaitConfig.PlayerFollowMin), Mathf.Max(BaitConfig.PlayerFollowMin, BaitConfig.PlayerFollowMax));
-        }
+        LiveThrall lt;
+        return Live.TryGetValue(thrallEntityId, out lt) ? FollowDistanceOf(lt.OwnerKey) : BaitConfig.FollowDistance;
+    }
+
+    public static float FollowDistanceOf(string key)
+    {
+        float v;
+        string s = PGet(key, "fd");
+        if (s != null && float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v))
+            return Mathf.Clamp(v, Mathf.Max(1f, BaitConfig.PlayerFollowMin), Mathf.Max(BaitConfig.PlayerFollowMin, BaitConfig.PlayerFollowMax));
         return BaitConfig.FollowDistance;
     }
 

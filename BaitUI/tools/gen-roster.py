@@ -115,7 +115,8 @@ def roster(name, rows, step, fs_text, fs_btn):
     y -= 56
     s += lbl(12, y, 600, 28, "{grp3hdr}", 20)
     y -= 30
-    s += buttons_row(y, [("bloodmoon2", 300, "{bmtxt}"), ("pvp", 260, "{pvptxt}"), ("kennelall", 260, "{kennelalltxt}")])
+    s += buttons_row(y, [("bloodmoon2", 300, "{bmtxt}"), ("pvp", 260, "{pvptxt}"), ("kennelall", 260, "{kennelalltxt}"),
+                         ("distdown", 40, "{distdowntxt}"), ("distreset", 180, "{disttxt}"), ("distup", 40, "{distuptxt}")])
     y -= 50
     s += lbl(12, y, W - 24, 60, "{grouphelp}", 18)
     s += '\t\t\t</rect>\n'

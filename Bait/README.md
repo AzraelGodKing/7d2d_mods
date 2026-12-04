@@ -36,7 +36,7 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 ## New in 1.16.0
 
-- **Follow distance per player:** `/thrall distance <blocks>` (or `near`, `mid`, `far`) sets how close your own followers stay; `/thrall distance default` goes back to the server's `FollowDistance` (5); `/thrall distance` shows your current value. Admins set the allowed range with `PlayerFollowMin` (2) and `PlayerFollowMax` (15). Saved per player with the world.
+- **Follow distance per player:** `/thrall distance <blocks>` (or `near`, `mid`, `far`) sets how close your own followers stay; `/thrall distance default` goes back to the server's `FollowDistance` (5); `/thrall distance` shows your current value. Admins set the allowed range with `PlayerFollowMin` (2) and `PlayerFollowMax` (15). Saved per player with the world. Bait UI 1.10.0 has - / + buttons for it on the Groups tab.
 
 ## New in 1.15.1
 
