@@ -47,6 +47,27 @@ public static class BaitConfig
     public static int HungerDays = 3;
     public static bool DailyTameBonus = true;   // a player's meals count double until they finish their first tame of the game day
     public static bool BossesNeedFeast = true;  // bosses (boss in their entity tags or class name) only eat Feast Bait toward taming, like Alphas
+    // 1.17.0: picks of 2026-12-05 (see ThrallsBatch5.cs)
+    public static float RetreatSeconds = 4f;      // /thrall retreat: how long thralls ignore fights while they run to you
+    public static float RetreatShieldSeconds = 3f; // ...and how long they take no damage
+    public static int RetreatCooldown = 60;
+    public static bool PartyAssist = true;        // players may turn on /thrall assist
+    public static float AssistRange = 30f;        // party members this close to you get help
+    public static bool SentryAlerts = true;       // toasts for screamers, radiated and tougher, and hostiles behind you (players: /thrall sentry off)
+    public static float SentryRange = 25f;
+    public static float StuckSeconds = 20f;       // a follower that hasn't moved this long while far behind is put at your side (0 = off)
+    public static float AfkGuardSeconds = 300f;   // standing still this long: followers go defensive and hold (0 = off)
+    public static int ClaimLeash = 10;            // in your own land claim, thralls don't chase past this many blocks outside it (-1 = off)
+    public static int PrestigeLevel = 100;        // /thrall prestige: level a thrall must reach to start over for a star
+    public static float PrestigeDamagePct = 10f;  // per star
+    public static float PrestigeToughPct = 10f;   // per star
+    public static int BountyKills = 100;          // every this many thrall kills pays the owner 1 plain bait (0 = off)
+    public static bool BloodMoonReport = true;    // at dawn after a blood moon, each player gets their thralls' kills and downs
+    public static float CorpseCleanupSeconds = 30f; // bodies of creatures your thralls kill inside your own land claim vanish after this long (0 = off)
+    public static bool EliteBossTiers = true;     // elite and boss tagged creatures (PROJECT Z) count as their own tiers
+    public static int EliteMeals = 6;             // extra meals for an elite
+    public static int BossMeals = 10;             // extra meals for a boss
+    public static bool BaitedSpareBlocks = true;  // a wild creature going for or eating bait does no block damage
     // 1.17.0: giving and lending thralls (/thrall give, lend, accept, reclaim, return)
     public static bool ThrallTransfer = true;   // players may give or lend thralls to each other
     public static float TransferRange = 20f;    // both players have to be this close to each other to offer and to accept

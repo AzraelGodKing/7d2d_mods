@@ -103,6 +103,7 @@ public static class ThrallDamagePatch
             if (_strength >= hp) _strength = hp - 1;
         }
 
+        if (!Thralls.Batch5Damage(__instance, attacker, victimThrall, attackerThrall, ref _strength)) { __result = -1; return false; }
         if (duel) Thralls.DuelHit(attacker, __instance, ref _strength);
         if (victimThrall) Thralls.NoteHit(__instance, _damageSource, attacker, _strength);
 
@@ -379,8 +380,9 @@ public static class ThrallTargetPatch
             if (_attackTarget is EntityPlayer) return lt.Mode < 2 && Thralls.ThrallMayHitPlayer(__instance.entityId, (EntityPlayer)_attackTarget);
             if (Thralls.IsThrall(_attackTarget.entityId)) return Thralls.InDuel(__instance.entityId, _attackTarget.entityId);
             if (lt.Mode >= 2) return false;
+            if (Thralls.Retreating(__instance.entityId) || Thralls.LeashBlocks(lt, _attackTarget)) return false;
             if (Thralls.SneakBlocks(__instance, lt, _attackTarget)) return false;
-            if (lt.Mode == 1 && !Thralls.DefendOk(__instance, lt, _attackTarget)) return false;
+            if (lt.Mode == 1 && !Thralls.DefendOk(__instance, lt, _attackTarget) && !Thralls.AssistTarget(__instance.entityId, _attackTarget.entityId)) return false;
             return true;
         }
         float until;
@@ -410,7 +412,7 @@ public static class ThrallFindTargetPatch
             if (self == null || !Thralls.IsServer || Thralls.Live.Count == 0 || !Thralls.Live.TryGetValue(self.entityId, out lt)) return true;
             __instance.closeTargetDist = float.MaxValue;
             __instance.closeTargetEntity = null;
-            if (lt.Mode >= 2 || self.IsSleeping) return false;
+            if (lt.Mode >= 2 || self.IsSleeping || Thralls.Retreating(self.entityId)) return false;
             float range = self.GetSeeDistance();
             EntityAlive best = null; float bestDist = float.MaxValue;
             foreach (var ty in Classes)
@@ -424,7 +426,7 @@ public static class ThrallFindTargetPatch
                     float d = self.GetDistance(e);
                     if (d >= bestDist || d > range) continue;
                     if (BaitCheck.ActiveBait(e) != null || Thralls.InGrace(e.entityId)) continue;
-                    if (Thralls.SneakBlocks(self, lt, e)) continue;
+                    if (Thralls.SneakBlocks(self, lt, e) || Thralls.LeashBlocks(lt, e)) continue;
                     if (lt.Mode == 1 && !Thralls.DefendOk(self, lt, e)) continue;
                     if (!__instance.check(e)) continue;
                     best = e; bestDist = d;
@@ -576,9 +578,10 @@ public static class ThrallNoBlockHitPatch
     {
         try
         {
-            if (!BaitConfig.ThrallsSpareBlocks || hitInfo == null || hitInfo.tag == null || Thralls.Live.Count == 0) return true;
-            if (!GameUtils.IsBlockOrTerrain(hitInfo.tag)) return true;
-            return !(Thralls.IsThrall(_attackerEntityId) || Thralls.IsThrall(ownedEntityId));
+            if (hitInfo == null || hitInfo.tag == null || !GameUtils.IsBlockOrTerrain(hitInfo.tag)) return true;
+            if (BaitConfig.ThrallsSpareBlocks && Thralls.Live.Count > 0 && (Thralls.IsThrall(_attackerEntityId) || Thralls.IsThrall(ownedEntityId))) return false;
+            // 1.17.0: a wild creature going for bait (or eating it) leaves blocks alone too
+            return !(BaitConfig.BaitedSpareBlocks && Thralls.IsServer && Thralls.Baited(_attackerEntityId));
         }
         catch { return true; }
     }
@@ -593,8 +596,9 @@ public static class ThrallNoBlastBlocksPatch
     {
         try
         {
-            if (!BaitConfig.ThrallsSpareBlocks || !Thralls.IsServer) return true;
-            return !(Thralls.IsOrWasThrall(_entityThatCausedExplosion) || Thralls.IsOrWasThrall(__instance.entityId));
+            if (!Thralls.IsServer) return true;
+            if (BaitConfig.ThrallsSpareBlocks && (Thralls.IsOrWasThrall(_entityThatCausedExplosion) || Thralls.IsOrWasThrall(__instance.entityId))) return false;
+            return !(BaitConfig.BaitedSpareBlocks && Thralls.Baited(_entityThatCausedExplosion));
         }
         catch { return true; }
     }

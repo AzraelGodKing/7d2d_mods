@@ -37,6 +37,8 @@ public class ThrallRecord
     public bool Alpha;       // 1.12.0: tamed from a weekly Alpha creature
     public int LastFed;      // 1.15.0: game day of its last meal (hunger, see ThrallsBatch4.cs; 0 = not counted yet)
     public string LentBy;    // 1.17.0: the real owner's key while this thrall is on loan (see ThrallsTransfer.cs); null otherwise
+    public int Stars;        // 1.17.0: prestige stars (0-5, see ThrallsBatch5.cs)
+    public int DayMode = -1, NightMode = -1;   // 1.17.0: modes it switches to at dawn and dusk (-1 = off)
 }
 public class LiveThrall
 {
@@ -102,19 +104,21 @@ public static partial class Thralls
         string c = (cls ?? "").ToLowerInvariant();
         if (c.EndsWith("infernal") || c.EndsWith("charged")) return 3;
         if (c.EndsWith("radiated")) return 2;
-        if (c.EndsWith("feral")) return 1;
-        return 0;
+        if (c.EndsWith("feral")) return Math.Max(1, TagTier(cls) == 2 ? 3 : TagTier(cls) == 1 ? 2 : 0);
+        return TagTier(cls) == 2 ? 3 : TagTier(cls) == 1 ? 2 : 0;   // 1.17.0: elites level like radiated, bosses like charged
     }
     public static int FeedsNeeded(string cls, int level)
     {
         int extra = BaitConfig.FeedsPerLevelStep > 0 ? level / BaitConfig.FeedsPerLevelStep : 0;
         int need;
         if (IsAnimalClass(cls)) need = BaitConfig.FeedsForAnimal(cls) + extra;
+        else if (TagTier(cls) > 0) need = extra + BaitConfig.FeedsToTame + (TagTier(cls) == 2 ? BaitConfig.BossMeals : BaitConfig.EliteMeals);
         else
         {
             int t = TierOf(cls);
             need = extra + BaitConfig.FeedsToTame + (t == 3 ? BaitConfig.ChargedBonus : t == 2 ? BaitConfig.RadiatedBonus : t == 1 ? BaitConfig.FeralBonus : 0);
         }
+        if (HalfMealsEvent) need = Math.Max(1, (need + 1) / 2);
         return BaitConfig.MaxFeeds > 0 ? Math.Min(need, BaitConfig.MaxFeeds) : need;
     }
     public static string Pretty(string cls)
@@ -132,7 +136,7 @@ public static partial class Thralls
     static string Label(ThrallRecord r)
     {
         string b = string.IsNullOrEmpty(r.Name) ? Pretty(r.ClassName) : r.Name + " (" + Pretty(r.ClassName) + ")";
-        return b + (r.Level > 0 ? " Lv" + r.Level : "");
+        return b + (r.Level > 0 ? " Lv" + r.Level : "") + StarText(r);
     }
 
     public static string KeyOf(EntityPlayer p)
@@ -245,6 +249,8 @@ public static partial class Thralls
         LoadOwners();
         LoadTeams();
         LoadPlayers();
+        LoadEvent();
+        ClashCheck();
         LoadLedger();
         LoadAudit();
         stationsLoaded = false;
@@ -281,7 +287,7 @@ public static partial class Thralls
                       .Append('\t').Append(r.AutoRevive ? "1" : "0").Append('\t').Append(r.AutoHeal ? "1" : "0")
                       .Append('\t').Append(r.Perks ?? "").Append('\t').Append(r.Guard ? "1" : "0").Append('\t').Append(r.Patrol ? "1" : "0").Append('\t').Append(r.PatrolPts ?? "")
                       .Append('\t').Append(r.BmCalled ? "1" : "0").Append('\t').Append(r.BmPrevMode).Append('\t').Append(r.Deaths).Append('\t').Append(r.TamedAt)
-                      .Append('\t').Append(r.Xp).Append('\t').Append(r.SecondChance ? "1" : "0").Append('\t').Append(r.Alpha ? "1" : "0").Append('\t').Append(r.LastFed).Append('\t').Append(r.LentBy ?? "").Append('\n');
+                      .Append('\t').Append(r.Xp).Append('\t').Append(r.SecondChance ? "1" : "0").Append('\t').Append(r.Alpha ? "1" : "0").Append('\t').Append(r.LastFed).Append('\t').Append(r.LentBy ?? "").Append('\t').Append(r.Stars).Append('\t').Append(r.DayMode).Append('\t').Append(r.NightMode).Append('\n');
             string text = sb.ToString();
             WriteSafe(FilePath, text);
             KeepCopy(text);
@@ -787,6 +793,7 @@ public static partial class Thralls
                 Log.Out("[Bait] thrall died: " + Label(rec) + " (#" + victim.entityId + ") " + why + " at " + victim.position);
                 LogDeath(rec, why);
                 rec.Deaths++;
+                Batch5Down(rec);
                 var downedOwner = W != null ? W.GetEntity(lt.OwnerEntityId) as EntityPlayer : null;
                 if (downedOwner != null && TryAutoRevive(rec, downedOwner, why)) { Flush(); return; }
                 if (BaitConfig.ReviveSeconds > 0)
@@ -866,6 +873,7 @@ public static partial class Thralls
         if (rec == null) return;
         rec.Kills++;
         dirty = true;
+        Batch5Kill(lt, rec, killer, victim, shared);
         UiKill(lt.OwnerEntityId, rec, victim, shared);
         if (!shared) OwnerCredit(lt, victim);
         int per = Math.Max(1, BaitConfig.KillsPerLevel);

@@ -78,13 +78,17 @@ public static partial class Thralls
                   // 1.12.0: kills toward the next level, second chance, Alpha
                   + "|" + r.Xp + "|" + (r.SecondChance ? 1 : 0) + "|" + (r.Alpha ? 1 : 0)
                   // 1.17.0: who lent it to you (blank when it's yours)
-                  + "|" + (IsBorrowed(r) ? Clean(NameOfKey(r.LentBy)) : ""));
+                  + "|" + (IsBorrowed(r) ? Clean(NameOfKey(r.LentBy)) : "")
+                  // stars, elite/boss tier, day mode, night mode
+                  + "|" + r.Stars + "|" + TierWord(r.ClassName) + "|" + r.DayMode + "|" + r.NightMode);
         }
         // teams: TM|<count>|name:size,name:size (older Bait UI ignores it)
         var tl = new List<string>();
         foreach (var tm in TeamsOf(key)) tl.Add(Clean(tm.Name).Replace(':', ' ').Replace(',', ' ') + ":" + list.FindAll(r => tm.Ids.Contains(r.Id)).Count);
         l.Add("TM|" + tl.Count + "|" + string.Join(",", tl.ToArray()));
         UiTransferRecords(key, me, l);
+        l.Add(UiBmRecord(key));
+        l.Add("EV|" + EventKind() + "|" + (eventUntil > 0 ? Math.Max(0, (eventUntil - NowSec()) / 60) : 0) + "|" + (AssistOn(key) ? 1 : 0) + "|" + (SentryOn(key) ? 1 : 0));
         return l;
     }
 
