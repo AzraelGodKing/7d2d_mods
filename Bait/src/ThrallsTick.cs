@@ -11,7 +11,7 @@ public static partial class Thralls
     public static void OnShutdown(ref ModEvents.SGameShutdownData _d)
     {
         Flush(); FlushStations(); Live.Clear(); bodies.Clear(); liveByRecord.Clear(); levels.Clear(); scanned.Clear(); loaded = false; rosterBroken = false;
-        stationsLoaded = false; alphas.Clear(); gotos.Clear(); duelOf.Clear(); challenges.Clear(); offers.Clear(); packGuards.Clear(); deadSeen.Clear(); rushUntil.Clear(); lastCmd.Clear();
+        stationsLoaded = false; Batch5Reset(); alphas.Clear(); gotos.Clear(); duelOf.Clear(); challenges.Clear(); offers.Clear(); packGuards.Clear(); deadSeen.Clear(); rushUntil.Clear(); lastCmd.Clear();
     }
 
     public static void OnUpdate(ref ModEvents.SGameUpdateData _d)
@@ -67,6 +67,7 @@ public static partial class Thralls
             if (k == null) continue;
             online[k] = p;
             CheckOwner(p, k);
+            ClashTell(p, k);
             LedgerTick(p, k, now);
         }
 
@@ -267,6 +268,7 @@ public static partial class Thralls
         if (ShortCommand(me, key, verb, a)) { Flush(); return true; }
         NoteLast(key, verb, a);
         if (BorrowedRefused(me, verb, arg, list)) { Flush(); return true; }
+        if (Batch5Command(me, owner, key, verb, arg, arg2, a, list)) { Flush(); return true; }
 
         switch (verb)
         {
@@ -379,6 +381,7 @@ public static partial class Thralls
                 if (t.Count != 1) { Tell(me, "Usage: /thrall name <number> <name>   (\"clear\" removes it)"); break; }
                 string nm = a.Length > 3 ? string.Join(" ", a, 3, a.Length - 3) : "";
                 nm = nm.Replace('\t', ' ').Replace('\n', ' ').Trim();
+                if (nm.ToLowerInvariant() == "random") nm = RandomName(t[0], list);
                 string bad = nm.ToLowerInvariant() == "clear" ? null : NameProblem(nm);
                 if (bad != null) { Tell(me, bad); break; }
                 t[0].Name = (nm.Length == 0 || nm.ToLowerInvariant() == "clear") ? null : nm;
@@ -486,11 +489,12 @@ public static partial class Thralls
             {
                 if (!IsAdmin(me)) { Tell(me, "Admins only."); break; }
                 string sub = arg ?? "who";
-                string usage = "/thrall admin who | list <player> | release <player> <n> | limit <player> <owned> <active> | give <from> <to> | heal|revive|tp <player> <n|all> | log [n] | banword list|add|remove <word> | ui [player] | webhook [reload|test|on|off]";
+                string usage = "/thrall admin who | backup [name]|list|restore <name> | list <player> | release <player> <n> | limit <player> <owned> <active> | give <from> <to> | heal|revive|tp <player> <n|all> | log [n] | banword list|add|remove <word> | ui [player] | webhook [reload|test|on|off]";
                 if (sub == "log") { AuditCommand(me, a); break; }
                 if (sub == "banword") { BanwordCommand(me, a); break; }
                 if (sub == "ui") { AdminUiCommand(me, a); break; }
                 if (sub == "webhook") { WebhookCommand(me, a); break; }
+                if (sub == "backup") { BackupCommand(me, a); break; }
                 if (AdminCare(me, sub, a)) { Audit(me, "admin " + string.Join(" ", a, 2, a.Length - 2)); break; }
                 if (sub == "who")
                 {
@@ -598,7 +602,7 @@ public static partial class Thralls
                 break;
             }
             default:
-                Tell(me, "/thrall list | hp | name <n> <name> | call <n> | stow [n|all|active|tethered] | stay/follow <n|all> | mode <n|all> aggressive|defensive|passive|invulnerable | heal <n> | revive <n> | autorevive/autoheal <n|all> [on|off] | here [n] | where [n] | team list|save|call|delete | move <n> <pos|top|up|down> | deaths | perk <n> [perk] | guard <n|all> [radius] | patrol <n> add|start|stop|clear | bloodmoon off|call|fight|both | top [kills] | scout <n> | evolve <n> | tether <n|all> [radius] | untether <n|all> | release <n> | kill <n|all> | exclude list|add|remove <class> | config [name value] | config preset casual|default|hardcore | scream <n> | pvp on|off | duel <player> <n> | secondchance <n> | retire <n> | kennel <n|all> | goto <n> x y z | stats [server] | treat <n|all> [damage|speed] [plain|rich|feast] | feed <n|all> | fetch on|off | distance <blocks>|default | give/lend <n> <player> | accept | decline | reclaim [n|all] | return [n|all] | alias <name> <command> | last | admin ...   (/t works too)");
+                Tell(me, "/thrall list | hp | name <n> <name> | call <n> | stow [n|all|active|tethered] | stay/follow <n|all> | mode <n|all> aggressive|defensive|passive|invulnerable | heal <n> | revive <n> | autorevive/autoheal <n|all> [on|off] | here [n] | where [n] | team list|save|call|delete | move <n> <pos|top|up|down> | deaths | perk <n> [perk] | guard <n|all> [radius] | patrol <n> add|start|stop|clear | bloodmoon off|call|fight|both | top [kills] | scout <n> | evolve <n> | tether <n|all> [radius] | untether <n|all> | release <n> | kill <n|all> | exclude list|add|remove <class> | config [name value] | config preset casual|default|hardcore | scream <n> | pvp on|off | duel <player> <n> | secondchance <n> | retire <n> | kennel <n|all> | goto <n> x y z | stats [server] | treat <n|all> [damage|speed] [plain|rich|feast] | feed <n|all> | fetch on|off | distance <blocks>|default | give/lend <n> <player> | accept | decline | reclaim [n|all] | return [n|all] | retreat | assist on|off | sentry on|off | swap <out> <in> | name <n> random | prestige <n> | daynight <n|all> <day> <night>|off | event | alias <name> <command> | last | admin ...   (/t works too)");
                 break;
         }
         Flush();

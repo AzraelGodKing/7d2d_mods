@@ -406,7 +406,8 @@ public static partial class Thralls
     static readonly string[] KnownVerbs = { "list", "hp", "call", "stow", "tether", "untether", "release", "kill", "name", "stay", "follow", "mode", "heal",
         "revive", "autorevive", "autoheal", "here", "where", "team", "teams", "move", "deaths", "perk", "perks", "guard", "patrol", "bloodmoon", "bm", "top",
         "scout", "evolve", "admin", "exclude", "config", "scream", "pvp", "duel", "secondchance", "retire", "alias", "last", "kennel", "goto", "stats", "hello", "ui", "help",
-        "give", "lend", "accept", "decline", "reclaim", "return" };
+        "give", "lend", "accept", "decline", "reclaim", "return",
+        "retreat", "assist", "sentry", "swap", "prestige", "daynight", "event" };
 
     static string AliasOf(string key, string verb) { return PGet(key, "al." + verb); }
 
@@ -463,10 +464,10 @@ public static partial class Thralls
     // ------------------------------------------------------------------ S61 catch-up, S63 owner XP, S64 quest credit
     static int CatchUpCredit(ThrallRecord rec)
     {
-        if (!BaitConfig.CatchUpXp) return 1;
+        if (!BaitConfig.CatchUpXp) return DoubleXpEvent ? 2 : 1;
         int best = 0;
         foreach (var r in RosterOf(rec.OwnerKey)) if (r.Level > best) best = r.Level;
-        return best - rec.Level > BaitConfig.CatchUpGap ? 2 : 1;
+        return (best - rec.Level > BaitConfig.CatchUpGap ? 2 : 1) * (DoubleXpEvent ? 2 : 1);
     }
 
     static void OwnerCredit(LiveThrall lt, EntityAlive victim)
@@ -909,6 +910,7 @@ public static partial class Thralls
         DuelTick(world, now);
         GotoTick(world, now);
         Batch4Second(world, now);
+        Batch5Second(world, now);
     }
 
     static void Batch3Slow(World world, Dictionary<string, EntityPlayer> online, float now)
@@ -917,5 +919,6 @@ public static partial class Thralls
         FeederTick(world, online, now);
         AlphaTick(world, online);
         Batch4Slow();
+        Batch5Slow(world, now);
     }
 }
