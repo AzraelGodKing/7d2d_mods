@@ -16,6 +16,11 @@ TRAILING_PARENS = re.compile(r"\s*\([^()]*\)\s*$")
 # The exact limit is not published; 50 keeps every name well inside it.
 NEXUS_NAME_MAX = 50
 
+# Nexus v3 also rejects CreateModFileVersionRequest.description past its max length (422).
+# Nexus file descriptions are capped at 255 characters; 250 leaves a little room.
+NEXUS_DESCRIPTION_MAX = 250
+INSTALL_LINE = "Extract into the 7 Days to Die Mods folder."
+
 
 def parse_version(about: str) -> str:
     match = VERSION.search(about)
@@ -49,6 +54,42 @@ def nexus_file_name(name: str, version: str, limit: int = NEXUS_NAME_MAX) -> str
             cut = cut.rsplit(" ", 1)[0]
         base = cut.rstrip(" -:(,")
     return f"{base}{suffix}"
+
+
+def nexus_file_description(description: str, limit: int = NEXUS_DESCRIPTION_MAX) -> str:
+    """Description for the Nexus Files tab: the ModInfo description plus the install line, under `limit`.
+
+    A long description keeps as many whole sentences as fit, else it is cut on a word with "...".
+    The install line is dropped only if even one sentence would not fit with it.
+    """
+    desc = " ".join(description.split())
+    tail = "\n\n" + INSTALL_LINE
+    full = desc + tail if desc else INSTALL_LINE
+    if len(full) <= limit:
+        return full
+
+    def fit(text: str, room: int) -> str:
+        if len(text) <= room:
+            return text
+        sentences = re.split(r"(?<=[.!?])\s+", text)
+        kept = ""
+        for sentence in sentences:
+            nxt = f"{kept} {sentence}".strip()
+            if len(nxt) > room:
+                break
+            kept = nxt
+        if kept:
+            return kept
+        cut = text[: max(0, room - 3)].rstrip()
+        if " " in cut:
+            cut = cut.rsplit(" ", 1)[0]
+        return cut.rstrip(" -:;,(") + "..."
+
+    room = limit - len(tail)
+    short = fit(desc, room)
+    if len(short) >= 40:
+        return short + tail
+    return fit(desc, limit)
 
 
 def write_github_output(path: Path, values: dict[str, str]) -> None:
@@ -86,6 +127,7 @@ def main() -> int:
         "version": version,
         "display_name": name,
         "nexus_file_name": nexus_file_name(name, version),
+        "nexus_file_description": nexus_file_description(description),
         "changelog_md": description,
         "changelog_bbcode": description,
     }
