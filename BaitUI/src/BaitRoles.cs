@@ -270,7 +270,7 @@ public class XUiC_AzraelBaitStats : XUiController
         else if (string.IsNullOrEmpty(t.EvolveTo)) sb.Append("Evolution: no stronger version of this one.");
         else
         {
-            string to = Localization.Get(t.EvolveTo); if (string.IsNullOrEmpty(to)) to = t.EvolveTo;
+            string to = BaitData.Loc(t.EvolveTo); if (string.IsNullOrEmpty(to)) to = t.EvolveTo;
             sb.Append("Evolution: becomes ").Append(to).Append(t.Level >= ev ? ", ready now (" : " at level " + ev + " (").Append(Cfg("EvolveFeastCost", 3)).Append(" Feast bait)");
         }
         return sb.ToString();

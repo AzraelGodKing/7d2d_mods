@@ -677,7 +677,7 @@ public class XUiC_AzraelBaitAdmin : XUiController
         catch (Exception e) { Log.Warning("[BaitUI] creature list: " + e.Message); }
         return classes;
     }
-    public static string Pretty(string cls) { string l = Localization.Get(cls); return string.IsNullOrEmpty(l) ? cls : l; }
+    public static string Pretty(string cls) { string l = BaitData.Loc(cls); return string.IsNullOrEmpty(l) ? cls : l; }
 
     void Press(int row, int b)
     {

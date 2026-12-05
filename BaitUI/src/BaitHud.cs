@@ -238,7 +238,7 @@ public partial class BaitHud : MonoBehaviour
                     if (mine) continue;
                     var e = BaitData.Live(kv.Key);
                     if (e == null) continue;
-                    string cn = e.EntityClass != null ? Localization.Get(EntityClass.list[e.entityClass].entityClassName) : "Thrall";
+                    string cn = e.EntityClass != null ? BaitData.Loc(EntityClass.list[e.entityClass].entityClassName) : "Thrall";
                     var ow = e.world != null ? e.world.GetEntity(kv.Value) as EntityPlayer : null;
                     string label = (ow != null ? ow.PlayerDisplayName + "'s " : "") + cn;
                     Plate(cam, p, e, label, HpFrac(e), UiSettings.BarColor(HpFrac(e), HpColor(HpFrac(e))), null, 45f);
@@ -307,7 +307,7 @@ public partial class BaitHud : MonoBehaviour
         if (l == null || Time.time - l.At > 3f) return;
         var e = BaitData.Live(l.EntityId);
         if (e == null) return;
-        string cn = Localization.Get(EntityClass.list[e.entityClass].entityClassName);
+        string cn = BaitData.Loc(EntityClass.list[e.entityClass].entityClassName);
         string what = cn + (l.Level > 0 ? " Lv" + l.Level : "");
         string st; Color c;
         switch (l.Status)
