@@ -30,5 +30,11 @@
 		<window_group name="azraelBaitTransfer" defaultselected="tdecline">
 			<window name="windowAzraelBaitTransfer" />
 		</window_group>
+		<window_group name="azraelBaitHelp" defaultselected="close">
+			<window name="windowAzraelBaitHelp" />
+		</window_group>
+		<window_group name="azraelBaitCompare" defaultselected="close">
+			<window name="windowAzraelBaitCompare" />
+		</window_group>
 	</append>
 </configs>

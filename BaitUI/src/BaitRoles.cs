@@ -197,6 +197,7 @@ public class XUiC_AzraelBaitStats : XUiController
             Transfer.OpenPick(xui, t, false);
         }, "Give it to another player for good (they have to accept and be close to you). A borrowed one goes back to its owner");
         Hook("lend", () => { var t = T; if (t != null && !t.Borrowed) Transfer.OpenPick(xui, t, true); }, "Lend it to another player until you take it back");
+        Hook("fav", () => B5.ToggleFav(T), "Favourite: it stays at the top of the roster whatever the sort or filter");
         Hook("lentout", () => Transfer.OpenLent(xui), "Thralls you lent out: take them back from anywhere");
         Hook("prevthrall", () => Step(-1));
         Hook("nextthrall", () => Step(1));
@@ -260,6 +261,7 @@ public class XUiC_AzraelBaitStats : XUiController
         sb.Append("mode ").Append(BaitData.ModeWord(t.Mode)).Append("     auto-revive ").Append(t.AutoRevive ? "on" : "off").Append("     auto-heal ").Append(t.AutoHeal ? "on" : "off").Append('\n');
         if (t.Alpha || t.SecondChance)
             sb.Append(t.Alpha ? "Alpha: tamed from a roaming Alpha, it started with bonus levels.   " : "").Append(t.SecondChance ? "Second chance: it comes back once from its next death." : "").Append('\n');
+        sb.Append(B5.StatsLine(t));
         int l1 = Cfg("PerkLevel1", 10), l2 = Cfg("PerkLevel2", 25), l3 = Cfg("PerkLevel3", 50);
         sb.Append("Perks: ").Append(PerkWords(t.Perks)).Append("   (").Append(t.Perks.Length).Append(" of ").Append(t.PerkSlots).Append(" slots used");
         int nextSlot = t.Level < l1 ? l1 : t.Level < l2 ? l2 : t.Level < l3 ? l3 : 0;
@@ -289,6 +291,7 @@ public class XUiC_AzraelBaitStats : XUiController
             case "stitle": value = t == null ? L.T("Thrall page") : t.Idx + ". " + (t.Alpha ? "[Alpha] " : "") + t.Label + (string.IsNullOrEmpty(t.Name) ? "" : " (" + t.Pretty + ")") + "   Lv " + t.Level + (t.Borrowed ? "   (" + L.T("borrowed from") + " " + t.LentBy + ")" : ""); return true;
             case "sbody": value = Body(t); return true;
             case "carehdr": value = L.T("Care"); return true;
+            case "favtxt": value = t == null ? "" : (B5.IsFav(t) ? "[ffd966]" + L.T("Favourite") + "[-]" : L.T("Favourite") + "?"); return true;
             case "perkhdr": value = L.T("Perks") + (t == null ? "" : "  (" + t.Perks.Length + "/" + t.PerkSlots + ")"); return true;
             case "posthdr": value = L.T("Post and patrol"); return true;
             case "morehdr": value = L.T("More"); return true;

@@ -49,6 +49,8 @@ public class UiThrall
     // Bait 1.17.0+
     public string LentBy = "";   // the owner's name while it's borrowed (blank when it's yours)
     public bool Borrowed { get { return !string.IsNullOrEmpty(LentBy); } }
+    public int Stars, DayMode = -1, NightMode = -1;   // prestige stars; day/night modes (-1 = not set)
+    public string Tier = "";                           // "elite", "boss" or blank (Bait 1.17.0 S77)
     public string Pretty { get { string l = BaitData.Loc(Cls); return string.IsNullOrEmpty(l) ? Cls : l; } }
     public string Label { get { return string.IsNullOrEmpty(Name) ? Pretty : Name; } }
 }
@@ -63,14 +65,14 @@ public static class BaitData
     // A creature's localized name without NGUI colour codes ([FFB800]...[-]) or line breaks. Overhaul mods such as
     // PROJECT Z colour their boss names, and the HUD's name tags would print the codes as text.
     static readonly System.Text.RegularExpressions.Regex ColourCode = new System.Text.RegularExpressions.Regex(@"\[(?:[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|-|/?[bius]|/?sub|/?sup|c|/c)\]");
-    public static string Plain(string s)
+    public static string NoCodes(string s)
     {
         if (string.IsNullOrEmpty(s)) return s;
         s = ColourCode.Replace(s, "").Replace("\\n", " ").Replace('\n', ' ').Replace('\r', ' ');
         while (s.Contains("  ")) s = s.Replace("  ", " ");
         return s.Trim();
     }
-    public static string Loc(string key) { return Plain(Localization.Get(key)); }
+    public static string Loc(string key) { return NoCodes(Localization.Get(key)); }
     public static readonly List<UiThrall> Thralls = new List<UiThrall>();
     public static readonly List<string[]> Config = new List<string[]>();   // name, value, type (i f b)
     public static readonly List<string> Exclude = new List<string>();
@@ -114,7 +116,7 @@ public static class BaitData
     public static void Reset()
     {
         Thralls.Clear(); Teams.Clear(); Look = null; BmMode = ""; Kills.Clear(); LevelUpAt.Clear(); BaitCounts = false; Config.Clear(); Exclude.Clear(); Feeds.Clear(); All.Clear(); Owner.Clear(); HelloGaveUp = false; ServerVersion = ""; ServerHasOwners = false;
-        AnimalFeeds.Clear(); Caps.Clear(); Alphas.Clear(); Targets.Clear(); AdminPlayers.Clear(); AdminRoster.Clear(); Transfer.Clear(); PvpOn = false; PvpAllowed = false; HasFollow = false; FollowOwn = false; Kennels = 0; SelectedIdx = -1; Session.Clear(); seenRoster = false;
+        AnimalFeeds.Clear(); Caps.Clear(); Alphas.Clear(); Targets.Clear(); AdminPlayers.Clear(); AdminRoster.Clear(); Transfer.Clear(); B5.Clear(); PvpOn = false; PvpAllowed = false; HasFollow = false; FollowOwn = false; Kennels = 0; SelectedIdx = -1; Session.Clear(); seenRoster = false;
         HasData = false; Admin = false; Status = ""; Version++;
     }
 
@@ -167,7 +169,8 @@ public static class BaitData
                         Tether = I(At(f, 7)) == 1, Radius = Fl(At(f, 8)), Mode = I(At(f, 9)), Stay = I(At(f, 10)) == 1, Down = L(At(f, 11)), Name = At(f, 12), AutoRevive = I(At(f, 13)) == 1, AutoHeal = I(At(f, 14)) == 1, At = Time.time,
                         Perks = At(f, 15), Guard = I(At(f, 16)) == 1, Patrol = I(At(f, 17)) == 1, PatrolPts = I(At(f, 18)), Deaths = I(At(f, 19)), TamedAt = L(At(f, 20)),
                         PerkSlots = I(At(f, 21)), EvolveTo = At(f, 22), HasPos = At(f, 23).Length > 0, Pos = new Vector3(Fl(At(f, 23)), Fl(At(f, 24)), Fl(At(f, 25))),
-                        Xp = f.Length > 26 ? I(At(f, 26)) : -1, SecondChance = At(f, 27) == "1", Alpha = At(f, 28) == "1", LentBy = At(f, 29)
+                        Xp = f.Length > 26 ? I(At(f, 26)) : -1, SecondChance = At(f, 27) == "1", Alpha = At(f, 28) == "1", LentBy = At(f, 29),
+                        Stars = I(At(f, 30)), Tier = At(f, 31), DayMode = f.Length > 32 ? I(At(f, 32)) : -1, NightMode = f.Length > 33 ? I(At(f, 33)) : -1
                     });
                     if (pendT.Count >= pendTn) CommitT();
                     break;
@@ -229,6 +232,9 @@ public static class BaitData
                     }
                     Version++;
                     break;
+                case "BM": B5.ReadBm(At(f, 1) == "1", At(f, 2)); Version++; break;
+                case "EV": B5.ReadEvent(At(f, 1), I(At(f, 2)), At(f, 3) == "1", At(f, 4) == "1"); Version++; break;
+                case "RA": B5.ReadRare(At(f, 1)); break;
                 case "FD": ReadPairs(AnimalFeeds, At(f, 1)); Version++; break;
                 case "CP": ReadPairs(Caps, At(f, 1)); Version++; break;
                 case "AL":
@@ -428,12 +434,18 @@ public static class BaitData
         foreach (var t in Thralls)
         {
             bool animal = t.Cls != null && t.Cls.StartsWith("animal", StringComparison.OrdinalIgnoreCase);
-            if (UiSettings.Filter == 1 && animal || UiSettings.Filter == 2 && !animal) continue;
+            if ((UiSettings.Filter == 1 && animal || UiSettings.Filter == 2 && !animal) && !B5.IsFav(t)) continue;
             if (Search.Length > 0 && t.Label.IndexOf(Search, StringComparison.OrdinalIgnoreCase) < 0 && t.Pretty.IndexOf(Search, StringComparison.OrdinalIgnoreCase) < 0 && t.Idx.ToString() != Search) continue;
             l.Add(t);
         }
         if (UiSettings.Sort == 1) l.Sort((a, b) => b.Level != a.Level ? b.Level.CompareTo(a.Level) : a.Idx.CompareTo(b.Idx));
         else if (UiSettings.Sort == 2) l.Sort((a, b) => { float ha = HpSortKey(a), hb = HpSortKey(b); return ha != hb ? ha.CompareTo(hb) : a.Idx.CompareTo(b.Idx); });
+        // U35: favourites stay at the top whatever the sort (a stable pass keeps the sort inside each group)
+        if (B5.Favs.Count > 0)
+        {
+            var fav = l.FindAll(B5.IsFav);
+            if (fav.Count > 0) { l.RemoveAll(B5.IsFav); l.InsertRange(0, fav); }
+        }
         return l;
     }
 
@@ -632,6 +644,7 @@ public static class UiSettings
                     case "partyx": float px; if (float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out px)) PartyX = Mathf.Clamp01(px); break;
                     case "partyy": float py; if (float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out py)) PartyY = Mathf.Clamp01(py); break;
                     case "scale": float sc; if (float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out sc)) Scale = Mathf.Clamp(sc, 0.5f, 4f); break;
+                    default: B5.Load(k, v, on); break;
                 }
             }
         }
@@ -660,7 +673,7 @@ public static class UiSettings
                 "\ntargetlines=" + (TargetLines ? "on" : "off") + "\ndownedpanel=" + (DownedPanel ? "on" : "off") + "\nsetuppopup=" + (SetupPopup ? "on" : "off") +
                 "\nkillfilter=" + KillFilterNames[Mathf.Clamp(KillFilter, 0, 2)] + "\nthrallmod=" + ModNames[Mathf.Clamp(ThrallMod, 0, 3)] + "\ntab=" + Tab + "\ncols=" + ColsText() +
                 "\nwinscale=" + WinScale.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "\ngotokey=" + GotoKey +
-                "\npartyx=" + PartyX.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture) + "\npartyy=" + PartyY.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture) + "\n");
+                "\npartyx=" + PartyX.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture) + "\npartyy=" + PartyY.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture) + "\n" + B5.SaveText());
         }
         catch (Exception e) { Log.Warning("[BaitUI] settings save: " + e.Message); }
     }
