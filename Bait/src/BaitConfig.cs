@@ -47,6 +47,10 @@ public static class BaitConfig
     public static int HungerDays = 3;
     public static bool DailyTameBonus = true;   // a player's meals count double until they finish their first tame of the game day
     public static bool BossesNeedFeast = true;  // bosses (boss in their entity tags or class name) only eat Feast Bait toward taming, like Alphas
+    // 1.17.0: giving and lending thralls (/thrall give, lend, accept, reclaim, return)
+    public static bool ThrallTransfer = true;   // players may give or lend thralls to each other
+    public static float TransferRange = 20f;    // both players have to be this close to each other to offer and to accept
+    public static int TransferOfferSeconds = 60; // how long an offer waits for /thrall accept
     public static bool ThrallsStripAuras = true;   // thralls lose aura buffs that put effects on everything near them (PROJECT Z elite radiation, boss auras)
     public static bool ThrallsSpareBlocks = true;   // true: thralls never damage blocks (swings, spit and other shots, explosions such as a Demolisher's)
     public static bool BleedCanKillThralls = false; // false: bleeding (and other blood loss) stops at 1 HP on a thrall; only a real hit can finish it

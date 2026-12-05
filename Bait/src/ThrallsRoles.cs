@@ -549,7 +549,7 @@ public static partial class Thralls
                     string st = Live.ContainsKey(e.entityId) ? "mine"
                               : BaitConfig.Exclude.Contains(cls) ? "excluded"
                               : f != null && f.Owner != id && f.Count > 0 ? "other"
-                              : key != null && RosterOf(key).Count >= MaxOwnedFor(key) ? "full" : "ok";
+                              : key != null && HeldCount(key) >= MaxOwnedFor(key) ? "full" : "ok";
                     rec = "L|" + e.entityId + "|" + cur + "|" + FeedsNeeded(cls, LevelOf(e.entityId)) + "|" + st + "|" + LevelOf(e.entityId);
                 }
             }

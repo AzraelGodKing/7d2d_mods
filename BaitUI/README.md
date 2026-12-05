@@ -4,6 +4,14 @@ Optional **client side** add-on for [Zombie and Animal Bait](../Bait/README.md).
 It needs the Bait mod (1.3.0 or newer) on the server. Players without it lose nothing: the server only sends data to players whose client says hello.
 
 
+## New in 1.11.0
+
+- **Give and Lend** on the thrall page: pick a player from the list of everyone online (players farther than the server's `TransferRange` show as "too far"), and Bait sends them the offer. On a borrowed thrall the Give button says **Return** and hands it back.
+- **Offer popup:** when someone offers you a thrall, a window shows who, which thrall, whether it's a gift or a loan and how long you have, with **Accept** and **Decline**. It waits until no other window is open.
+- **Lent out (n)** on the thrall page lists what you lent and to whom; click one to take it back, or **Take all back**.
+- The thrall page title shows "(borrowed from <owner>)" on a borrowed thrall.
+- Needs Bait 1.17.0 on the server. Without it the new buttons stay blank.
+
 ## New in 1.10.0
 
 - **Follow distance** on the Groups tab: `-` and `+` move your thralls' follow distance one block closer or farther, and the middle button ("Follow: 5 m") goes back to the server default (shown with a `*`). Needs Bait 1.16.0 on the server; the range is the server's `PlayerFollowMin` to `PlayerFollowMax`.

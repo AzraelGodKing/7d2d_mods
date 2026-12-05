@@ -3,10 +3,10 @@
   "name": "Zombie and Animal Bait - Client UI",
   "game": "7-days-to-die",
   "description": "Optional client add-on for Zombie and Animal Bait: a tabbed thrall roster window (Home key) with a command bar, a page per thrall, a bestiary and a session summary, name tags with HP bars, a party list, fed progress tags and an admin settings window. Needs the Bait mod on the server.",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "screenshots": [],
   "download": {
-    "file": "zombie-and-animal-bait-ui-1.10.0.zip"
+    "file": "zombie-and-animal-bait-ui-1.11.0.zip"
   },
   "links": {
     "steam": null,
