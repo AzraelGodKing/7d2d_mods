@@ -10,6 +10,15 @@ It needs the Bait mod (1.3.0 or newer) on the server. Players without it lose no
 - **Offer popup:** when someone offers you a thrall, a window shows who, which thrall, whether it's a gift or a loan and how long you have, with **Accept** and **Decline**. It waits until no other window is open.
 - **Lent out (n)** on the thrall page lists what you lent and to whom; click one to take it back, or **Take all back**.
 - The thrall page title shows "(borrowed from <owner>)" on a borrowed thrall.
+- **Creature icons** and **Elite/Boss badges** on roster rows (badges also on name tags, the thrall page and the bestiary), and prestige stars after the name.
+- **Drag a row** up or down to move it. **Ctrl+click** rows to pick several: Call/Stow, Stay/Follow and Mode on a picked row act on all of them.
+- **Favourites** (thrall page) stay at the top of the roster with a star. **Compare** (Tools) shows two picked thralls side by side.
+- **Help** pages: the `?` by the tabs, or Tools > Help.
+- **HUD:** a bait counter above the toolbelt, mode icons over thralls (sword, shield, dove, star), a boss bar when your thralls fight an elite or boss, a blood moon panel with each thrall's kills tonight, a mini roster beside the inventory (click to call or stow), and rare creature alerts with an on-screen marker.
+- **Look key** (End): aim at one of your thralls and press it to swap follow and stay.
+- **Toasts:** choose where they show and for how long (Display tab). The tame banner is one of them.
+- **Groups tab:** Retreat, Party assist and Sentry alerts buttons. A running taming event shows in the title bar.
+- Each new HUD part can be turned off on the Display tab.
 - Needs Bait 1.17.0 on the server. Without it the new buttons stay blank.
 
 ## New in 1.10.0
