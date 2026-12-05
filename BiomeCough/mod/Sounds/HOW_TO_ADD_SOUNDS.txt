@@ -1,0 +1,23 @@
+How to use your own cough sounds
+================================
+
+1. Put your sound files in this Sounds folder. Formats: .ogg, .wav or .mp3.
+   Any number of files: one is picked at random each time you would cough.
+
+2. Optional, different sounds for male and female characters:
+   - files in Sounds/Male    play only for a male character
+   - files in Sounds/Female  play only for a female character
+   - files right here in Sounds play for both
+   A character with no files of its own uses the ones in Sounds.
+
+3. In game, type /cough in chat, then press "Reload my files" and "Use my files".
+   (Or set Mode=Custom in settings.txt and restart the game.)
+
+Tips
+- Short clips work best (about 1 to 3 seconds). A new cough waits until the last one finishes.
+- Keep the volume in your file about as loud as the game. The Volume slider in /cough turns it down.
+- .ogg is the most reliable format. A .wav must be plain PCM (16-bit is fine).
+- Filenames don't matter, but avoid odd characters like # or %.
+- If a file doesn't play, check the game log (F1 console or output_log) for a "[BiomeCough]" line.
+
+These sounds only play on your PC. Other players hear their own cough unless they install the mod too.
