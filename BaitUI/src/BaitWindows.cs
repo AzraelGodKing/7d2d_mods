@@ -58,10 +58,19 @@ public class XUiC_AzraelBaitRoster : XUiController
         for (int i = 1; i <= Rows; i++)
         {
             int row = i;
-            Hook("r" + i + "sel", () => { var t = At(row); if (t != null) { BaitData.SelectedIdx = BaitData.SelectedIdx == t.Idx ? -1 : t.Idx; seen = -1; } });
-            Hook("r" + i + "call", () => { var t = At(row); if (t != null) BaitData.Cmd(t.Active ? "/thrall stow " + t.Idx : "/thrall call " + t.Idx); });
-            Hook("r" + i + "stay", () => { var t = At(row); if (t != null) BaitData.Cmd((t.Stay ? "/thrall follow " : "/thrall stay ") + t.Idx); });
-            Hook("r" + i + "mode", () => { var t = At(row); if (t != null) BaitData.Cmd("/thrall mode " + t.Idx + " " + BaitData.ModeWord((t.Mode + 1) % 4)); });
+            Hook("r" + i + "sel", () =>
+            {
+                var t = At(row); if (t == null) return;
+                if (Time.time - dragEndAt < 0.25f) return;   // the release of a row drag is not a click
+                // U16: Ctrl+click picks several rows
+                if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) { if (!B5.Multi.Remove(t.Idx)) B5.Multi.Add(t.Idx); seen = -1; return; }
+                BaitData.SelectedIdx = BaitData.SelectedIdx == t.Idx ? -1 : t.Idx; seen = -1;
+            });
+            // a button on a picked row acts on every picked row (U16)
+            Hook("r" + i + "call", () => { var t = At(row); if (t != null) foreach (var x in Targets(t)) BaitData.Cmd(t.Active ? "/thrall stow " + x.Idx : "/thrall call " + x.Idx); });
+            Hook("r" + i + "stay", () => { var t = At(row); if (t != null) foreach (var x in Targets(t)) BaitData.Cmd((t.Stay ? "/thrall follow " : "/thrall stay ") + x.Idx); });
+            Hook("r" + i + "mode", () => { var t = At(row); if (t != null) foreach (var x in Targets(t)) BaitData.Cmd("/thrall mode " + x.Idx + " " + BaitData.ModeWord((t.Mode + 1) % 4)); });
+            HookRowDrag(i);
             Hook("r" + i + "teth", () => { var t = At(row); if (t != null) BaitData.Cmd((t.Tether ? "/thrall untether " : "/thrall tether ") + t.Idx); });
             Hook("r" + i + "heal", () => { var t = At(row); if (t != null) BaitData.Cmd((t.DownLeft > 0 ? "/thrall revive " : "/thrall heal ") + t.Idx); });
             Hook("r" + i + "track", () => { var t = At(row); if (t != null) { Extras.ToggleTrack(t); seen = -1; } });
@@ -103,6 +112,24 @@ public class XUiC_AzraelBaitRoster : XUiController
         Hook("distdown", () => FollowStep(-1f));
         Hook("distup", () => FollowStep(1f));
         Hook("distreset", () => { if (FollowReady()) BaitData.Cmd("/thrall distance default"); });
+        HookB5("retreat", () => BaitData.Cmd("/thrall retreat"));
+        HookB5("assist", () => BaitData.Cmd("/thrall assist " + (B5.AssistOn ? "off" : "on")));
+        HookB5("sentry", () => BaitData.Cmd("/thrall sentry " + (B5.SentryOn ? "off" : "on")));
+        Hook("clearpicks", () => { B5.Multi.Clear(); seen = -1; });
+        Toggle("tglbaithud", () => B5.BaitHud, v => B5.BaitHud = v);
+        Toggle("tglmodeicons", () => B5.ModeIcons, v => B5.ModeIcons = v);
+        Toggle("tglinvpanel", () => B5.InvPanel, v => B5.InvPanel = v);
+        Toggle("tglrare", () => B5.RareAlert, v => B5.RareAlert = v);
+        Toggle("tglbmpanel", () => B5.BmPanel, v => B5.BmPanel = v);
+        Toggle("tglbossbar", () => B5.BossBar, v => B5.BossBar = v);
+        Toggle("tglicons", () => B5.CreatureIcons, v => B5.CreatureIcons = v);
+        Toggle("tglbadges", () => B5.TierBadges, v => B5.TierBadges = v);
+        Hook("cycletoastpos", () => { B5.ToastPos = (B5.ToastPos + 1) % B5.ToastPosNames.Length; UiSettings.Save(); B5.Toast(L.T("Toasts show here"), new Color(0.5f, 0.9f, 1f)); seen = -1; });
+        Hook("cycletoastsecs", () => { B5.ToastSecs = B5.ToastSecs >= 10f ? 2f : B5.ToastSecs + 2f; UiSettings.Save(); seen = -1; });
+        Hook("picklook", () => { StopCapture(); B5.CaptureLook = true; seen = -1; });
+        Hook("helpbtn", () => OpenOther("azraelBaitHelp"));
+        Hook("helppage", () => OpenOther("azraelBaitHelp"));
+        Hook("compare", () => { if (B5.PickCompare()) OpenOther("azraelBaitCompare"); });
         // Display
         Toggle("tgltags", () => UiSettings.Nameplates, v => UiSettings.Nameplates = v);
         Toggle("tglparty", () => UiSettings.Party, v => UiSettings.Party = v);
@@ -192,7 +219,48 @@ public class XUiC_AzraelBaitRoster : XUiController
         };
     }
 
-    static void StopCapture() { UiSettings.CaptureKey = false; UiSettings.CaptureGroup = 0; UiSettings.CaptureWheel = false; UiSettings.CaptureGoto = false; }
+    // U16: the picked rows when this row is one of them, else just this row
+    static List<UiThrall> Targets(UiThrall t)
+    {
+        if (B5.Multi.Count > 1 && B5.Multi.Contains(t.Idx)) return B5.Picked();
+        return new List<UiThrall> { t };
+    }
+
+    void HookB5(string id, Action a) { Hook(id, () => { if (BaitData.ServerHasTransfer) a(); else BaitData.SetStatus("That needs Bait " + BaitData.TransferNeed + " or newer on the server."); }); }
+
+    // U15: drag a row up or down and let go: the thrall moves to the row it was dropped on (/thrall move)
+    int dragRow = -1;
+    float dragDy, dragEndAt = -10f;
+    void HookRowDrag(int row)
+    {
+        var c = GetChildById("r" + row + "sel");
+        if (c == null) return;
+        c.OnDrag += (s, type, delta) =>
+        {
+            try
+            {
+                if (type == EDragType.DragStart) { dragRow = row; dragDy = 0f; }
+                if (dragRow != row) return;
+                dragDy += delta.y * 1080f / Mathf.Max(1, Screen.height) / Mathf.Max(0.1f, UiSettings.WinScale);
+                int shift = Mathf.RoundToInt(-dragDy / RowStep);
+                var t = At(row);
+                if (t == null) { dragRow = -1; return; }
+                int from = page * Rows + row - 1, to = Mathf.Clamp(from + shift, 0, view.Count - 1);
+                if (type != EDragType.DragEnd)
+                {
+                    BaitData.SetStatus(shift == 0 ? "Drag up or down, then let go." : "Let go to move " + t.Label + " to " + view[to].Idx + ".");
+                    return;
+                }
+                dragRow = -1; dragEndAt = Time.time;
+                if (to == from) return;
+                BaitData.Cmd("/thrall move " + t.Idx + " " + view[to].Idx);
+            }
+            catch (Exception e) { Log.Warning("[BaitUI] row drag: " + e.Message); }
+        };
+    }
+    int RowStep { get { return Rows >= 16 ? 34 : Rows >= 12 ? 40 : 46; } }
+
+    static void StopCapture() { B5.CaptureLook = false; UiSettings.CaptureKey = false; UiSettings.CaptureGroup = 0; UiSettings.CaptureWheel = false; UiSettings.CaptureGoto = false; }
 
     void RunCommand()
     {
@@ -303,11 +371,14 @@ public class XUiC_AzraelBaitRoster : XUiController
     {
         var c = UiSettings.Cols;
         var sb = new System.Text.StringBuilder();
+        if (B5.Multi.Contains(t.Idx)) sb.Append("[80ff80][+][-] ");
         if (t.Idx == BaitData.SelectedIdx) sb.Append("> ");
         sb.Append(t.Idx).Append(". ");
         if (c[0] && t.Level > 0) sb.Append("Lv").Append(t.Level).Append(' ');
+        sb.Append(B5.BadgeColored(B5.TierOf(t)));
         if (t.Alpha) sb.Append("[Alpha] ");
-        sb.Append(t.Label);
+        sb.Append(t.Label).Append(B5.Stars(t));
+        if (t.Borrowed) sb.Append("  [borrowed]");
         if (!string.IsNullOrEmpty(t.Name)) sb.Append(" (").Append(t.Pretty).Append(')');
         if (Extras.TrackIdx == t.Idx) sb.Append("  [tracked]");
         var line2 = new List<string>();
@@ -331,6 +402,7 @@ public class XUiC_AzraelBaitRoster : XUiController
                 value = BaitData.HasData ? (BaitData.ServerTooOld ? "Thralls   (server Bait " + BaitData.ServerVersion + " is too old: this UI needs " + BaitData.NeedsServer + " or newer)   " : L.T("Thralls") + "   ") + BaitData.ActiveCount + "/" + BaitData.MaxActive + " active   " + BaitData.Thralls.Count + "/" + BaitData.MaxOwned + " held   power " + BaitData.Power
                           + (BaitData.BaitCounts ? "   bait " + BaitData.Plain + " / " + BaitData.Rich + " rich / " + BaitData.Feast + " feast" : "")
                           + (string.IsNullOrEmpty(BaitData.ServerVersion) ? "" : "   Bait " + BaitData.ServerVersion)
+                          + (B5.EventKind.Length > 0 ? "   [80d0ff]" + B5.EventText(B5.EventKind, B5.EventMins) + "[-]" : "")
                                          : BaitData.HelloGaveUp ? "Thralls   (no answer from the server: it needs the Zombie and Animal Bait mod, 1.3 or newer)" : "Thralls   (waiting for the server...)";
                 return true;
             case "tab0txt": value = Tab(0, "Thralls"); return true;
@@ -346,7 +418,7 @@ public class XUiC_AzraelBaitRoster : XUiController
             case "admintxt": value = L.T("Admin"); return true;
             case "closetxt": value = L.T("Close"); return true;
             case "status": value = BaitData.StatusText; return true;
-            case "details": value = Details(SelectedThrall); return true;
+            case "details": value = B5.Multi.Count > 0 ? B5.PickedText() : Details(SelectedThrall); return true;
             case "pagetext": value = (page + 1) + "/" + Math.Max(1, (view.Count + Rows - 1) / Rows); return true;
             case "filtertxt": value = L.T("Show") + ": " + L.T(UiSettings.FilterNames[UiSettings.Filter]); return true;
             case "sorttxt": value = L.T("Sort") + ": " + L.T(UiSettings.SortNames[UiSettings.Sort]); return true;
@@ -378,10 +450,30 @@ public class XUiC_AzraelBaitRoster : XUiController
             case "disttxt": value = BaitData.HasFollow ? L.T("Follow") + ": " + BaitData.FollowDist.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + " m" + (BaitData.FollowOwn ? "" : "*") : ""; return true;
             case "distdowntxt": value = BaitData.HasFollow ? "-" : ""; return true;
             case "distuptxt": value = BaitData.HasFollow ? "+" : ""; return true;
+            case "grp4hdr": value = BaitData.ServerHasTransfer ? L.T("In a fight") : ""; return true;
+            case "retreattxt": value = BaitData.ServerHasTransfer ? L.T("Retreat!") : ""; return true;
+            case "assisttxt": value = BaitData.ServerHasTransfer ? L.T("Party assist") + ": " + OnOff(B5.AssistOn) : ""; return true;
+            case "sentrytxt": value = BaitData.ServerHasTransfer ? L.T("Sentry alerts") + ": " + OnOff(B5.SentryOn) : ""; return true;
+            case "clearpickstxt": value = B5.Multi.Count > 0 ? L.T("Clear picks") + " (" + B5.Multi.Count + ")" : ""; return true;
+            case "baithudtxt": value = L.T("Bait counter") + ": " + OnOff(B5.BaitHud); return true;
+            case "modeiconstxt": value = L.T("Mode icons") + ": " + OnOff(B5.ModeIcons); return true;
+            case "invpaneltxt": value = L.T("Inventory panel") + ": " + OnOff(B5.InvPanel); return true;
+            case "raretxt": value = L.T("Rare alerts") + ": " + OnOff(B5.RareAlert); return true;
+            case "bmpaneltxt": value = L.T("Blood moon panel") + ": " + OnOff(B5.BmPanel); return true;
+            case "bossbartxt": value = L.T("Boss bar") + ": " + OnOff(B5.BossBar); return true;
+            case "iconstxt": value = L.T("Creature icons") + ": " + OnOff(B5.CreatureIcons); return true;
+            case "badgestxt": value = L.T("Tier badges") + ": " + OnOff(B5.TierBadges); return true;
+            case "toastpostxt": value = L.T("Toasts") + ": " + L.T(B5.ToastPosNames[Mathf.Clamp(B5.ToastPos, 0, B5.ToastPosNames.Length - 1)]); return true;
+            case "toastsecstxt": value = L.T("Toast time") + ": " + B5.ToastSecs.ToString("0", CultureInfo.InvariantCulture) + " s"; return true;
+            case "looktxt": value = B5.CaptureLook ? L.T("Press a key...") : L.T("Look key") + ": " + UiSettings.KeyText(B5.LookKey); return true;
+            case "helpbtntxt": value = "?"; return true;
+            case "helppagetxt": value = L.T("Help"); return true;
+            case "comparetxt": value = L.T("Compare") + (B5.Multi.Count == 2 ? " (2)" : ""); return true;
             case "grouphelp":
                 value = "Teams save which thralls are out. Blood moon: call brings daycare thralls to you for the horde, fight turns the ones with you aggressive.\n"
                       + (BaitData.ServerHasBatch3 ? "PvP thralls only fight players who turned it on too, never your party or allies. Kennels are crafted blocks: thralls heal faster there. " : "")
-                      + (BaitData.HasFollow ? "Follow: how close your thralls stay (- / +; click the middle to go back to the server default, marked *)." : "");
+                      + (BaitData.HasFollow ? "Follow: how close your thralls stay (- / +; click the middle to go back to the server default, marked *). " : "")
+                      + (BaitData.ServerHasTransfer ? "Retreat: everyone with you runs back to you, shielded for a moment. Assist: they also help party members near you. Sentry: posts warn you of hostiles." : "");
                 return true;
             // Display
             case "tagstxt": value = L.T("Name tags") + ": " + OnOff(UiSettings.Nameplates); return true;
@@ -424,7 +516,7 @@ public class XUiC_AzraelBaitRoster : XUiController
                 value = "Roster key opens this window. Hold the wheel key for quick actions. Group keys: follow all, stay all, bring all here.\n"
                       + "Thrall keys: hold " + (UiSettings.ThrallMod >= 3 ? "(off)" : UiSettings.ModNames[UiSettings.ThrallMod]) + " and press 1-9 to call or stow roster numbers 1 to 9.\n"
                       + "Go-to key: aim at a spot and press it. The thrall picked in the list (or every one with you) walks there and waits."
-                      + (BaitData.ServerHasBatch3 ? "" : "  (Go-to needs Bait " + BaitData.Batch3Need + "+ on the server.)") + "\nWhile picking a key, Esc cancels and Del clears it.";
+                      + (BaitData.ServerHasBatch3 ? "" : "  (Go-to needs Bait " + BaitData.Batch3Need + "+ on the server.)") + "\nLook key: aim at one of your thralls and press it to swap it between follow and stay.\nWhile picking a key, Esc cancels and Del clears it.";
                 return true;
             // Tools
             case "pagebtntxt": value = BaitData.ServerHasRoles ? L.T("Thrall page") : ""; return true;
@@ -437,7 +529,8 @@ public class XUiC_AzraelBaitRoster : XUiController
             case "crafttxt": value = L.T("Craft bait") + " (" + Extras.CraftableText() + ")"; return true;
             case "toolhelp":
                 value = "Thrall page: one thrall's stats and every action for it. Bestiary: every creature you can tame and what you have.\n"
-                      + "Session summary: kills, level ups, deaths and bait used since you joined. Craft bait opens crafting on the bait recipes; the numbers are how many you can make now.";
+                      + "Session summary: kills, level ups, deaths and bait used since you joined. Craft bait opens crafting on the bait recipes; the numbers are how many you can make now.\n"
+                      + "Compare: Ctrl+click two rows on the Thralls tab first. Help: what every button and command does.";
                 return true;
             // command bar
             case "cmdlbl": value = L.T("Command"); return true;
@@ -471,6 +564,10 @@ public class XUiC_AzraelBaitRoster : XUiController
                 case "vis": value = t != null ? "true" : "false"; return true;
                 case "col": value = UiSettings.RowCol(t); return true;
                 case "text": value = t == null ? "" : RowText(t); return true;
+                case "icon": value = t == null ? "" : B5.Icon(t); return true;
+                case "iconcol": value = B5.IconCol(t); return true;
+                case "iconvis": value = t != null && B5.CreatureIcons ? "true" : "false"; return true;
+                case "fav": value = B5.IsFav(t) ? "true" : "false"; return true;
                 case "calltxt": value = t == null ? "" : L.T(t.Active ? "Stow" : "Call"); return true;
                 case "staytxt": value = t == null ? "" : L.T(t.Stay ? "Follow" : "Stay"); return true;
                 case "modetxt": value = t == null ? "" : BaitData.ModeName(t.Mode); return true;
@@ -489,7 +586,8 @@ public static class CommandBar
 {
     static readonly string[] Verbs = { "list", "hp", "call", "stow", "stay", "follow", "mode", "heal", "revive", "autorevive", "autoheal", "here", "where", "team",
         "move", "deaths", "perk", "guard", "patrol", "bloodmoon", "top", "scout", "evolve", "tether", "untether", "release", "kill", "name", "scream", "pvp",
-        "duel", "secondchance", "retire", "kennel", "goto", "stats", "alias", "last", "config", "exclude", "admin" };
+        "duel", "secondchance", "retire", "kennel", "goto", "stats", "alias", "last", "config", "exclude", "admin",
+        "give", "lend", "accept", "decline", "reclaim", "return", "retreat", "assist", "sentry", "swap", "prestige", "daynight", "event", "distance" };
     static readonly Dictionary<string, string> Subs = new Dictionary<string, string>
     {
         { "mode", "<n|all> aggressive|defensive|passive|invulnerable" }, { "stow", "[n|all|active|tethered]" }, { "team", "list|save|call|delete <name>" },
@@ -497,10 +595,13 @@ public static class CommandBar
         { "pvp", "on|off" }, { "duel", "<player> <n>  |  accept <n>  |  decline" }, { "stats", "[server]" }, { "move", "<n> up|down|top|<pos>" },
         { "autorevive", "<n|all> [on|off]" }, { "autoheal", "<n|all> [on|off]" }, { "tether", "<n|all> [radius]" }, { "guard", "<n|all> [radius]" },
         { "retire", "<n> [yes]" }, { "alias", "<name> <command>" }, { "config", "[name value] | preset casual|default|hardcore" }, { "top", "[kills]" },
-        { "goto", "<n|all> x y z" }, { "name", "<n> <name>" }, { "exclude", "list|add|remove <class>" }
+        { "goto", "<n|all> x y z" }, { "give", "<n> <player>" }, { "lend", "<n> <player>" }, { "reclaim", "<n|all>" }, { "return", "<n>" },
+        { "assist", "on|off" }, { "sentry", "on|off" }, { "swap", "<out> <in>" }, { "prestige", "<n> [yes]" }, { "daynight", "<n|all> <day mode> <night mode> | off" },
+        { "event", "<hours> half|double | stop" }, { "distance", "<blocks>|near|mid|far|default" }, { "name", "<n> <name>" }, { "exclude", "list|add|remove <class>" }
     };
     static readonly HashSet<string> TakesThrall = new HashSet<string> { "call", "stow", "stay", "follow", "mode", "heal", "revive", "autorevive", "autoheal", "here", "where",
-        "move", "perk", "guard", "patrol", "scout", "evolve", "tether", "untether", "release", "kill", "name", "scream", "secondchance", "retire", "kennel", "goto" };
+        "move", "perk", "guard", "patrol", "scout", "evolve", "tether", "untether", "release", "kill", "name", "scream", "secondchance", "retire", "kennel", "goto",
+        "give", "lend", "reclaim", "return", "swap", "prestige", "daynight" };
 
     public static string Normalize(string text)
     {

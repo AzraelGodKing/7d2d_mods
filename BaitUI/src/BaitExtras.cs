@@ -87,8 +87,7 @@ public static class Extras
     {
         if (UiSettings.TameBanner)
         {
-            Banner = L.T("Tamed") + ": " + n.Pretty + (n.Alpha ? " (Alpha!)" : "") + (n.Level > 0 ? "   Lv " + n.Level : "");
-            BannerAt = Time.time;
+            B5.Toast(L.T("Tamed") + ": " + B5.Badge(B5.TierOf(n)) + n.Pretty + (n.Alpha ? " (Alpha!)" : "") + (n.Level > 0 ? "   Lv " + n.Level : ""), new Color(1f, 0.84f, 0.3f));   // U27: where and how long the toast shows is a setting
             try { Audio.Manager.PlayInsidePlayerHead("ui_skill_purchase"); } catch { }
         }
         if (UiSettings.SetupPopup) SetupIdx = n.Idx;
@@ -168,6 +167,12 @@ public static class Extras
         return def;
     }
 
+    public static bool CfgOn(string key, bool def)
+    {
+        foreach (var c in BaitData.Config) if (c[0] == key) return c[1].Equals("true", StringComparison.OrdinalIgnoreCase) || c[1] == "1" || c[1].Equals("on", StringComparison.OrdinalIgnoreCase);
+        return def;
+    }
+
     // Meals a level 0 creature of this class needs, from the server's settings (the same sums the server does).
     public static int MealsFor(string cls)
     {
@@ -180,8 +185,11 @@ public static class Extras
         {
             string c = cls.ToLowerInvariant();
             int bonus = c.EndsWith("infernal") || c.EndsWith("charged") ? Cfg("ChargedBonus", 6) : c.EndsWith("radiated") ? Cfg("RadiatedBonus", 4) : c.EndsWith("feral") ? Cfg("FeralBonus", 2) : 0;
+            int tier = CfgOn("EliteBossTiers", true) ? B5.ClientTier(cls) : 0;
+            if (tier > 0) bonus = tier == 2 ? Cfg("BossMeals", 10) : Cfg("EliteMeals", 6);
             need = Cfg("FeedsToTame", 4) + bonus;
         }
+        if (B5.EventKind == "half") need = Math.Max(1, (need + 1) / 2);
         int max = Cfg("MaxFeeds", 27);
         return max > 0 ? Math.Min(need, max) : need;
     }
@@ -323,7 +331,7 @@ public class XUiC_AzraelBaitBestiary : XUiController
         int owned = Owned(c), cap; BaitData.Caps.TryGetValue(c, out cap);
         bool ex = BaitData.Exclude.Contains(c);
         string meals = ex ? "can't be tamed here" : Extras.MealsFor(c) + " meals" + (Extras.Cfg("FeedsPerLevelStep", 0) > 0 ? " (+1 per " + Extras.Cfg("FeedsPerLevelStep", 0) + " levels)" : "");
-        return XUiC_AzraelBaitAdmin.Pretty(c) + "   " + meals + (owned > 0 ? "   you have " + owned : "") + (cap > 0 ? "   (cap " + cap + ")" : "");
+        return B5.BadgeColored(Extras.CfgOn("EliteBossTiers", true) ? B5.ClientTier(c) : 0) + XUiC_AzraelBaitAdmin.Pretty(c) + "   " + meals + (owned > 0 ? "   you have " + owned : "") + (cap > 0 ? "   (cap " + cap + ")" : "");
     }
 
     public override bool GetBindingValueInternal(ref string value, string name)

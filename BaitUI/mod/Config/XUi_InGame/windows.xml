@@ -42,6 +42,11 @@
 				<button name="close" depth="3" width="120" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{closetxt}" width="120" height="32" pos="0,-7" justify="center" font_size="22" />
 			</rect>
+			<rect pos="762,-52" width="46" height="40" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="helpbtn" depth="3" width="46" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{helpbtntxt}" width="46" height="32" pos="0,-7" justify="center" font_size="22" />
+			</rect>
 			<sprite depth="2" pos="6,-96" width="1138" height="2" sprite="menu_empty" color="[black]" type="sliced" />
 			<rect name="tab0area" pos="0,0" width="1150" height="662" depth="2" visible="{tab0vis}">
 			<rect pos="12,-104" width="80" height="36" depth="3">
@@ -81,8 +86,10 @@
 			</rect>
 			<rect name="row1" pos="0,-146" width="1150" height="46" depth="2" visible="{r1vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r1col}" type="sliced" width="1138" height="44" pos="6,0" />
-				<button name="r1sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="42" font_size="19" text="{r1text}" color="{textcol}" />
+				<button name="r1sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r1icon" pos="12,-7" width="30" height="30" sprite="{r1icon}" color="{r1iconcol}" visible="{r1iconvis}" />
+				<label depth="3" pos="48,-2" width="444" height="42" font_size="19" text="{r1text}" color="{textcol}" />
+				<sprite depth="3" name="r1star" pos="496,-12" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r1fav}" />
 			<rect pos="530,-4" width="74" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r1call" depth="3" width="74" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -121,8 +128,10 @@
 			</rect>
 			<rect name="row2" pos="0,-192" width="1150" height="46" depth="2" visible="{r2vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r2col}" type="sliced" width="1138" height="44" pos="6,0" />
-				<button name="r2sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="42" font_size="19" text="{r2text}" color="{textcol}" />
+				<button name="r2sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r2icon" pos="12,-7" width="30" height="30" sprite="{r2icon}" color="{r2iconcol}" visible="{r2iconvis}" />
+				<label depth="3" pos="48,-2" width="444" height="42" font_size="19" text="{r2text}" color="{textcol}" />
+				<sprite depth="3" name="r2star" pos="496,-12" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r2fav}" />
 			<rect pos="530,-4" width="74" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r2call" depth="3" width="74" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -161,8 +170,10 @@
 			</rect>
 			<rect name="row3" pos="0,-238" width="1150" height="46" depth="2" visible="{r3vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r3col}" type="sliced" width="1138" height="44" pos="6,0" />
-				<button name="r3sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="42" font_size="19" text="{r3text}" color="{textcol}" />
+				<button name="r3sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r3icon" pos="12,-7" width="30" height="30" sprite="{r3icon}" color="{r3iconcol}" visible="{r3iconvis}" />
+				<label depth="3" pos="48,-2" width="444" height="42" font_size="19" text="{r3text}" color="{textcol}" />
+				<sprite depth="3" name="r3star" pos="496,-12" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r3fav}" />
 			<rect pos="530,-4" width="74" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r3call" depth="3" width="74" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -201,8 +212,10 @@
 			</rect>
 			<rect name="row4" pos="0,-284" width="1150" height="46" depth="2" visible="{r4vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r4col}" type="sliced" width="1138" height="44" pos="6,0" />
-				<button name="r4sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="42" font_size="19" text="{r4text}" color="{textcol}" />
+				<button name="r4sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r4icon" pos="12,-7" width="30" height="30" sprite="{r4icon}" color="{r4iconcol}" visible="{r4iconvis}" />
+				<label depth="3" pos="48,-2" width="444" height="42" font_size="19" text="{r4text}" color="{textcol}" />
+				<sprite depth="3" name="r4star" pos="496,-12" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r4fav}" />
 			<rect pos="530,-4" width="74" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r4call" depth="3" width="74" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -241,8 +254,10 @@
 			</rect>
 			<rect name="row5" pos="0,-330" width="1150" height="46" depth="2" visible="{r5vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r5col}" type="sliced" width="1138" height="44" pos="6,0" />
-				<button name="r5sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="42" font_size="19" text="{r5text}" color="{textcol}" />
+				<button name="r5sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r5icon" pos="12,-7" width="30" height="30" sprite="{r5icon}" color="{r5iconcol}" visible="{r5iconvis}" />
+				<label depth="3" pos="48,-2" width="444" height="42" font_size="19" text="{r5text}" color="{textcol}" />
+				<sprite depth="3" name="r5star" pos="496,-12" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r5fav}" />
 			<rect pos="530,-4" width="74" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r5call" depth="3" width="74" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -281,8 +296,10 @@
 			</rect>
 			<rect name="row6" pos="0,-376" width="1150" height="46" depth="2" visible="{r6vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r6col}" type="sliced" width="1138" height="44" pos="6,0" />
-				<button name="r6sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="42" font_size="19" text="{r6text}" color="{textcol}" />
+				<button name="r6sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r6icon" pos="12,-7" width="30" height="30" sprite="{r6icon}" color="{r6iconcol}" visible="{r6iconvis}" />
+				<label depth="3" pos="48,-2" width="444" height="42" font_size="19" text="{r6text}" color="{textcol}" />
+				<sprite depth="3" name="r6star" pos="496,-12" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r6fav}" />
 			<rect pos="530,-4" width="74" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r6call" depth="3" width="74" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -321,8 +338,10 @@
 			</rect>
 			<rect name="row7" pos="0,-422" width="1150" height="46" depth="2" visible="{r7vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r7col}" type="sliced" width="1138" height="44" pos="6,0" />
-				<button name="r7sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="42" font_size="19" text="{r7text}" color="{textcol}" />
+				<button name="r7sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r7icon" pos="12,-7" width="30" height="30" sprite="{r7icon}" color="{r7iconcol}" visible="{r7iconvis}" />
+				<label depth="3" pos="48,-2" width="444" height="42" font_size="19" text="{r7text}" color="{textcol}" />
+				<sprite depth="3" name="r7star" pos="496,-12" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r7fav}" />
 			<rect pos="530,-4" width="74" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r7call" depth="3" width="74" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -361,8 +380,10 @@
 			</rect>
 			<rect name="row8" pos="0,-468" width="1150" height="46" depth="2" visible="{r8vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r8col}" type="sliced" width="1138" height="44" pos="6,0" />
-				<button name="r8sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="42" font_size="19" text="{r8text}" color="{textcol}" />
+				<button name="r8sel" depth="2" pos="6,0" width="516" height="44" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r8icon" pos="12,-7" width="30" height="30" sprite="{r8icon}" color="{r8iconcol}" visible="{r8iconvis}" />
+				<label depth="3" pos="48,-2" width="444" height="42" font_size="19" text="{r8text}" color="{textcol}" />
+				<sprite depth="3" name="r8star" pos="496,-12" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r8fav}" />
 			<rect pos="530,-4" width="74" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r8call" depth="3" width="74" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -491,7 +512,28 @@
 				<button name="distup" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{distuptxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-356" width="1126" height="60" font_size="18" text="{grouphelp}" color="{textcol}" />
+			<label depth="3" pos="12,-356" width="600" height="28" font_size="20" text="{grp4hdr}" color="{textcol}" />
+			<rect pos="12,-386" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="retreat" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{retreattxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="200,-386" width="260" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="assist" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{assisttxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="468,-386" width="260" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="sentry" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{sentrytxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="736,-386" width="220" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="clearpicks" depth="3" width="220" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{clearpickstxt}" width="220" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-436" width="1126" height="80" font_size="18" text="{grouphelp}" color="{textcol}" />
 			</rect>
 			<rect name="tab2area" pos="0,0" width="1150" height="662" depth="2" visible="{tab2vis}">
 			<rect pos="12,-104" width="216" height="38" depth="3">
@@ -594,75 +636,125 @@
 				<button name="tglsetup" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{setuptxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="12,-288" width="300" height="38" depth="3">
+			<rect pos="12,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbaithud" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{baithudtxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="236,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglmodeicons" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{modeiconstxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="460,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglinvpanel" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{invpaneltxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="684,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglrare" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{raretxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="908,-288" width="214" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbmpanel" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{bmpaneltxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="12,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbossbar" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{bossbartxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="236,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglicons" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{iconstxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="460,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbadges" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{badgestxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="684,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="cycletoastpos" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{toastpostxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="908,-334" width="214" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="cycletoastsecs" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{toastsecstxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="12,-380" width="300" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cyclecolor" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{colortxt}" width="300" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="320,-288" width="300" height="38" depth="3">
+			<rect pos="320,-380" width="300" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cyclebar" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{bartxt}" width="300" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="628,-288" width="520" height="38" depth="3">
+			<rect pos="628,-380" width="520" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cycletarget" depth="3" width="520" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{targettxt}" width="520" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<label depth="3" pos="12,-338" width="170" height="30" font_size="19" text="{sizetxt}" color="{textcol}" justify="right" />
-			<rect pos="190,-334" width="46" height="38" depth="3">
+			<label depth="3" pos="12,-430" width="170" height="30" font_size="19" text="{sizetxt}" color="{textcol}" justify="right" />
+			<rect pos="190,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="sizedown" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="-" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="242,-334" width="46" height="38" depth="3">
+			<rect pos="242,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="sizeup" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="+" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<label depth="3" pos="296,-338" width="230" height="30" font_size="19" text="{wsizetxt}" color="{textcol}" justify="right" />
-			<rect pos="534,-334" width="46" height="38" depth="3">
+			<label depth="3" pos="296,-430" width="230" height="30" font_size="19" text="{wsizetxt}" color="{textcol}" justify="right" />
+			<rect pos="534,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="wsizedown" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="-" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="586,-334" width="46" height="38" depth="3">
+			<rect pos="586,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="wsizeup" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="+" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="642,-334" width="170" height="38" depth="3">
+			<rect pos="642,-426" width="170" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="resetpos" depth="3" width="170" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{recentertxt}" width="170" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<label depth="3" pos="12,-384" width="170" height="30" font_size="19" text="{colshdr}" color="{textcol}" justify="right" />
-			<rect pos="190,-380" width="150" height="38" depth="3">
+			<label depth="3" pos="12,-476" width="170" height="30" font_size="19" text="{colshdr}" color="{textcol}" justify="right" />
+			<rect pos="190,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col0" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col0txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="348,-380" width="150" height="38" depth="3">
+			<rect pos="348,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col1" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col1txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="506,-380" width="150" height="38" depth="3">
+			<rect pos="506,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col2" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col2txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="664,-380" width="150" height="38" depth="3">
+			<rect pos="664,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col3" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col3txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="822,-380" width="150" height="38" depth="3">
+			<rect pos="822,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col4" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col4txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="980,-380" width="150" height="38" depth="3">
+			<rect pos="980,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col5" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col5txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
@@ -694,7 +786,12 @@
 				<button name="cyclemod" depth="3" width="388" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{modtxt}" width="388" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-206" width="1126" height="200" font_size="19" text="{keyhelp}" color="{textcol}" />
+			<rect pos="12,-196" width="360" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="picklook" depth="3" width="360" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{looktxt}" width="360" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-252" width="1126" height="200" font_size="19" text="{keyhelp}" color="{textcol}" />
 			</rect>
 			<rect name="tab4area" pos="0,0" width="1150" height="662" depth="2" visible="{tab4vis}">
 			<rect pos="12,-104" width="210" height="38" depth="3">
@@ -737,7 +834,17 @@
 				<button name="craft" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{crafttxt}" width="300" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-206" width="1126" height="200" font_size="19" text="{toolhelp}" color="{textcol}" />
+			<rect pos="12,-196" width="210" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="helppage" depth="3" width="210" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{helppagetxt}" width="210" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="230,-196" width="210" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="compare" depth="3" width="210" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{comparetxt}" width="210" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-252" width="1126" height="200" font_size="19" text="{toolhelp}" color="{textcol}" />
 			</rect>
 			<sprite depth="2" pos="6,-576" width="1138" height="2" sprite="menu_empty" color="[black]" type="sliced" />
 			<label depth="3" pos="12,-586" width="150" height="30" font_size="20" text="{cmdlbl}" color="{textcol}" justify="right" />
@@ -795,6 +902,11 @@
 				<button name="close" depth="3" width="120" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{closetxt}" width="120" height="32" pos="0,-7" justify="center" font_size="22" />
 			</rect>
+			<rect pos="762,-52" width="46" height="40" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="helpbtn" depth="3" width="46" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{helpbtntxt}" width="46" height="32" pos="0,-7" justify="center" font_size="22" />
+			</rect>
 			<sprite depth="2" pos="6,-96" width="1138" height="2" sprite="menu_empty" color="[black]" type="sliced" />
 			<rect name="tab0area" pos="0,0" width="1150" height="774" depth="2" visible="{tab0vis}">
 			<rect pos="12,-104" width="80" height="36" depth="3">
@@ -834,8 +946,10 @@
 			</rect>
 			<rect name="row1" pos="0,-146" width="1150" height="40" depth="2" visible="{r1vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r1col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r1sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r1text}" color="{textcol}" />
+				<button name="r1sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r1icon" pos="12,-5" width="28" height="28" sprite="{r1icon}" color="{r1iconcol}" visible="{r1iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r1text}" color="{textcol}" />
+				<sprite depth="3" name="r1star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r1fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r1call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -874,8 +988,10 @@
 			</rect>
 			<rect name="row2" pos="0,-186" width="1150" height="40" depth="2" visible="{r2vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r2col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r2sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r2text}" color="{textcol}" />
+				<button name="r2sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r2icon" pos="12,-5" width="28" height="28" sprite="{r2icon}" color="{r2iconcol}" visible="{r2iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r2text}" color="{textcol}" />
+				<sprite depth="3" name="r2star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r2fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r2call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -914,8 +1030,10 @@
 			</rect>
 			<rect name="row3" pos="0,-226" width="1150" height="40" depth="2" visible="{r3vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r3col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r3sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r3text}" color="{textcol}" />
+				<button name="r3sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r3icon" pos="12,-5" width="28" height="28" sprite="{r3icon}" color="{r3iconcol}" visible="{r3iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r3text}" color="{textcol}" />
+				<sprite depth="3" name="r3star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r3fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r3call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -954,8 +1072,10 @@
 			</rect>
 			<rect name="row4" pos="0,-266" width="1150" height="40" depth="2" visible="{r4vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r4col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r4sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r4text}" color="{textcol}" />
+				<button name="r4sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r4icon" pos="12,-5" width="28" height="28" sprite="{r4icon}" color="{r4iconcol}" visible="{r4iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r4text}" color="{textcol}" />
+				<sprite depth="3" name="r4star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r4fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r4call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -994,8 +1114,10 @@
 			</rect>
 			<rect name="row5" pos="0,-306" width="1150" height="40" depth="2" visible="{r5vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r5col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r5sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r5text}" color="{textcol}" />
+				<button name="r5sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r5icon" pos="12,-5" width="28" height="28" sprite="{r5icon}" color="{r5iconcol}" visible="{r5iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r5text}" color="{textcol}" />
+				<sprite depth="3" name="r5star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r5fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r5call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1034,8 +1156,10 @@
 			</rect>
 			<rect name="row6" pos="0,-346" width="1150" height="40" depth="2" visible="{r6vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r6col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r6sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r6text}" color="{textcol}" />
+				<button name="r6sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r6icon" pos="12,-5" width="28" height="28" sprite="{r6icon}" color="{r6iconcol}" visible="{r6iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r6text}" color="{textcol}" />
+				<sprite depth="3" name="r6star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r6fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r6call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1074,8 +1198,10 @@
 			</rect>
 			<rect name="row7" pos="0,-386" width="1150" height="40" depth="2" visible="{r7vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r7col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r7sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r7text}" color="{textcol}" />
+				<button name="r7sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r7icon" pos="12,-5" width="28" height="28" sprite="{r7icon}" color="{r7iconcol}" visible="{r7iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r7text}" color="{textcol}" />
+				<sprite depth="3" name="r7star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r7fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r7call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1114,8 +1240,10 @@
 			</rect>
 			<rect name="row8" pos="0,-426" width="1150" height="40" depth="2" visible="{r8vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r8col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r8sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r8text}" color="{textcol}" />
+				<button name="r8sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r8icon" pos="12,-5" width="28" height="28" sprite="{r8icon}" color="{r8iconcol}" visible="{r8iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r8text}" color="{textcol}" />
+				<sprite depth="3" name="r8star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r8fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r8call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1154,8 +1282,10 @@
 			</rect>
 			<rect name="row9" pos="0,-466" width="1150" height="40" depth="2" visible="{r9vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r9col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r9sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r9text}" color="{textcol}" />
+				<button name="r9sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r9icon" pos="12,-5" width="28" height="28" sprite="{r9icon}" color="{r9iconcol}" visible="{r9iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r9text}" color="{textcol}" />
+				<sprite depth="3" name="r9star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r9fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r9call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1194,8 +1324,10 @@
 			</rect>
 			<rect name="row10" pos="0,-506" width="1150" height="40" depth="2" visible="{r10vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r10col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r10sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r10text}" color="{textcol}" />
+				<button name="r10sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r10icon" pos="12,-5" width="28" height="28" sprite="{r10icon}" color="{r10iconcol}" visible="{r10iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r10text}" color="{textcol}" />
+				<sprite depth="3" name="r10star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r10fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r10call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1234,8 +1366,10 @@
 			</rect>
 			<rect name="row11" pos="0,-546" width="1150" height="40" depth="2" visible="{r11vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r11col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r11sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r11text}" color="{textcol}" />
+				<button name="r11sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r11icon" pos="12,-5" width="28" height="28" sprite="{r11icon}" color="{r11iconcol}" visible="{r11iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r11text}" color="{textcol}" />
+				<sprite depth="3" name="r11star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r11fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r11call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1274,8 +1408,10 @@
 			</rect>
 			<rect name="row12" pos="0,-586" width="1150" height="40" depth="2" visible="{r12vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r12col}" type="sliced" width="1138" height="38" pos="6,0" />
-				<button name="r12sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="36" font_size="17" text="{r12text}" color="{textcol}" />
+				<button name="r12sel" depth="2" pos="6,0" width="516" height="38" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r12icon" pos="12,-5" width="28" height="28" sprite="{r12icon}" color="{r12iconcol}" visible="{r12iconvis}" />
+				<label depth="3" pos="46,-2" width="446" height="36" font_size="17" text="{r12text}" color="{textcol}" />
+				<sprite depth="3" name="r12star" pos="496,-9" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r12fav}" />
 			<rect pos="530,-3" width="74" height="32" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r12call" depth="3" width="74" height="32" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1404,7 +1540,28 @@
 				<button name="distup" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{distuptxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-356" width="1126" height="60" font_size="18" text="{grouphelp}" color="{textcol}" />
+			<label depth="3" pos="12,-356" width="600" height="28" font_size="20" text="{grp4hdr}" color="{textcol}" />
+			<rect pos="12,-386" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="retreat" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{retreattxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="200,-386" width="260" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="assist" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{assisttxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="468,-386" width="260" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="sentry" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{sentrytxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="736,-386" width="220" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="clearpicks" depth="3" width="220" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{clearpickstxt}" width="220" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-436" width="1126" height="80" font_size="18" text="{grouphelp}" color="{textcol}" />
 			</rect>
 			<rect name="tab2area" pos="0,0" width="1150" height="774" depth="2" visible="{tab2vis}">
 			<rect pos="12,-104" width="216" height="38" depth="3">
@@ -1507,75 +1664,125 @@
 				<button name="tglsetup" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{setuptxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="12,-288" width="300" height="38" depth="3">
+			<rect pos="12,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbaithud" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{baithudtxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="236,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglmodeicons" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{modeiconstxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="460,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglinvpanel" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{invpaneltxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="684,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglrare" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{raretxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="908,-288" width="214" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbmpanel" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{bmpaneltxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="12,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbossbar" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{bossbartxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="236,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglicons" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{iconstxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="460,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbadges" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{badgestxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="684,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="cycletoastpos" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{toastpostxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="908,-334" width="214" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="cycletoastsecs" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{toastsecstxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="12,-380" width="300" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cyclecolor" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{colortxt}" width="300" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="320,-288" width="300" height="38" depth="3">
+			<rect pos="320,-380" width="300" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cyclebar" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{bartxt}" width="300" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="628,-288" width="520" height="38" depth="3">
+			<rect pos="628,-380" width="520" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cycletarget" depth="3" width="520" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{targettxt}" width="520" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<label depth="3" pos="12,-338" width="170" height="30" font_size="19" text="{sizetxt}" color="{textcol}" justify="right" />
-			<rect pos="190,-334" width="46" height="38" depth="3">
+			<label depth="3" pos="12,-430" width="170" height="30" font_size="19" text="{sizetxt}" color="{textcol}" justify="right" />
+			<rect pos="190,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="sizedown" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="-" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="242,-334" width="46" height="38" depth="3">
+			<rect pos="242,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="sizeup" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="+" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<label depth="3" pos="296,-338" width="230" height="30" font_size="19" text="{wsizetxt}" color="{textcol}" justify="right" />
-			<rect pos="534,-334" width="46" height="38" depth="3">
+			<label depth="3" pos="296,-430" width="230" height="30" font_size="19" text="{wsizetxt}" color="{textcol}" justify="right" />
+			<rect pos="534,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="wsizedown" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="-" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="586,-334" width="46" height="38" depth="3">
+			<rect pos="586,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="wsizeup" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="+" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="642,-334" width="170" height="38" depth="3">
+			<rect pos="642,-426" width="170" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="resetpos" depth="3" width="170" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{recentertxt}" width="170" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<label depth="3" pos="12,-384" width="170" height="30" font_size="19" text="{colshdr}" color="{textcol}" justify="right" />
-			<rect pos="190,-380" width="150" height="38" depth="3">
+			<label depth="3" pos="12,-476" width="170" height="30" font_size="19" text="{colshdr}" color="{textcol}" justify="right" />
+			<rect pos="190,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col0" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col0txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="348,-380" width="150" height="38" depth="3">
+			<rect pos="348,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col1" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col1txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="506,-380" width="150" height="38" depth="3">
+			<rect pos="506,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col2" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col2txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="664,-380" width="150" height="38" depth="3">
+			<rect pos="664,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col3" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col3txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="822,-380" width="150" height="38" depth="3">
+			<rect pos="822,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col4" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col4txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="980,-380" width="150" height="38" depth="3">
+			<rect pos="980,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col5" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col5txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
@@ -1607,7 +1814,12 @@
 				<button name="cyclemod" depth="3" width="388" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{modtxt}" width="388" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-206" width="1126" height="200" font_size="19" text="{keyhelp}" color="{textcol}" />
+			<rect pos="12,-196" width="360" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="picklook" depth="3" width="360" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{looktxt}" width="360" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-252" width="1126" height="200" font_size="19" text="{keyhelp}" color="{textcol}" />
 			</rect>
 			<rect name="tab4area" pos="0,0" width="1150" height="774" depth="2" visible="{tab4vis}">
 			<rect pos="12,-104" width="210" height="38" depth="3">
@@ -1650,7 +1862,17 @@
 				<button name="craft" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{crafttxt}" width="300" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-206" width="1126" height="200" font_size="19" text="{toolhelp}" color="{textcol}" />
+			<rect pos="12,-196" width="210" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="helppage" depth="3" width="210" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{helppagetxt}" width="210" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="230,-196" width="210" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="compare" depth="3" width="210" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{comparetxt}" width="210" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-252" width="1126" height="200" font_size="19" text="{toolhelp}" color="{textcol}" />
 			</rect>
 			<sprite depth="2" pos="6,-688" width="1138" height="2" sprite="menu_empty" color="[black]" type="sliced" />
 			<label depth="3" pos="12,-698" width="150" height="30" font_size="20" text="{cmdlbl}" color="{textcol}" justify="right" />
@@ -1708,6 +1930,11 @@
 				<button name="close" depth="3" width="120" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{closetxt}" width="120" height="32" pos="0,-7" justify="center" font_size="22" />
 			</rect>
+			<rect pos="762,-52" width="46" height="40" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="helpbtn" depth="3" width="46" height="40" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{helpbtntxt}" width="46" height="32" pos="0,-7" justify="center" font_size="22" />
+			</rect>
 			<sprite depth="2" pos="6,-96" width="1138" height="2" sprite="menu_empty" color="[black]" type="sliced" />
 			<rect name="tab0area" pos="0,0" width="1150" height="838" depth="2" visible="{tab0vis}">
 			<rect pos="12,-104" width="80" height="36" depth="3">
@@ -1747,8 +1974,10 @@
 			</rect>
 			<rect name="row1" pos="0,-146" width="1150" height="34" depth="2" visible="{r1vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r1col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r1sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r1text}" color="{textcol}" />
+				<button name="r1sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r1icon" pos="12,-5" width="22" height="22" sprite="{r1icon}" color="{r1iconcol}" visible="{r1iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r1text}" color="{textcol}" />
+				<sprite depth="3" name="r1star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r1fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r1call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1787,8 +2016,10 @@
 			</rect>
 			<rect name="row2" pos="0,-180" width="1150" height="34" depth="2" visible="{r2vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r2col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r2sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r2text}" color="{textcol}" />
+				<button name="r2sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r2icon" pos="12,-5" width="22" height="22" sprite="{r2icon}" color="{r2iconcol}" visible="{r2iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r2text}" color="{textcol}" />
+				<sprite depth="3" name="r2star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r2fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r2call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1827,8 +2058,10 @@
 			</rect>
 			<rect name="row3" pos="0,-214" width="1150" height="34" depth="2" visible="{r3vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r3col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r3sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r3text}" color="{textcol}" />
+				<button name="r3sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r3icon" pos="12,-5" width="22" height="22" sprite="{r3icon}" color="{r3iconcol}" visible="{r3iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r3text}" color="{textcol}" />
+				<sprite depth="3" name="r3star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r3fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r3call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1867,8 +2100,10 @@
 			</rect>
 			<rect name="row4" pos="0,-248" width="1150" height="34" depth="2" visible="{r4vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r4col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r4sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r4text}" color="{textcol}" />
+				<button name="r4sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r4icon" pos="12,-5" width="22" height="22" sprite="{r4icon}" color="{r4iconcol}" visible="{r4iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r4text}" color="{textcol}" />
+				<sprite depth="3" name="r4star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r4fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r4call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1907,8 +2142,10 @@
 			</rect>
 			<rect name="row5" pos="0,-282" width="1150" height="34" depth="2" visible="{r5vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r5col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r5sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r5text}" color="{textcol}" />
+				<button name="r5sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r5icon" pos="12,-5" width="22" height="22" sprite="{r5icon}" color="{r5iconcol}" visible="{r5iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r5text}" color="{textcol}" />
+				<sprite depth="3" name="r5star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r5fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r5call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1947,8 +2184,10 @@
 			</rect>
 			<rect name="row6" pos="0,-316" width="1150" height="34" depth="2" visible="{r6vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r6col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r6sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r6text}" color="{textcol}" />
+				<button name="r6sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r6icon" pos="12,-5" width="22" height="22" sprite="{r6icon}" color="{r6iconcol}" visible="{r6iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r6text}" color="{textcol}" />
+				<sprite depth="3" name="r6star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r6fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r6call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -1987,8 +2226,10 @@
 			</rect>
 			<rect name="row7" pos="0,-350" width="1150" height="34" depth="2" visible="{r7vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r7col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r7sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r7text}" color="{textcol}" />
+				<button name="r7sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r7icon" pos="12,-5" width="22" height="22" sprite="{r7icon}" color="{r7iconcol}" visible="{r7iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r7text}" color="{textcol}" />
+				<sprite depth="3" name="r7star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r7fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r7call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2027,8 +2268,10 @@
 			</rect>
 			<rect name="row8" pos="0,-384" width="1150" height="34" depth="2" visible="{r8vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r8col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r8sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r8text}" color="{textcol}" />
+				<button name="r8sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r8icon" pos="12,-5" width="22" height="22" sprite="{r8icon}" color="{r8iconcol}" visible="{r8iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r8text}" color="{textcol}" />
+				<sprite depth="3" name="r8star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r8fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r8call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2067,8 +2310,10 @@
 			</rect>
 			<rect name="row9" pos="0,-418" width="1150" height="34" depth="2" visible="{r9vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r9col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r9sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r9text}" color="{textcol}" />
+				<button name="r9sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r9icon" pos="12,-5" width="22" height="22" sprite="{r9icon}" color="{r9iconcol}" visible="{r9iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r9text}" color="{textcol}" />
+				<sprite depth="3" name="r9star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r9fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r9call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2107,8 +2352,10 @@
 			</rect>
 			<rect name="row10" pos="0,-452" width="1150" height="34" depth="2" visible="{r10vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r10col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r10sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r10text}" color="{textcol}" />
+				<button name="r10sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r10icon" pos="12,-5" width="22" height="22" sprite="{r10icon}" color="{r10iconcol}" visible="{r10iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r10text}" color="{textcol}" />
+				<sprite depth="3" name="r10star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r10fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r10call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2147,8 +2394,10 @@
 			</rect>
 			<rect name="row11" pos="0,-486" width="1150" height="34" depth="2" visible="{r11vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r11col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r11sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r11text}" color="{textcol}" />
+				<button name="r11sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r11icon" pos="12,-5" width="22" height="22" sprite="{r11icon}" color="{r11iconcol}" visible="{r11iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r11text}" color="{textcol}" />
+				<sprite depth="3" name="r11star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r11fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r11call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2187,8 +2436,10 @@
 			</rect>
 			<rect name="row12" pos="0,-520" width="1150" height="34" depth="2" visible="{r12vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r12col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r12sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r12text}" color="{textcol}" />
+				<button name="r12sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r12icon" pos="12,-5" width="22" height="22" sprite="{r12icon}" color="{r12iconcol}" visible="{r12iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r12text}" color="{textcol}" />
+				<sprite depth="3" name="r12star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r12fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r12call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2227,8 +2478,10 @@
 			</rect>
 			<rect name="row13" pos="0,-554" width="1150" height="34" depth="2" visible="{r13vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r13col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r13sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r13text}" color="{textcol}" />
+				<button name="r13sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r13icon" pos="12,-5" width="22" height="22" sprite="{r13icon}" color="{r13iconcol}" visible="{r13iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r13text}" color="{textcol}" />
+				<sprite depth="3" name="r13star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r13fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r13call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2267,8 +2520,10 @@
 			</rect>
 			<rect name="row14" pos="0,-588" width="1150" height="34" depth="2" visible="{r14vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r14col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r14sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r14text}" color="{textcol}" />
+				<button name="r14sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r14icon" pos="12,-5" width="22" height="22" sprite="{r14icon}" color="{r14iconcol}" visible="{r14iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r14text}" color="{textcol}" />
+				<sprite depth="3" name="r14star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r14fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r14call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2307,8 +2562,10 @@
 			</rect>
 			<rect name="row15" pos="0,-622" width="1150" height="34" depth="2" visible="{r15vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r15col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r15sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r15text}" color="{textcol}" />
+				<button name="r15sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r15icon" pos="12,-5" width="22" height="22" sprite="{r15icon}" color="{r15iconcol}" visible="{r15iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r15text}" color="{textcol}" />
+				<sprite depth="3" name="r15star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r15fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r15call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2347,8 +2604,10 @@
 			</rect>
 			<rect name="row16" pos="0,-656" width="1150" height="34" depth="2" visible="{r16vis}">
 				<sprite depth="1" sprite="menu_empty" color="{r16col}" type="sliced" width="1138" height="32" pos="6,0" />
-				<button name="r16sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" />
-				<label depth="3" pos="14,-2" width="504" height="30" font_size="15" text="{r16text}" color="{textcol}" />
+				<button name="r16sel" depth="2" pos="6,0" width="516" height="32" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />
+				<sprite depth="3" name="r16icon" pos="12,-5" width="22" height="22" sprite="{r16icon}" color="{r16iconcol}" visible="{r16iconvis}" />
+				<label depth="3" pos="40,-2" width="452" height="30" font_size="15" text="{r16text}" color="{textcol}" />
+				<sprite depth="3" name="r16star" pos="496,-6" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{r16fav}" />
 			<rect pos="530,-3" width="74" height="26" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="r16call" depth="3" width="74" height="26" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -2477,7 +2736,28 @@
 				<button name="distup" depth="3" width="40" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{distuptxt}" width="40" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-356" width="1126" height="60" font_size="18" text="{grouphelp}" color="{textcol}" />
+			<label depth="3" pos="12,-356" width="600" height="28" font_size="20" text="{grp4hdr}" color="{textcol}" />
+			<rect pos="12,-386" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="retreat" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{retreattxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="200,-386" width="260" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="assist" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{assisttxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="468,-386" width="260" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="sentry" depth="3" width="260" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{sentrytxt}" width="260" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="736,-386" width="220" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="clearpicks" depth="3" width="220" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{clearpickstxt}" width="220" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-436" width="1126" height="80" font_size="18" text="{grouphelp}" color="{textcol}" />
 			</rect>
 			<rect name="tab2area" pos="0,0" width="1150" height="838" depth="2" visible="{tab2vis}">
 			<rect pos="12,-104" width="216" height="38" depth="3">
@@ -2580,75 +2860,125 @@
 				<button name="tglsetup" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{setuptxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="12,-288" width="300" height="38" depth="3">
+			<rect pos="12,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbaithud" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{baithudtxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="236,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglmodeicons" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{modeiconstxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="460,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglinvpanel" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{invpaneltxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="684,-288" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglrare" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{raretxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="908,-288" width="214" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbmpanel" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{bmpaneltxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="12,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbossbar" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{bossbartxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="236,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglicons" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{iconstxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="460,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tglbadges" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{badgestxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="684,-334" width="216" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="cycletoastpos" depth="3" width="216" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{toastpostxt}" width="216" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="908,-334" width="214" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="cycletoastsecs" depth="3" width="214" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{toastsecstxt}" width="214" height="30" pos="0,-7" justify="center" font_size="19" />
+			</rect>
+			<rect pos="12,-380" width="300" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cyclecolor" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{colortxt}" width="300" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="320,-288" width="300" height="38" depth="3">
+			<rect pos="320,-380" width="300" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cyclebar" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{bartxt}" width="300" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="628,-288" width="520" height="38" depth="3">
+			<rect pos="628,-380" width="520" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="cycletarget" depth="3" width="520" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{targettxt}" width="520" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<label depth="3" pos="12,-338" width="170" height="30" font_size="19" text="{sizetxt}" color="{textcol}" justify="right" />
-			<rect pos="190,-334" width="46" height="38" depth="3">
+			<label depth="3" pos="12,-430" width="170" height="30" font_size="19" text="{sizetxt}" color="{textcol}" justify="right" />
+			<rect pos="190,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="sizedown" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="-" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="242,-334" width="46" height="38" depth="3">
+			<rect pos="242,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="sizeup" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="+" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<label depth="3" pos="296,-338" width="230" height="30" font_size="19" text="{wsizetxt}" color="{textcol}" justify="right" />
-			<rect pos="534,-334" width="46" height="38" depth="3">
+			<label depth="3" pos="296,-430" width="230" height="30" font_size="19" text="{wsizetxt}" color="{textcol}" justify="right" />
+			<rect pos="534,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="wsizedown" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="-" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="586,-334" width="46" height="38" depth="3">
+			<rect pos="586,-426" width="46" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="wsizeup" depth="3" width="46" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="+" width="46" height="30" pos="0,-6" justify="center" font_size="22" />
 			</rect>
-			<rect pos="642,-334" width="170" height="38" depth="3">
+			<rect pos="642,-426" width="170" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="resetpos" depth="3" width="170" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{recentertxt}" width="170" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<label depth="3" pos="12,-384" width="170" height="30" font_size="19" text="{colshdr}" color="{textcol}" justify="right" />
-			<rect pos="190,-380" width="150" height="38" depth="3">
+			<label depth="3" pos="12,-476" width="170" height="30" font_size="19" text="{colshdr}" color="{textcol}" justify="right" />
+			<rect pos="190,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col0" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col0txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="348,-380" width="150" height="38" depth="3">
+			<rect pos="348,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col1" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col1txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="506,-380" width="150" height="38" depth="3">
+			<rect pos="506,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col2" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col2txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="664,-380" width="150" height="38" depth="3">
+			<rect pos="664,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col3" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col3txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="822,-380" width="150" height="38" depth="3">
+			<rect pos="822,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col4" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col4txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
 			</rect>
-			<rect pos="980,-380" width="150" height="38" depth="3">
+			<rect pos="980,-472" width="150" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="col5" depth="3" width="150" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{col5txt}" width="150" height="30" pos="0,-7" justify="center" font_size="19" />
@@ -2680,7 +3010,12 @@
 				<button name="cyclemod" depth="3" width="388" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{modtxt}" width="388" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-206" width="1126" height="200" font_size="19" text="{keyhelp}" color="{textcol}" />
+			<rect pos="12,-196" width="360" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="picklook" depth="3" width="360" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{looktxt}" width="360" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-252" width="1126" height="200" font_size="19" text="{keyhelp}" color="{textcol}" />
 			</rect>
 			<rect name="tab4area" pos="0,0" width="1150" height="838" depth="2" visible="{tab4vis}">
 			<rect pos="12,-104" width="210" height="38" depth="3">
@@ -2723,7 +3058,17 @@
 				<button name="craft" depth="3" width="300" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{crafttxt}" width="300" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
-			<label depth="3" pos="12,-206" width="1126" height="200" font_size="19" text="{toolhelp}" color="{textcol}" />
+			<rect pos="12,-196" width="210" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="helppage" depth="3" width="210" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{helppagetxt}" width="210" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="230,-196" width="210" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="compare" depth="3" width="210" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{comparetxt}" width="210" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<label depth="3" pos="12,-252" width="1126" height="200" font_size="19" text="{toolhelp}" color="{textcol}" />
 			</rect>
 			<sprite depth="2" pos="6,-752" width="1138" height="2" sprite="menu_empty" color="[black]" type="sliced" />
 			<label depth="3" pos="12,-762" width="150" height="30" font_size="20" text="{cmdlbl}" color="{textcol}" justify="right" />
@@ -2800,6 +3145,11 @@
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="preset" depth="3" width="200" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{resettxt}" width="200" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="812,-416" width="170" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="fav" depth="3" width="170" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{favtxt}" width="170" height="28" pos="0,-6" justify="center" font_size="20" />
 			</rect>
 			<label depth="3" pos="12,-466" width="600" height="26" font_size="19" text="{posthdr}" color="{textcol}" />
 			<rect pos="12,-494" width="190" height="36" depth="3">
@@ -3443,6 +3793,56 @@
 				<label depth="4" text="{rostertxt}" width="120" height="28" pos="0,-5" justify="center" font_size="22" />
 			</rect>
 			<rect pos="632,-420" width="116" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="close" depth="3" width="116" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{closetxt}" width="116" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+		</window>
+		<window name="windowAzraelBaitHelp" anchor="Center" pos="-490, 235" width="980" height="470" depth="16" controller="AzraelBaitHelp, AzraelBaitUI" cursor_area="true">
+			<sprite depth="1" name="background" sprite="menu_empty" color="{bgcol}" type="sliced" />
+			<sprite depth="8" name="border" sprite="menu_empty3px" color="[black]" type="sliced" fillcenter="false" />
+			<label depth="3" pos="12,-8" width="956" height="34" font_size="26" text="{htitle}" color="{textcol}" />
+			<label depth="3" pos="16,-50" width="948" height="350" font_size="20" text="{hbody}" color="{textcol}" />
+			<rect pos="12,-420" width="60" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="hprev" depth="3" width="60" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="&lt;" width="60" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<label depth="3" pos="78,-424" width="90" height="30" font_size="20" text="{hpage}" color="{textcol}" justify="center" />
+			<rect pos="174,-420" width="60" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="hnext" depth="3" width="60" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="&gt;" width="60" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<rect pos="724,-420" width="120" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="back" depth="3" width="120" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{rostertxt}" width="120" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<rect pos="852,-420" width="116" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="close" depth="3" width="116" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{closetxt}" width="116" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+		</window>
+		<window name="windowAzraelBaitCompare" anchor="Center" pos="-450, 220" width="900" height="440" depth="16" controller="AzraelBaitCompare, AzraelBaitUI" cursor_area="true">
+			<sprite depth="1" name="background" sprite="menu_empty" color="{bgcol}" type="sliced" />
+			<sprite depth="8" name="border" sprite="menu_empty3px" color="[black]" type="sliced" fillcenter="false" />
+			<label depth="3" pos="12,-8" width="876" height="34" font_size="26" text="{ctitle}" color="{textcol}" />
+			<label depth="3" pos="16,-50" width="426" height="330" font_size="20" text="{cleft}" color="{textcol}" />
+			<sprite depth="2" pos="450,-50" width="2" height="330" sprite="menu_empty" color="[black]" type="sliced" />
+			<label depth="3" pos="462,-50" width="426" height="330" font_size="20" text="{cright}" color="{textcol}" />
+			<rect pos="12,-390" width="180" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="cswap" depth="3" width="180" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{cswaptxt}" width="180" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="644,-390" width="120" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="back" depth="3" width="120" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{rostertxt}" width="120" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<rect pos="772,-390" width="116" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="close" depth="3" width="116" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{closetxt}" width="116" height="28" pos="0,-5" justify="center" font_size="22" />
