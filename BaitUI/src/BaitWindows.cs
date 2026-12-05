@@ -127,6 +127,7 @@ public class XUiC_AzraelBaitRoster : XUiController
         Hook("cycletoastpos", () => { B5.ToastPos = (B5.ToastPos + 1) % B5.ToastPosNames.Length; UiSettings.Save(); B5.Toast(L.T("Toasts show here"), new Color(0.5f, 0.9f, 1f)); seen = -1; });
         Hook("cycletoastsecs", () => { B5.ToastSecs = B5.ToastSecs >= 10f ? 2f : B5.ToastSecs + 2f; UiSettings.Save(); seen = -1; });
         Hook("picklook", () => { StopCapture(); B5.CaptureLook = true; seen = -1; });
+        Hook("wheelsetup", () => OpenOther("azraelBaitWheel"));
         Hook("helpbtn", () => OpenOther("azraelBaitHelp"));
         Hook("helppage", () => OpenOther("azraelBaitHelp"));
         Hook("compare", () => { if (B5.PickCompare()) OpenOther("azraelBaitCompare"); });
@@ -467,6 +468,7 @@ public class XUiC_AzraelBaitRoster : XUiController
             case "toastsecstxt": value = L.T("Toast time") + ": " + B5.ToastSecs.ToString("0", CultureInfo.InvariantCulture) + " s"; return true;
             case "looktxt": value = B5.CaptureLook ? L.T("Press a key...") : L.T("Look key") + ": " + UiSettings.KeyText(B5.LookKey); return true;
             case "helpbtntxt": value = "?"; return true;
+            case "wheelsetuptxt": value = L.T("Wheel setup") + " (" + Wheel.Count + ")"; return true;
             case "helppagetxt": value = L.T("Help"); return true;
             case "comparetxt": value = L.T("Compare") + (B5.Multi.Count == 2 ? " (2)" : ""); return true;
             case "grouphelp":
@@ -513,7 +515,7 @@ public class XUiC_AzraelBaitRoster : XUiController
                 return true;
             case "modtxt": value = L.T("Thrall keys") + ": " + (UiSettings.ThrallMod >= 3 ? L.T("off") : UiSettings.ModNames[UiSettings.ThrallMod] + "+1-9"); return true;
             case "keyhelp":
-                value = "Roster key opens this window. Hold the wheel key for quick actions. Group keys: follow all, stay all, bring all here.\n"
+                value = "Roster key opens this window. Hold the wheel key for quick actions (Wheel setup picks what each slice does). Group keys: follow all, stay all, bring all here.\n"
                       + "Thrall keys: hold " + (UiSettings.ThrallMod >= 3 ? "(off)" : UiSettings.ModNames[UiSettings.ThrallMod]) + " and press 1-9 to call or stow roster numbers 1 to 9.\n"
                       + "Go-to key: aim at a spot and press it. The thrall picked in the list (or every one with you) walks there and waits."
                       + (BaitData.ServerHasBatch3 ? "" : "  (Go-to needs Bait " + BaitData.Batch3Need + "+ on the server.)") + "\nLook key: aim at one of your thralls and press it to swap it between follow and stay.\nWhile picking a key, Esc cancels and Del clears it.";

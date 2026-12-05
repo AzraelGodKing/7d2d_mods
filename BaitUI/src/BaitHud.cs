@@ -393,8 +393,8 @@ public partial class BaitHud : MonoBehaviour
         }
     }
 
-    // ---- quick-actions wheel: hold the wheel key, move the mouse (or scroll, or press 1-5) towards an action, let go.
-    static readonly string[] WheelNames = { "Follow all", "Stay all", "Bring all here", "Stow active", "Call team" };
+    // ---- quick-actions wheel: hold the wheel key, move the mouse (or scroll, or press 1-N) towards an action, let go.
+    // The slices and what each does are set in the wheel setup window (Keys tab), see Wheel.
     bool wheelOpen;
     int wheelSel = -1;
     Vector2 wheelAim;
@@ -403,6 +403,7 @@ public partial class BaitHud : MonoBehaviour
     void WheelUpdate()
     {
         var k = UiSettings.WheelKey;
+        int n = Wheel.Count;
         if (k == KeyCode.None) { wheelOpen = false; return; }
         if (Input.GetKeyDown(k)) { wheelOpen = true; wheelSel = -1; wheelAim = Vector2.zero; }
         if (!wheelOpen) return;
@@ -417,42 +418,33 @@ public partial class BaitHud : MonoBehaviour
                 {
                     float ang = Mathf.Atan2(wheelAim.x, wheelAim.y) * Mathf.Rad2Deg;   // 0 = up, clockwise
                     if (ang < 0f) ang += 360f;
-                    wheelSel = Mathf.RoundToInt(ang / 72f) % 5;
+                    wheelSel = Mathf.RoundToInt(ang / (360f / n)) % n;
                 }
             }
             float sc = Input.mouseScrollDelta.y;
-            if (sc > 0.1f) wheelSel = (wheelSel + 4) % 5; else if (sc < -0.1f) wheelSel = (wheelSel + 1) % 5;
-            for (int i = 0; i < 5; i++) if (Input.GetKeyDown(KeyCode.Alpha1 + i)) wheelSel = i;
+            if (sc > 0.1f) wheelSel = (wheelSel + n - 1) % n; else if (sc < -0.1f) wheelSel = (wheelSel + 1) % n;
+            for (int i = 0; i < n; i++) if (Input.GetKeyDown(KeyCode.Alpha1 + i)) wheelSel = i;
             return;
         }
         wheelOpen = false;   // released: run the chosen action
-        switch (wheelSel)
-        {
-            case 0: BaitData.Cmd("/thrall follow all"); break;
-            case 1: BaitData.Cmd("/thrall stay all"); break;
-            case 2: if (BaitData.ServerHasQol) BaitData.Cmd("/thrall here"); break;
-            case 3: BaitData.Cmd("/thrall stow active"); break;
-            case 4: if (BaitData.ServerHasQol && BaitData.Teams.Count > 0) BaitData.Cmd("/thrall team call " + BaitData.Teams[Mathf.Clamp(BaitData.TeamSel, 0, BaitData.Teams.Count - 1)].Key); break;
-        }
+        Wheel.Run(wheelSel, BaitData.Me);
     }
 
     void DrawWheel()
     {
-        float s = Sc, cx = Screen.width / 2f, cy = Screen.height / 2f, r = 110 * s;
+        int n = Wheel.Count;
+        float s = Sc, cx = Screen.width / 2f, cy = Screen.height / 2f, r = (n > 6 ? 135 : 115) * s;
         var old = GUI.color;
         GUI.color = new Color(0, 0, 0, 0.45f);
-        GUI.DrawTexture(new Rect(cx - r - 90 * s, cy - r - 30 * s, 2 * r + 180 * s, 2 * r + 60 * s), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(cx - r - 110 * s, cy - r - 30 * s, 2 * r + 220 * s, 2 * r + 60 * s), Texture2D.whiteTexture);
         GUI.color = old;
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < n; i++)
         {
-            float a = i * 72f * Mathf.Deg2Rad;
+            float a = i * (360f / n) * Mathf.Deg2Rad;
             float x = cx + Mathf.Sin(a) * r, y = cy - Mathf.Cos(a) * r;
-            string n = (i + 1) + ". " + WheelNames[i];
-            if (i == 4) n = "5. Call team" + (BaitData.Teams.Count > 0 ? " " + BaitData.Teams[Mathf.Clamp(BaitData.TeamSel, 0, BaitData.Teams.Count - 1)].Key : " (none)");
-            if ((i == 2 || i == 4) && !BaitData.ServerHasQol) n = (i + 1) + ". (server too old)";
-            Shadow(new Rect(x - 90 * s, y - 11 * s, 180 * s, 22 * s), n, label, i == wheelSel ? Gold : Color.white);
+            Shadow(new Rect(x - 110 * s, y - 11 * s, 220 * s, 22 * s), (i + 1) + ". " + Wheel.Label(i), label, i == wheelSel ? Gold : Color.white);
         }
-        Shadow(new Rect(cx - 90 * s, cy - 11 * s, 180 * s, 22 * s), wheelSel < 0 ? "move the mouse, scroll or 1-5" : "let go to run", label, new Color(0.8f, 0.8f, 0.8f));
+        Shadow(new Rect(cx - 110 * s, cy - 11 * s, 220 * s, 22 * s), wheelSel < 0 ? "move the mouse, scroll or 1-" + n : "let go to run", label, new Color(0.8f, 0.8f, 0.8f));
     }
 
     static string Title(UiThrall t) { return (t.Level > 0 ? "Lv" + t.Level + " " : "") + B5.Badge(B5.TierOf(t)) + (t.Alpha ? "[Alpha] " : "") + t.Label + B5.Stars(t); }
