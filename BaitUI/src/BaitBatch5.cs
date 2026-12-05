@@ -21,6 +21,7 @@ public static class B5
 
     public static void Load(string k, string v, bool on)
     {
+        if (Wheel.Load(k, v)) return;
         switch (k)
         {
             case "baithud": BaitHud = on; break;
@@ -48,6 +49,7 @@ public static class B5
           .Append("\ntoastpos=").Append(ToastPosNames[Mathf.Clamp(ToastPos, 0, ToastPosNames.Length - 1)])
           .Append("\ntoastsecs=").Append(ToastSecs.ToString("0", CultureInfo.InvariantCulture)).Append("\nlookkey=").Append(LookKey).Append('\n');
         foreach (var f in Favs) sb.Append("fav=").Append(f).Append('\n');
+        sb.Append(Wheel.SaveText());
         return sb.ToString();
     }
 
@@ -439,6 +441,7 @@ public partial class BaitHud
         B5.Toast(t.Label + ": " + (t.Stay ? L.T("following you") : L.T("holding position")), new Color(0.5f, 0.9f, 1f));
     }
 
+    public static UiThrall Aimed(EntityPlayerLocal p) { return AimedThrall(p); }
     static UiThrall AimedThrall(EntityPlayerLocal p)
     {
         var cam = p.playerCamera;

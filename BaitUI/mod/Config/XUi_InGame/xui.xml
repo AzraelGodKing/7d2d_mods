@@ -36,5 +36,8 @@
 		<window_group name="azraelBaitCompare" defaultselected="close">
 			<window name="windowAzraelBaitCompare" />
 		</window_group>
+		<window_group name="azraelBaitWheel" defaultselected="close">
+			<window name="windowAzraelBaitWheel" />
+		</window_group>
 	</append>
 </configs>
