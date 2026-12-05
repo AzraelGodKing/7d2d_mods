@@ -49,7 +49,7 @@ public class UiThrall
     // Bait 1.17.0+
     public string LentBy = "";   // the owner's name while it's borrowed (blank when it's yours)
     public bool Borrowed { get { return !string.IsNullOrEmpty(LentBy); } }
-    public string Pretty { get { string l = Localization.Get(Cls); return string.IsNullOrEmpty(l) ? Cls : l; } }
+    public string Pretty { get { string l = BaitData.Loc(Cls); return string.IsNullOrEmpty(l) ? Cls : l; } }
     public string Label { get { return string.IsNullOrEmpty(Name) ? Pretty : Name; } }
 }
 
@@ -59,6 +59,18 @@ public class UiLook { public int EntityId, Cur, Need, Level; public string Statu
 public static class BaitData
 {
     public const string Tag = "\u200B\u200BBAIT|";
+
+    // A creature's localized name without NGUI colour codes ([FFB800]...[-]) or line breaks. Overhaul mods such as
+    // PROJECT Z colour their boss names, and the HUD's name tags would print the codes as text.
+    static readonly System.Text.RegularExpressions.Regex ColourCode = new System.Text.RegularExpressions.Regex(@"\[(?:[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|-|/?[bius]|/?sub|/?sup|c|/c)\]");
+    public static string Plain(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return s;
+        s = ColourCode.Replace(s, "").Replace("\\n", " ").Replace('\n', ' ').Replace('\r', ' ');
+        while (s.Contains("  ")) s = s.Replace("  ", " ");
+        return s.Trim();
+    }
+    public static string Loc(string key) { return Plain(Localization.Get(key)); }
     public static readonly List<UiThrall> Thralls = new List<UiThrall>();
     public static readonly List<string[]> Config = new List<string[]>();   // name, value, type (i f b)
     public static readonly List<string> Exclude = new List<string>();
