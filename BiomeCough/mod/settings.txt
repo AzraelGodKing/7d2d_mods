@@ -1,0 +1,21 @@
+# Biome Cough Sound settings (your own PC). The /cough menu saves here for you.
+
+# What plays instead of the hazard cough:
+#   Default = the game's own cough
+#   Mute    = nothing
+#   Game    = the game sound named in GameSound (pick one in the /cough menu)
+#   Custom  = your own files from the Sounds folder (see Sounds/HOW_TO_ADD_SOUNDS.txt)
+Mode=Default
+
+# The game sound used when Mode=Game (a sound name from the game's sounds.xml).
+GameSound=
+
+# Volume of the replacement sound, 0.0 to 1.0. Default and Mute ignore it.
+Volume=1.0
+
+# true = only swap the cough while a burnt forest, desert, snow or wasteland hazard is on you.
+# false = swap every cough that uses the same sound (some overhaul mods reuse it).
+OnlyBiomeHazards=true
+
+# The chat command that opens the menu (without the /).
+ChatCommand=cough

@@ -38,6 +38,7 @@ $mods = @(
     @{ Dir = 'TurretClaimGuard';   Name = 'AzraelTurretClaimGuard';   Project = 'src/AzraelTurretClaimGuard.csproj' },
     @{ Dir = 'DragSpread';         Name = 'AzraelDragSpread';         Project = 'src/AzraelDragSpread.csproj' },
     @{ Dir = 'RepairPad';          Name = 'AzraelRepairPad';          Project = 'src/AzraelRepairPad.csproj' },
+    @{ Dir = 'BiomeCough';         Name = 'AzraelBiomeCough';         Project = 'src/AzraelBiomeCough.csproj'; Exclude = @('*.ogg', '*.wav', '*.mp3') },
     # Private: built for your own server, never released (not in the release matrix; mod.json says private, so the website skips it)
     @{ Dir = 'PoiRegistry';        Name = 'AzraelPoiRegistry';        Project = 'src/AzraelPoiRegistry.csproj' },
     @{ Dir = 'CraftableSigns';     Name = 'AzraelCraftableSigns' },
@@ -86,9 +87,9 @@ foreach ($m in $mods) {
     $modSrc = Join-Path $root "$($m.Dir)/mod"
     Copy-Item $modSrc $out -Recurse
 
-    # Secrets never ship, not even in the private zip
+    # Secrets (and players' own sound files) never ship, not even in the private zip. Searches subfolders too.
     if ($m.Exclude) {
-        foreach ($p in $m.Exclude) { Get-ChildItem $out -File -Filter $p | Remove-Item -Force }
+        foreach ($p in $m.Exclude) { Get-ChildItem $out -File -Recurse -Filter $p | Remove-Item -Force }
     }
 
     # Pull private files out of the public copy (they stay in the repo folder, gitignored)
