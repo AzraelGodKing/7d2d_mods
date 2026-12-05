@@ -481,6 +481,11 @@
 				<button name="teamnew" depth="3" width="160" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{teamnewtxt}" width="160" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
+			<rect pos="864,-220" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="teamdel" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{teamdeltxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
 			<label depth="3" pos="12,-276" width="600" height="28" font_size="20" text="{grp3hdr}" color="{textcol}" />
 			<rect pos="12,-306" width="300" height="38" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
@@ -1513,6 +1518,11 @@
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="teamnew" depth="3" width="160" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{teamnewtxt}" width="160" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="864,-220" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="teamdel" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{teamdeltxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
 			<label depth="3" pos="12,-276" width="600" height="28" font_size="20" text="{grp3hdr}" color="{textcol}" />
 			<rect pos="12,-306" width="300" height="38" depth="3">
@@ -2714,6 +2724,11 @@
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="teamnew" depth="3" width="160" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{teamnewtxt}" width="160" height="30" pos="0,-6" justify="center" font_size="21" />
+			</rect>
+			<rect pos="864,-220" width="180" height="38" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="teamdel" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{teamdeltxt}" width="180" height="30" pos="0,-6" justify="center" font_size="21" />
 			</rect>
 			<label depth="3" pos="12,-276" width="600" height="28" font_size="20" text="{grp3hdr}" color="{textcol}" />
 			<rect pos="12,-306" width="300" height="38" depth="3">

@@ -116,7 +116,7 @@ def roster(name, rows, step, fs_text, fs_btn):
     y -= 56
     s += lbl(12, y, 600, 28, "{grp2hdr}", 20)
     y -= 30
-    s += buttons_row(y, [("teamcycle", 330, "{teamtxt}"), ("teamcall", 160, "{teamcalltxt}"), ("teamsave", 170, "{teamsavetxt}"), ("teamnew", 160, "{teamnewtxt}")])
+    s += buttons_row(y, [("teamcycle", 330, "{teamtxt}"), ("teamcall", 160, "{teamcalltxt}"), ("teamsave", 170, "{teamsavetxt}"), ("teamnew", 160, "{teamnewtxt}"), ("teamdel", 180, "{teamdeltxt}")])
     y -= 56
     s += lbl(12, y, 600, 28, "{grp3hdr}", 20)
     y -= 30

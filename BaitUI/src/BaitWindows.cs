@@ -99,6 +99,15 @@ public class XUiC_AzraelBaitRoster : XUiController
         Hook("teamcycle", () => { if (BaitData.Teams.Count > 0) BaitData.TeamSel = (BaitData.TeamSel + 1) % BaitData.Teams.Count; seen = -1; });
         HookQol("teamcall", () => { var tn = TeamName(); if (tn != null) BaitData.Cmd("/thrall team call " + tn); });
         HookQol("teamsave", () => { BaitData.Cmd("/thrall team save " + (TeamName() ?? NewTeamName()) + " active"); });
+        // delete the shown team: the first click arms it, a second click within 4 s deletes it (the thralls stay)
+        HookQol("teamdel", () =>
+        {
+            var tn = TeamName(); if (tn == null) return;
+            if (delArmed != tn || Time.time - delAt > 4f) { delArmed = tn; delAt = Time.time; BaitData.SetStatus("Click again to delete team " + tn + " (its thralls stay)."); seen = -1; return; }
+            delArmed = null;
+            BaitData.Cmd("/thrall team delete " + tn);
+            BaitData.TeamSel = 0; seen = -1;
+        });
         HookQol("teamnew", () => { string n = NewTeamName(); BaitData.Cmd("/thrall team save " + n + " active"); BaitData.TeamSel = BaitData.Teams.Count; });
         Hook("bloodmoon2", () =>
         {
@@ -230,6 +239,7 @@ public class XUiC_AzraelBaitRoster : XUiController
     void HookB5(string id, Action a) { Hook(id, () => { if (BaitData.ServerHasTransfer) a(); else BaitData.SetStatus("That needs Bait " + BaitData.TransferNeed + " or newer on the server."); }); }
 
     // U15: drag a row up or down and let go: the thrall moves to the row it was dropped on (/thrall move)
+    string delArmed; float delAt;
     int dragRow = -1;
     float dragDy, dragEndAt = -10f;
     void HookRowDrag(int row)
@@ -444,6 +454,7 @@ public class XUiC_AzraelBaitRoster : XUiController
             }
             case "teamcalltxt": value = BaitData.ServerHasQol && TeamName() != null ? L.T("Call team") : ""; return true;
             case "teamsavetxt": value = BaitData.ServerHasQol ? (TeamName() != null ? L.T("Save active") : "") : ""; return true;
+            case "teamdeltxt": { var tn = TeamName(); value = !BaitData.ServerHasQol || tn == null ? "" : delArmed == tn && Time.time - delAt <= 4f ? "[ff8070]" + L.T("Sure? Delete") + "[-]" : L.T("Delete team"); return true; }
             case "teamnewtxt": value = BaitData.ServerHasQol ? L.T("New team") : ""; return true;
             case "bmtxt": value = BaitData.ServerHasRoles ? L.T("Blood moon") + ": " + (string.IsNullOrEmpty(BaitData.BmMode) ? "off" : BaitData.BmMode) : ""; return true;
             case "pvptxt": value = !BaitData.ServerHasBatch3 ? "" : BaitData.PvpAllowed ? "PvP: " + OnOff(BaitData.PvpOn) : "PvP: server off"; return true;
