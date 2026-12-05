@@ -41,6 +41,21 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 - Both players have to be within 20 blocks of each other (`TransferRange`) when the offer is made and when it is accepted. The receiver needs room: an offer over their `MaxOwned` or a per-creature cap is refused. Thralls you lent out still count toward your own limit, so they always fit when they come back.
 - `ThrallTransfer=false` turns giving and lending off. Every give and lend goes in the admin audit log (`/thrall admin log`).
 - Bait UI 1.11.0 adds Give and Lend buttons with a player picker, an accept/decline popup, and Reclaim/Return buttons. The commands work without it.
+- **Retreat:** `/thrall retreat` pulls every thrall out with you back to you, ignoring fights for 4 s and taking no damage for 3 s, once a minute (`RetreatSeconds`, `RetreatShieldSeconds`, `RetreatCooldown`).
+- **Party assist:** `/thrall assist on|off`: your thralls also go for what's hitting a party member within 30 blocks (`PartyAssist`, `AssistRange`).
+- **Sentry alerts:** guards and daycare thralls warn you of screamers, radiated and tougher creatures and hostiles behind you (`SentryAlerts`, `SentryRange`; players: `/thrall sentry off`).
+- **Stuck rescue:** a follower stuck far behind for 20 s is put at your side (`StuckSeconds`).
+- **Swap:** `/thrall swap <out> <in>` stows one and calls the other. **Random names:** `/thrall name <n> random`.
+- **Prestige:** at level 100, `/thrall prestige <n> yes` restarts a thrall at level 1 for a star (up to 5): +10% damage and 10% less damage taken per star (`PrestigeLevel`, `PrestigeDamagePct`, `PrestigeToughPct`).
+- **Kill bounty:** 1 plain bait for every 100 thrall kills (`BountyKills`).
+- **Taming events:** admins run `/thrall event <hours> half|double` (half the meals, or double thrall XP) and `/thrall event stop`.
+- **Blood moon report:** at dawn each player gets their thralls' kills and downs for the night (`BloodMoonReport`).
+- **Day and night modes:** `/thrall daynight <n|all> <day mode> <night mode>` (or `off`).
+- **AFK guard:** stand still for 5 minutes and followers go defensive and hold (`AfkGuardSeconds`).
+- **Elite and boss tiers:** elite and boss tagged creatures (PROJECT Z) need 6 and 10 extra meals and show as Elite or Boss (`EliteBossTiers`, `EliteMeals`, `BossMeals`).
+- **Baited creatures spare blocks** while going for or eating bait (`BaitedSpareBlocks`). **Claim leash:** in your own claim, thralls don't chase more than 10 blocks outside it (`ClaimLeash`). **Corpse cleanup:** kills inside your claim vanish after 30 s (`CorpseCleanupSeconds`).
+- **Roster backups:** admins: `/thrall backup [name]`, `backup list`, `backup restore <name> yes`.
+- **Clash check:** at load, other mods that patch the same methods and missing buffs or items are logged, and admins are told once.
 
 ## New in 1.16.0
 
