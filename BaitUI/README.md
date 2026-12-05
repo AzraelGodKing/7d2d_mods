@@ -18,6 +18,7 @@ It needs the Bait mod (1.3.0 or newer) on the server. Players without it lose no
 - **Look key** (End): aim at one of your thralls and press it to swap follow and stay.
 - **Toasts:** choose where they show and for how long (Display tab). The tame banner is one of them.
 - **Groups tab:** Retreat, Party assist and Sentry alerts buttons. A running taming event shows in the title bar.
+- **Wheel setup** (Keys tab): 4 to 8 slices on the quick-actions wheel, each one any of about 20 actions (follow/stay/stow all, bring all here, call team, retreat, all to one mode, the aimed thrall's follow/stay, assist, sentry, blood moon mode, PvP, kennel, open the roster...) or a custom /thrall command you type. Saved on your machine.
 - Each new HUD part can be turned off on the Display tab.
 - Needs Bait 1.17.0 on the server. Without it the new buttons stay blank.
 

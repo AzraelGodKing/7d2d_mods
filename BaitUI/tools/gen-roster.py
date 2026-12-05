@@ -164,7 +164,7 @@ def roster(name, rows, step, fs_text, fs_btn):
     y -= 46
     s += buttons_row(y, [("pickgroup", 740, "{grouptxt}"), ("cyclemod", 388, "{modtxt}")])
     y -= 46
-    s += buttons_row(y, [("picklook", 360, "{looktxt}")])
+    s += buttons_row(y, [("picklook", 360, "{looktxt}"), ("wheelsetup", 360, "{wheelsetuptxt}")])
     y -= 56
     s += lbl(12, y, W - 24, 200, "{keyhelp}", 19)
     s += '\t\t\t</rect>\n'
@@ -307,6 +307,35 @@ def compare():
     return s
 
 
+def wheel():
+    # Wheel setup: 8 slice rows (only the first N show), each with < > and a box for a custom command.
+    w, step = 900, 44
+    h = 50 + 8 * step + 150
+    s = head("windowAzraelBaitWheel", "AzraelBaitWheel", w, h, 16)
+    s += lbl(12, -8, w - 24, 34, "{wtitle}", 26)
+    for i in range(8):
+        y = -50 - i * step
+        s += f'\t\t\t<rect name="wrow{i}" pos="0,{y}" width="{w}" height="{step}" depth="2" visible="{{wv{i}}}">\n'
+        s += btn(f"wp{i}", 12, -2, 46, 36, "&lt;").replace("\t\t\t<", "\t\t\t\t<", 1)
+        s += lbl(66, -6, 300, 30, f"{{wl{i}}}", 20).replace("\t\t\t<", "\t\t\t\t<", 1)
+        s += btn(f"wn{i}", 372, -2, 46, 36, "&gt;").replace("\t\t\t<", "\t\t\t\t<", 1)
+        s += f'\t\t\t\t<rect name="wcrect{i}" pos="0,0" width="{w}" height="{step}" depth="3" visible="{{wcvis{i}}}">\n'
+        s += field(f"wc{i}", 430, -2, w - 442, 36, 80)
+        s += '\t\t\t\t</rect>\n'
+        s += '\t\t\t</rect>\n'
+    y = -50 - 8 * step - 6
+    s += lbl(12, y, w - 24, 60, "{whelp}", 18)
+    y -= 70
+    s += btn("wless", 12, y, 46, 36, "-")
+    s += lbl(64, y - 4, 130, 30, "{wcounttxt}", 20, ' justify="center"')
+    s += btn("wmore", 200, y, 46, 36, "+")
+    s += btn("wreset", 260, y, 150, 36, "{wresettxt}", 20)
+    s += btn("back", w - 256, y, 120, 36, "{rostertxt}")
+    s += btn("close", w - 128, y, 116, 36, "{closetxt}")
+    s += '\t\t</window>\n'
+    return s
+
+
 def bestiary():
     w, rows, step = 960, 12, 36
     h = 46 + 46 + rows * step + 100
@@ -386,7 +415,7 @@ gen = ("<configs>\n\t<append xpath=\"/windows\">\n"
        + roster("windowAzraelBaitRoster", 8, 46, 19, 21)
        + roster("windowAzraelBaitRoster12", 12, 40, 17, 19)
        + roster("windowAzraelBaitRoster16", 16, 34, 15, 17)
-       + stats() + name_window() + admin() + setup() + transfer() + bestiary() + summary() + help_window() + compare()
+       + stats() + name_window() + admin() + setup() + transfer() + bestiary() + summary() + help_window() + compare() + wheel()
        + "\t</append>\n</configs>\n")
 with open(path, "w", encoding="utf-8", newline="\n") as f:
     f.write(gen)
