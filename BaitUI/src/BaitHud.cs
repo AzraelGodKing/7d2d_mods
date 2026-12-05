@@ -81,10 +81,11 @@ public partial class BaitHud : MonoBehaviour
             if (GameManager.Instance != null && GameManager.Instance.IsPaused()) return;
             if (p.IsDead()) { wheelOpen = false; return; }
             bool free = !wm.IsCursorWindowOpen() && !wm.IsModalWindowOpen();   // playing, no window up
-            if (free && BaitData.HasData && !UiSettings.CaptureKey && UiSettings.CaptureGroup == 0 && !UiSettings.CaptureWheel && !UiSettings.CaptureGoto)
+            if (free && BaitData.HasData && !UiSettings.CaptureKey && UiSettings.CaptureGroup == 0 && !UiSettings.CaptureWheel && !UiSettings.CaptureGoto && !B5.CaptureLook)
             {
                 ThrallKeys();
                 GotoKey(p);
+                LookKey(p);
                 // group hotkeys: follow all, stay all, bring all here
                 if (UiSettings.FollowKey != KeyCode.None && Input.GetKeyDown(UiSettings.FollowKey)) BaitData.Cmd("/thrall follow all");
                 if (UiSettings.StayKey != KeyCode.None && Input.GetKeyDown(UiSettings.StayKey)) BaitData.Cmd("/thrall stay all");
@@ -123,6 +124,14 @@ public partial class BaitHud : MonoBehaviour
                 if (ui != null && ui.windowManager != null && !ui.windowManager.IsFullHUDDisabled())
                     edit = ui.windowManager.IsCursorWindowOpen() || ui.windowManager.IsModalWindowOpen();
             }
+            if (B5.CaptureLook && Event.current.type == EventType.KeyDown && Event.current.keyCode != KeyCode.None)
+            {
+                var pressed = Event.current.keyCode;
+                B5.CaptureLook = false;
+                if (pressed != KeyCode.Escape) { B5.LookKey = pressed == KeyCode.Delete || pressed == KeyCode.Backspace ? KeyCode.None : pressed; UiSettings.Save(); BaitData.SetStatus("Key saved."); }
+                Event.current.Use();
+                return;
+            }
             if (UiSettings.CaptureGoto && Event.current.type == EventType.KeyDown && Event.current.keyCode != KeyCode.None)
             {
                 var pressed = Event.current.keyCode;
@@ -157,10 +166,11 @@ public partial class BaitHud : MonoBehaviour
             if (Event.current.type != EventType.Repaint)
             {
                 if (edit && UiSettings.DownedPanel) DownedPanelClick();
+                if (edit) InvPanelClick();
                 if (edit && UiSettings.Party && !UiSettings.HpStrip) DragParty();
                 return;
             }
-            if (!hud && !(edit && UiSettings.Party)) return;
+            if (!hud && !edit) return;
             if (label == null || Mathf.Abs(styleScale - Sc) > 0.01f)
             {
                 styleScale = Sc;
@@ -195,6 +205,7 @@ public partial class BaitHud : MonoBehaviour
                         bool low = UiSettings.LowHpAlert && t.Mode != 3 && hf < 0.25f;
                         if (low && Mathf.Repeat(Time.time, 0.6f) < 0.3f) nameCol = Color.red;
                         LowHpSound(tk, hf, t.Mode == 3);
+                        ModeIcon(cam, p, e, t.Mode);
                         Plate(cam, p, e, title, hf, t.Mode == 3 ? InvColor : low && Mathf.Repeat(Time.time, 0.6f) < 0.3f ? Color.red : UiSettings.BarColorFor(t, HpColor(hf)), t.Mode == 3 ? (t.Stay ? "invulnerable, hold" : "invulnerable") : (t.Stay ? "hold" : null), 45f, nameCol);
                     }
                     else if (hud && UiSettings.Nameplates && UiSettings.DownedTags && t.DownLeft > 0) DownedTag(cam, p, t, tk);
@@ -246,6 +257,7 @@ public partial class BaitHud : MonoBehaviour
             }
             if (hud && UiSettings.KillFeed) DrawKillFeed();
             if (hud) DrawExtras(cam, p);
+            DrawB5(cam, p, hud, edit);
             if ((hud || edit) && UiSettings.DownedPanel) DrawDownedPanel(edit);
             if (hud && wheelOpen) DrawWheel();
             if (hud && UiSettings.Feed)
@@ -443,7 +455,7 @@ public partial class BaitHud : MonoBehaviour
         Shadow(new Rect(cx - 90 * s, cy - 11 * s, 180 * s, 22 * s), wheelSel < 0 ? "move the mouse, scroll or 1-5" : "let go to run", label, new Color(0.8f, 0.8f, 0.8f));
     }
 
-    static string Title(UiThrall t) { return (t.Level > 0 ? "Lv" + t.Level + " " : "") + (t.Alpha ? "[Alpha] " : "") + t.Label; }
+    static string Title(UiThrall t) { return (t.Level > 0 ? "Lv" + t.Level + " " : "") + B5.Badge(B5.TierOf(t)) + (t.Alpha ? "[Alpha] " : "") + t.Label + B5.Stars(t); }
     static float HpFrac(EntityAlive e) { float m = e.GetMaxHealth(); return m <= 0 ? 0f : Mathf.Clamp01(e.Stats.Health.Value / m); }
     static readonly Color InvColor = new Color(0.45f, 0.85f, 1f);
     static readonly Color CbFull = new Color(0.25f, 0.55f, 1f), CbMid = new Color(0.85f, 0.85f, 0.85f), CbEmpty = new Color(1f, 0.55f, 0.1f);
