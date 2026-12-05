@@ -28,6 +28,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Turret Claim Guard](#turret-claim-guard) | Code (Harmony) | Server only | 1.0.0 |
 | [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
 | [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.0 |
+| [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.0 |
 
 Ideas not built yet are kept in [docs/ideas.md](docs/ideas.md).
 
@@ -758,6 +759,51 @@ How it works: a Harmony prefix on `XUiC_ItemStack.Update` watches the mouse. NGU
 target while a button is held, so the mod follows `UICamera.mouse0.current` (the slot under the mouse) to
 see which slots the drag crosses. On release it sets each slot's `ItemStack`, which fires the same
 `SlotChangedEvent` a normal click uses to write into the bag or container.
+
+**Changelog**
+- 1.0.0: first version.
+
+---
+
+## Biome Cough Sound
+
+Change the cough you hear in the **burnt forest, desert, snow and wasteland** when you don't have the
+weather gear for them. The plain forest has no hazard, so nothing changes there.
+
+Type **`/cough`** in chat to open the menu:
+
+- **Normal cough**, **Mute**, or **Use my files** (your own sounds, see below).
+- **Pick a sound from the game:** a searchable list of every sound the game has loaded. **▶** plays it,
+  **Use** makes it your cough. Looping sounds (ambience, engines) play once and stop.
+- **Volume** for the replacement, and **Test** to hear what you'd hear now.
+
+The menu saves to `settings.txt` in the mod folder. The same options work without the menu:
+`/cough default`, `/cough mute`, `/cough custom`, `/cough sound <name>`, `/cough reload`, `/cough test`,
+`/cough volume <0-100>`, `/cough help`. In the F1 console, type them without the `/`.
+`/cough` never reaches the server or other players' chat.
+
+**Your own sounds**
+
+1. Put `.ogg`, `.wav` or `.mp3` files in `Mods/AzraelBiomeCough/Sounds`. With several files, one is picked
+   at random each time.
+2. Optional: files in `Sounds/Male` play only for a male character and files in `Sounds/Female` only for a
+   female one. Files directly in `Sounds` play for both. A character with no files of its own uses the ones in `Sounds`.
+3. In game: `/cough`, then **Reload my files** and **Use my files**.
+
+Short clips (1 to 3 seconds) work best; a new cough waits for the last one to finish. `.ogg` is the most
+reliable format, and a `.wav` must be plain PCM. `Sounds/HOW_TO_ADD_SOUNDS.txt` in the zip has the same steps.
+Your files are gitignored and never go in a release zip.
+
+**Players only.** Each player who wants it installs it and needs EasyAntiCheat off. Only that player hears the
+change; the server and other players need nothing. Works with or without PROJECT Z.
+
+How it works: the four hazard buffs play `player#smoke` (`player1smoke` / `player2smoke`) through
+`Audio.Manager.PlayInsidePlayerHead`, which only ever plays on your own PC. A Harmony prefix there swaps it while
+one of those hazard buffs is on you (`OnlyBiomeHazards=true`, so a mod that reuses the sound elsewhere is left
+alone). Game sounds are played from their own clip and audio source; your files load with `UnityWebRequest` and
+play through the game's player voice source, so the game's volume sliders apply. A prefix on
+`XUiC_Chat.TextInput_OnSubmitHandler` catches `/cough` before it is sent. The menu is drawn with Unity IMGUI, so
+there are no XUi files for a dedicated server to overwrite.
 
 **Changelog**
 - 1.0.0: first version.

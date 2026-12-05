@@ -166,5 +166,12 @@
     "zipName": "AzraelDragSpread",
     "nexus_mod_id": "",
     "nexus_file_id": ""
+  },
+  {
+    "modKey": "biome-cough-sound",
+    "modDir": "BiomeCough",
+    "zipName": "AzraelBiomeCough",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
   }
 ]
