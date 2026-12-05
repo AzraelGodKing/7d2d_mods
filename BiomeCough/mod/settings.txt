@@ -19,3 +19,10 @@ OnlyBiomeHazards=true
 
 # The chat command that opens the menu (without the /).
 ChatCommand=cough
+
+# Menu look (the /cough menu changes these too): Dark, Rust, Blue or Contrast.
+Theme=Dark
+# Menu size, 0.7 to 2.0 (1.0 = normal).
+UiScale=1.0
+# Menu background opacity, 0.5 to 1.0.
+Opacity=0.96

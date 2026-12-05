@@ -776,6 +776,7 @@ Type **`/cough`** in chat to open the menu:
 - **Pick a sound from the game:** a searchable list of every sound the game has loaded. **▶** plays it,
   **Use** makes it your cough. Looping sounds (ambience, engines) play once and stop.
 - **Volume** for the replacement, and **Test** to hear what you'd hear now.
+- **Look:** Dark, Rust, Blue or Contrast theme, menu size and background opacity.
 
 The menu saves to `settings.txt` in the mod folder. The same options work without the menu:
 `/cough default`, `/cough mute`, `/cough custom`, `/cough sound <name>`, `/cough reload`, `/cough test`,
