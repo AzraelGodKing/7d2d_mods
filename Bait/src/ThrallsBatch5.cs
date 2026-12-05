@@ -208,25 +208,33 @@ public static partial class Thralls
 
     // ------------------------------------------------------------------ S79 stay inside the claim
     // While you're in your own land claim, thralls don't chase things more than ClaimLeash blocks past its edge.
+    class LeashInfo { public float Until; public List<Vector3i> Blocks; public float Half; }
+    static readonly Dictionary<int, LeashInfo> leash = new Dictionary<int, LeashInfo>();   // owner entity id -> their claims while inside one (Blocks null = not inside)
+
     public static bool LeashBlocks(LiveThrall lt, EntityAlive target)
     {
-        if (BaitConfig.ClaimLeash < 0 || target == null || W == null) return false;
-        var o = W.GetEntity(lt.OwnerEntityId) as EntityPlayer;
-        if (o == null) return false;
-        try
+        if (BaitConfig.ClaimLeash < 0 || target == null || W == null || lt.OwnerEntityId < 0) return false;
+        LeashInfo li;
+        if (!leash.TryGetValue(lt.OwnerEntityId, out li) || Time.time > li.Until)
         {
-            var pd = GameManager.Instance.GetPersistentPlayerList().GetPlayerDataFromEntityID(o.entityId);
-            if (pd == null || pd.LPBlocks == null || pd.LPBlocks.Count == 0) return false;
-            if (W.GetLandClaimOwner(new Vector3i(o.position), pd) != EnumLandClaimOwner.Self) return false;
-            float half = GameStats.GetInt(EnumGameStats.LandClaimSize) / 2f;
-            foreach (var b in pd.LPBlocks)
+            li = new LeashInfo { Until = Time.time + 1f };
+            try
             {
-                float dx = Mathf.Abs(target.position.x - (b.x + 0.5f)) - half, dz = Mathf.Abs(target.position.z - (b.z + 0.5f)) - half;
-                if (Mathf.Max(dx, dz) <= BaitConfig.ClaimLeash) return false;
+                var o = W.GetEntity(lt.OwnerEntityId) as EntityPlayer;
+                var pd = o != null ? GameManager.Instance.GetPersistentPlayerList().GetPlayerDataFromEntityID(o.entityId) : null;
+                if (pd != null && pd.LPBlocks != null && pd.LPBlocks.Count > 0 && W.GetLandClaimOwner(new Vector3i(o.position), pd) == EnumLandClaimOwner.Self)
+                { li.Blocks = new List<Vector3i>(pd.LPBlocks); li.Half = GameStats.GetInt(EnumGameStats.LandClaimSize) / 2f; }
             }
-            return true;
+            catch { }
+            leash[lt.OwnerEntityId] = li;
         }
-        catch { return false; }
+        if (li.Blocks == null) return false;
+        foreach (var b in li.Blocks)
+        {
+            float dx = Mathf.Abs(target.position.x - (b.x + 0.5f)) - li.Half, dz = Mathf.Abs(target.position.z - (b.z + 0.5f)) - li.Half;
+            if (Mathf.Max(dx, dz) <= BaitConfig.ClaimLeash) return false;
+        }
+        return true;
     }
 
     // S78: a wild creature that is going for bait or eating it
@@ -715,6 +723,6 @@ public static partial class Thralls
     static void Batch5Reset()
     {
         retreatUntil.Clear(); retreatShield.Clear(); retreatReady.Clear(); assistFoe.Clear(); sentrySeen.Clear(); stuck.Clear(); afk.Clear();
-        corpses.Clear(); bmStats.Clear(); bmWas = false; lastDay = null; uiRare.Clear(); clashTold.Clear(); tagTier.Clear();
+        corpses.Clear(); leash.Clear(); bmStats.Clear(); bmWas = false; lastDay = null; uiRare.Clear(); clashTold.Clear(); tagTier.Clear();
     }
 }
