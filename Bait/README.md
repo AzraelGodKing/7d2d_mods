@@ -34,6 +34,14 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.17.0
+
+- **Give a thrall:** `/thrall give <n|name> <player>` offers one thrall to another online player. They type `/thrall accept` (or `/thrall decline`) within 60 s (`TransferOfferSeconds`), and it's theirs for good, with everything it has: level, kills, XP, name, mode, perks, auto-revive and auto-heal, tether or guard post. It leaves your teams.
+- **Lend a thrall:** `/thrall lend <n|name> <player>` works the same way, but the thrall comes back. While on loan it sits in the borrower's list (shown as `[borrowed from <owner>]`) and follows their orders, but they can't give, lend, release, kill, retire, rename or evolve it. `/thrall return [n|all]` hands it back; the owner takes it back any time, from anywhere, with `/thrall reclaim [n|all]` (`/thrall reclaim` alone lists what you lent out).
+- Both players have to be within 20 blocks of each other (`TransferRange`) when the offer is made and when it is accepted. The receiver needs room: an offer over their `MaxOwned` or a per-creature cap is refused. Thralls you lent out still count toward your own limit, so they always fit when they come back.
+- `ThrallTransfer=false` turns giving and lending off. Every give and lend goes in the admin audit log (`/thrall admin log`).
+- Bait UI 1.11.0 adds Give and Lend buttons with a player picker, an accept/decline popup, and Reclaim/Return buttons. The commands work without it.
+
 ## New in 1.16.0
 
 - **Follow distance per player:** `/thrall distance <blocks>` (or `near`, `mid`, `far`) sets how close your own followers stay; `/thrall distance default` goes back to the server's `FollowDistance` (5); `/thrall distance` shows your current value. Admins set the allowed range with `PlayerFollowMin` (2) and `PlayerFollowMax` (15). Saved per player with the world. Bait UI 1.10.0 has - / + buttons for it on the Groups tab.

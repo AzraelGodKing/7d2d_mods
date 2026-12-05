@@ -9,7 +9,7 @@ using System.Text;
 public static partial class Thralls
 {
     const string UiTag = "\u200B\u200BBAIT|";
-    public const string ModVersion = "1.16.0";   // keep in step with mod.json; sent to Bait UI so it can warn about a server that is too old
+    public const string ModVersion = "1.17.0";   // keep in step with mod.json; sent to Bait UI so it can warn about a server that is too old
     static readonly HashSet<int> uiClients = new HashSet<int>();
     static readonly Dictionary<int, string> uiRoster = new Dictionary<int, string>();
     static readonly Dictionary<int, string> uiCfg = new Dictionary<int, string>();
@@ -76,12 +76,15 @@ public static partial class Thralls
                   // where its tether, guard post or patrol is (for Bait UI's map markers); blank when it follows
                   + "|" + (r.Tether ? F(r.TX) + "|" + F(r.TY) + "|" + F(r.TZ) : "||")
                   // 1.12.0: kills toward the next level, second chance, Alpha
-                  + "|" + r.Xp + "|" + (r.SecondChance ? 1 : 0) + "|" + (r.Alpha ? 1 : 0));
+                  + "|" + r.Xp + "|" + (r.SecondChance ? 1 : 0) + "|" + (r.Alpha ? 1 : 0)
+                  // 1.17.0: who lent it to you (blank when it's yours)
+                  + "|" + (IsBorrowed(r) ? Clean(NameOfKey(r.LentBy)) : ""));
         }
         // teams: TM|<count>|name:size,name:size (older Bait UI ignores it)
         var tl = new List<string>();
         foreach (var tm in TeamsOf(key)) tl.Add(Clean(tm.Name).Replace(':', ' ').Replace(',', ' ') + ":" + list.FindAll(r => tm.Ids.Contains(r.Id)).Count);
         l.Add("TM|" + tl.Count + "|" + string.Join(",", tl.ToArray()));
+        UiTransferRecords(key, me, l);
         return l;
     }
 

@@ -190,6 +190,14 @@ public class XUiC_AzraelBaitStats : XUiController
              "Let it go for good (click twice)");
         Hook("up", () => { var t = T; if (t != null && t.Idx > 1) { BaitData.Cmd("/thrall move " + t.Idx + " up"); BaitData.StatsIdx = t.Idx - 1; } }, "Move it up the roster (its number changes)");
         Hook("down", () => { var t = T; if (t != null && t.Idx < BaitData.Thralls.Count) { BaitData.Cmd("/thrall move " + t.Idx + " down"); BaitData.StatsIdx = t.Idx + 1; } }, "Move it down the roster (its number changes)");
+        Hook("give", () =>
+        {
+            var t = T; if (t == null) return;
+            if (t.Borrowed) { BaitData.Cmd("/thrall return " + t.Idx); Step(1); return; }
+            Transfer.OpenPick(xui, t, false);
+        }, "Give it to another player for good (they have to accept and be close to you). A borrowed one goes back to its owner");
+        Hook("lend", () => { var t = T; if (t != null && !t.Borrowed) Transfer.OpenPick(xui, t, true); }, "Lend it to another player until you take it back");
+        Hook("lentout", () => Transfer.OpenLent(xui), "Thralls you lent out: take them back from anywhere");
         Hook("prevthrall", () => Step(-1));
         Hook("nextthrall", () => Step(1));
         Hook("back", () => { var wm = xui.playerUI.windowManager; wm.Close("azraelBaitStats"); BaitData.TryOpenRoster(); });
@@ -278,7 +286,7 @@ public class XUiC_AzraelBaitStats : XUiController
         {
             case "bgcol": value = UiSettings.BgCol; return true;
             case "textcol": value = UiSettings.TextCol; return true;
-            case "stitle": value = t == null ? L.T("Thrall page") : t.Idx + ". " + (t.Alpha ? "[Alpha] " : "") + t.Label + (string.IsNullOrEmpty(t.Name) ? "" : " (" + t.Pretty + ")") + "   Lv " + t.Level; return true;
+            case "stitle": value = t == null ? L.T("Thrall page") : t.Idx + ". " + (t.Alpha ? "[Alpha] " : "") + t.Label + (string.IsNullOrEmpty(t.Name) ? "" : " (" + t.Pretty + ")") + "   Lv " + t.Level + (t.Borrowed ? "   (" + L.T("borrowed from") + " " + t.LentBy + ")" : ""); return true;
             case "sbody": value = Body(t); return true;
             case "carehdr": value = L.T("Care"); return true;
             case "perkhdr": value = L.T("Perks") + (t == null ? "" : "  (" + t.Perks.Length + "/" + t.PerkSlots + ")"); return true;
@@ -305,6 +313,9 @@ public class XUiC_AzraelBaitStats : XUiController
             case "screamtxt": value = b3 && t != null && t.Cls != null && t.Cls.IndexOf("Screamer", StringComparison.OrdinalIgnoreCase) >= 0 ? L.T("Scream") : ""; return true;
             case "retiretxt": value = !b3 ? "" : confirm == "retire" ? L.T("Sure?") : L.T("Retire"); return true;
             case "releasetxt": value = confirm == "release" ? L.T("Sure?") : L.T("Release"); return true;
+            case "givetxt": value = !BaitData.ServerHasTransfer || t == null ? "" : t.Borrowed ? L.T("Return") : L.T("Give"); return true;
+            case "lendtxt": value = !BaitData.ServerHasTransfer || t == null || t.Borrowed ? "" : L.T("Lend"); return true;
+            case "lentouttxt": value = !BaitData.ServerHasTransfer ? "" : L.T("Lent out") + " (" + Transfer.LentOut.Count + ")"; return true;
             case "prevtxt": value = "< " + L.T("Prev"); return true;
             case "nexttxt": value = L.T("Next") + " >"; return true;
             case "rostertxt": value = L.T("Roster"); return true;

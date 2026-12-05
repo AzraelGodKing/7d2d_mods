@@ -27,5 +27,8 @@
 		<window_group name="azraelBaitSummary" defaultselected="close">
 			<window name="windowAzraelBaitSummary" />
 		</window_group>
+		<window_group name="azraelBaitTransfer" defaultselected="tdecline">
+			<window name="windowAzraelBaitTransfer" />
+		</window_group>
 	</append>
 </configs>

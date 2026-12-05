@@ -11,7 +11,7 @@ public static partial class Thralls
     public static void OnShutdown(ref ModEvents.SGameShutdownData _d)
     {
         Flush(); FlushStations(); Live.Clear(); bodies.Clear(); liveByRecord.Clear(); levels.Clear(); scanned.Clear(); loaded = false; rosterBroken = false;
-        stationsLoaded = false; alphas.Clear(); gotos.Clear(); duelOf.Clear(); challenges.Clear(); packGuards.Clear(); deadSeen.Clear(); rushUntil.Clear(); lastCmd.Clear();
+        stationsLoaded = false; alphas.Clear(); gotos.Clear(); duelOf.Clear(); challenges.Clear(); offers.Clear(); packGuards.Clear(); deadSeen.Clear(); rushUntil.Clear(); lastCmd.Clear();
     }
 
     public static void OnUpdate(ref ModEvents.SGameUpdateData _d)
@@ -22,7 +22,7 @@ public static partial class Thralls
         try
         {
             ClearBodies(world, now);
-            if (now >= nextTaunt) { nextTaunt = now + 1f; ChestScan(world); ChestTick(world); RemoveStaleCopies(world); Taunt(world, now); VehicleWatch(world); GuardTick(world, now); ScoutTick(world, now); Batch3Second(world, now); WebTick(); UiPush(); }
+            if (now >= nextTaunt) { nextTaunt = now + 1f; ChestScan(world); ChestTick(world); RemoveStaleCopies(world); Taunt(world, now); VehicleWatch(world); GuardTick(world, now); ScoutTick(world, now); Batch3Second(world, now); WebTick(); TransferTick(); UiPush(); }
             if (now >= nextLook) { nextLook = now + 0.5f; Calm(); LookHp(world, now); TamingHelperTick(world); WhistleTick(world); }
             if (now >= nextSlow) { nextSlow = now + 5f; Slow(world, now); }
         }
@@ -266,6 +266,7 @@ public static partial class Thralls
         int me = senderEntityId;
         if (ShortCommand(me, key, verb, a)) { Flush(); return true; }
         NoteLast(key, verb, a);
+        if (BorrowedRefused(me, verb, arg, list)) { Flush(); return true; }
 
         switch (verb)
         {
@@ -282,10 +283,10 @@ public static partial class Thralls
                         if (!any) { Tell(me, wantAnimals ? "Animals:" : "Zombies:"); any = true; }
                         string st = r.Patrol ? "[patrol, " + PatrolPoints(r).Count + " points]" : r.Guard ? "[guard r" + F(r.TR) + "]" : r.Tether ? "[tethered r" + F(r.TR) + "]" : r.Active ? "[active]" : "[inactive]";
                         if (!string.IsNullOrEmpty(r.Perks)) st += " [" + PerkText(r.Perks) + "]";
-                        Tell(me, "  " + (i + 1) + ". " + Label(r) + " " + st + (r.AutoRevive ? " [auto-revive]" : "") + (r.AutoHeal ? " [auto-heal]" : "") + (IsHungry(r) ? " [hungry]" : "") + (liveByRecord.ContainsKey(r.Id) ? " " + HpText(r) : ""));
+                        Tell(me, "  " + (i + 1) + ". " + Label(r) + " " + st + (r.AutoRevive ? " [auto-revive]" : "") + (r.AutoHeal ? " [auto-heal]" : "") + (IsHungry(r) ? " [hungry]" : "") + (IsBorrowed(r) ? " [borrowed from " + NameOfKey(r.LentBy) + "]" : "") + (liveByRecord.ContainsKey(r.Id) ? " " + HpText(r) : ""));
                     }
                 }
-                Tell(me, "Thrall power " + PowerOf(key) + (PackSlots(key) > 0 ? ", pack +" + PackSlots(key) + " slots" : "") + ", holding " + list.Count + "/" + MaxOwnedFor(key) + ".");
+                Tell(me, "Thrall power " + PowerOf(key) + (PackSlots(key) > 0 ? ", pack +" + PackSlots(key) + " slots" : "") + ", holding " + HeldCount(key) + "/" + MaxOwnedFor(key) + (LentOut(key).Count > 0 ? " (" + LentOut(key).Count + " lent out: /thrall reclaim)" : "") + ".");
                 break;
             case "hp":
                 if (list.Count == 0) { Tell(me, "You have no thralls."); break; }
@@ -475,6 +476,12 @@ public static partial class Thralls
             case "fetch": FetchCommand(me, key, arg); break;
             case "distance":
             case "dist": DistanceCommand(me, key, arg); break;
+            case "give": OfferCommand(me, owner, key, a, list, false); break;
+            case "lend": OfferCommand(me, owner, key, a, list, true); break;
+            case "accept": AnswerCommand(me, owner, key, true); break;
+            case "decline": AnswerCommand(me, owner, key, false); break;
+            case "reclaim": ReclaimCommand(me, key, arg); break;
+            case "return": ReturnCommand(me, owner, key, arg, list); break;
             case "admin":
             {
                 if (!IsAdmin(me)) { Tell(me, "Admins only."); break; }
@@ -591,7 +598,7 @@ public static partial class Thralls
                 break;
             }
             default:
-                Tell(me, "/thrall list | hp | name <n> <name> | call <n> | stow [n|all|active|tethered] | stay/follow <n|all> | mode <n|all> aggressive|defensive|passive|invulnerable | heal <n> | revive <n> | autorevive/autoheal <n|all> [on|off] | here [n] | where [n] | team list|save|call|delete | move <n> <pos|top|up|down> | deaths | perk <n> [perk] | guard <n|all> [radius] | patrol <n> add|start|stop|clear | bloodmoon off|call|fight|both | top [kills] | scout <n> | evolve <n> | tether <n|all> [radius] | untether <n|all> | release <n> | kill <n|all> | exclude list|add|remove <class> | config [name value] | config preset casual|default|hardcore | scream <n> | pvp on|off | duel <player> <n> | secondchance <n> | retire <n> | kennel <n|all> | goto <n> x y z | stats [server] | treat <n|all> [damage|speed] [plain|rich|feast] | feed <n|all> | fetch on|off | distance <blocks>|default | alias <name> <command> | last | admin ...   (/t works too)");
+                Tell(me, "/thrall list | hp | name <n> <name> | call <n> | stow [n|all|active|tethered] | stay/follow <n|all> | mode <n|all> aggressive|defensive|passive|invulnerable | heal <n> | revive <n> | autorevive/autoheal <n|all> [on|off] | here [n] | where [n] | team list|save|call|delete | move <n> <pos|top|up|down> | deaths | perk <n> [perk] | guard <n|all> [radius] | patrol <n> add|start|stop|clear | bloodmoon off|call|fight|both | top [kills] | scout <n> | evolve <n> | tether <n|all> [radius] | untether <n|all> | release <n> | kill <n|all> | exclude list|add|remove <class> | config [name value] | config preset casual|default|hardcore | scream <n> | pvp on|off | duel <player> <n> | secondchance <n> | retire <n> | kennel <n|all> | goto <n> x y z | stats [server] | treat <n|all> [damage|speed] [plain|rich|feast] | feed <n|all> | fetch on|off | distance <blocks>|default | give/lend <n> <player> | accept | decline | reclaim [n|all] | return [n|all] | alias <name> <command> | last | admin ...   (/t works too)");
                 break;
         }
         Flush();

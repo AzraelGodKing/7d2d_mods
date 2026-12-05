@@ -46,6 +46,9 @@ public class UiThrall
     // Bait 1.12.0+
     public int Xp = -1;      // kills toward the next level (-1 = older server: work it out from Kills)
     public bool SecondChance, Alpha;
+    // Bait 1.17.0+
+    public string LentBy = "";   // the owner's name while it's borrowed (blank when it's yours)
+    public bool Borrowed { get { return !string.IsNullOrEmpty(LentBy); } }
     public string Pretty { get { string l = Localization.Get(Cls); return string.IsNullOrEmpty(l) ? Cls : l; } }
     public string Label { get { return string.IsNullOrEmpty(Name) ? Pretty : Name; } }
 }
@@ -99,7 +102,7 @@ public static class BaitData
     public static void Reset()
     {
         Thralls.Clear(); Teams.Clear(); Look = null; BmMode = ""; Kills.Clear(); LevelUpAt.Clear(); BaitCounts = false; Config.Clear(); Exclude.Clear(); Feeds.Clear(); All.Clear(); Owner.Clear(); HelloGaveUp = false; ServerVersion = ""; ServerHasOwners = false;
-        AnimalFeeds.Clear(); Caps.Clear(); Alphas.Clear(); Targets.Clear(); AdminPlayers.Clear(); AdminRoster.Clear(); PvpOn = false; PvpAllowed = false; HasFollow = false; FollowOwn = false; Kennels = 0; SelectedIdx = -1; Session.Clear(); seenRoster = false;
+        AnimalFeeds.Clear(); Caps.Clear(); Alphas.Clear(); Targets.Clear(); AdminPlayers.Clear(); AdminRoster.Clear(); Transfer.Clear(); PvpOn = false; PvpAllowed = false; HasFollow = false; FollowOwn = false; Kennels = 0; SelectedIdx = -1; Session.Clear(); seenRoster = false;
         HasData = false; Admin = false; Status = ""; Version++;
     }
 
@@ -152,7 +155,7 @@ public static class BaitData
                         Tether = I(At(f, 7)) == 1, Radius = Fl(At(f, 8)), Mode = I(At(f, 9)), Stay = I(At(f, 10)) == 1, Down = L(At(f, 11)), Name = At(f, 12), AutoRevive = I(At(f, 13)) == 1, AutoHeal = I(At(f, 14)) == 1, At = Time.time,
                         Perks = At(f, 15), Guard = I(At(f, 16)) == 1, Patrol = I(At(f, 17)) == 1, PatrolPts = I(At(f, 18)), Deaths = I(At(f, 19)), TamedAt = L(At(f, 20)),
                         PerkSlots = I(At(f, 21)), EvolveTo = At(f, 22), HasPos = At(f, 23).Length > 0, Pos = new Vector3(Fl(At(f, 23)), Fl(At(f, 24)), Fl(At(f, 25))),
-                        Xp = f.Length > 26 ? I(At(f, 26)) : -1, SecondChance = At(f, 27) == "1", Alpha = At(f, 28) == "1"
+                        Xp = f.Length > 26 ? I(At(f, 26)) : -1, SecondChance = At(f, 27) == "1", Alpha = At(f, 28) == "1", LentBy = At(f, 29)
                     });
                     if (pendT.Count >= pendTn) CommitT();
                     break;
@@ -187,6 +190,33 @@ public static class BaitData
                     AddKill(who, At(f, 2), shared);
                     break;
                 }
+                case "OF":
+                {
+                    if (At(f, 1).Length == 0) { Transfer.Offer = null; Transfer.OfferSig = ""; }
+                    else
+                    {
+                        // the same offer comes again every few seconds with less time left: keep the popup's state
+                        string id = At(f, 1) + "|" + At(f, 2) + "|" + At(f, 3);
+                        if (Transfer.Offer == null || Transfer.OfferSig != id) { Transfer.OfferSig = id; Transfer.OfferNew = true; }
+                        Transfer.Offer = new Transfer.OfferInfo { Lend = At(f, 1) == "lend", From = At(f, 2), Thrall = At(f, 3), Secs = I(At(f, 4)), At = Time.time };
+                    }
+                    Version++;
+                    break;
+                }
+                case "LO":
+                    Transfer.LentOut.Clear();
+                    foreach (string s in At(f, 1).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) { int c = s.LastIndexOf(':'); Transfer.LentOut.Add(c > 0 ? new KeyValuePair<string, string>(s.Substring(0, c), s.Substring(c + 1)) : new KeyValuePair<string, string>(s, "")); }
+                    Version++;
+                    break;
+                case "PL":
+                    Transfer.Players.Clear();
+                    foreach (string s in At(f, 1).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        var pp = s.Split(':');
+                        if (pp.Length >= 3) Transfer.Players.Add(new Transfer.PlayerInfo { EntityId = I(pp[0]), Name = pp[1], Near = pp[2] == "1" });
+                    }
+                    Version++;
+                    break;
                 case "FD": ReadPairs(AnimalFeeds, At(f, 1)); Version++; break;
                 case "CP": ReadPairs(Caps, At(f, 1)); Version++; break;
                 case "AL":
@@ -332,6 +362,7 @@ public static class BaitData
     public const string QolNeed = "1.9.0";         // Heal box, move arrows, teams, Bring all here, deaths, bait counts
     public const string RolesNeed = "1.10.0";      // thrall page (perks, guard, patrol, scout, evolve), Top, blood moon mode, taming helper, map markers for posts
     public const string Batch3Need = "1.12.0";     // PvP, kennel, second chance, retire, scream, stats, go-to ping, target lines, feed rates, player browser
+    public const string TransferNeed = "1.17.0";   // give, lend, accept popup, reclaim, return
 
     public static bool Older(string have, string need)
     {
@@ -343,6 +374,7 @@ public static class BaitData
     public static bool ServerHasQol { get { return !string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, QolNeed); } }
     public static bool ServerHasRoles { get { return !string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, RolesNeed); } }
     public static bool ServerHasBatch3 { get { return !string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, Batch3Need); } }
+    public static bool ServerHasTransfer { get { return !string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, TransferNeed); } }
     public static bool ServerHasPartyBars { get { return ServerHasOwners || (!string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, PartyBarsNeed)); } }
 
     public static bool HelloGaveUp;   // asked a few times and the server never answered

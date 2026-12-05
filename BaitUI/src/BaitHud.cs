@@ -75,6 +75,7 @@ public partial class BaitHud : MonoBehaviour
             if (ui == null || ui.windowManager == null) return;
             var wm = ui.windowManager;
             Extras.Tick(ui);
+            Transfer.Tick(ui);
             TrackDamage(p);
             if (wm.IsInputActive()) { wheelOpen = false; return; }
             if (GameManager.Instance != null && GameManager.Instance.IsPaused()) return;
