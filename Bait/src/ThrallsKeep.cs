@@ -83,6 +83,7 @@ public static partial class Thralls
                 if (p.Length >= 28) { r.Xp = PI(p[25]); r.SecondChance = p[26] == "1"; r.Alpha = p[27] == "1"; }
                 else r.Xp = r.Kills % Math.Max(1, BaitConfig.KillsPerLevel);
                 if (p.Length >= 29) r.LastFed = PI(p[28]);   // from before 1.12.0: carry on from where the kill count was
+                if (p.Length >= 30 && p[29].Length > 0 && p[29] != r.OwnerKey) r.LentBy = p[29];
                 into.Add(r);
             }
             catch (Exception e) { Log.Warning("[Bait] skipped a bad roster line in " + path + ": " + e.Message); }

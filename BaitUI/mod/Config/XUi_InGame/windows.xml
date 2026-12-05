@@ -2874,6 +2874,21 @@
 				<button name="nextthrall" depth="3" width="110" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{nexttxt}" width="110" height="28" pos="0,-5" justify="center" font_size="22" />
 			</rect>
+			<rect pos="256,-656" width="140" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="give" depth="3" width="140" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{givetxt}" width="140" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<rect pos="404,-656" width="140" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="lend" depth="3" width="140" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{lendtxt}" width="140" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<rect pos="552,-656" width="184" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="lentout" depth="3" width="184" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{lentouttxt}" width="184" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
 			<rect pos="744,-656" width="120" height="36" depth="3">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="back" depth="3" width="120" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
@@ -3253,6 +3268,74 @@
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="suok" depth="3" width="180" height="38" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{suoktxt}" width="180" height="30" pos="0,-7" justify="center" font_size="20" />
+			</rect>
+		</window>
+		<window name="windowAzraelBaitTransfer" anchor="Center" pos="-360, 290" width="720" height="580" depth="17" controller="AzraelBaitTransfer, AzraelBaitUI" cursor_area="true">
+			<sprite depth="1" name="background" sprite="menu_empty" color="{bgcol}" type="sliced" />
+			<sprite depth="8" name="border" sprite="menu_empty3px" color="[black]" type="sliced" fillcenter="false" />
+			<label depth="3" pos="12,-10" width="696" height="34" font_size="26" text="{ttitle}" color="{textcol}" />
+			<label depth="3" pos="16,-52" width="688" height="92" font_size="20" text="{tbody}" color="{textcol}" />
+			<rect pos="12,-150" width="696" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tr0" depth="3" width="696" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{trtxt0}" width="696" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="12,-192" width="696" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tr1" depth="3" width="696" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{trtxt1}" width="696" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="12,-234" width="696" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tr2" depth="3" width="696" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{trtxt2}" width="696" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="12,-276" width="696" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tr3" depth="3" width="696" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{trtxt3}" width="696" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="12,-318" width="696" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tr4" depth="3" width="696" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{trtxt4}" width="696" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="12,-360" width="696" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tr5" depth="3" width="696" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{trtxt5}" width="696" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="12,-402" width="696" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tr6" depth="3" width="696" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{trtxt6}" width="696" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<rect pos="12,-444" width="696" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tr7" depth="3" width="696" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{trtxt7}" width="696" height="28" pos="0,-6" justify="center" font_size="20" />
+			</rect>
+			<label depth="3" pos="12,-488" width="696" height="28" font_size="19" text="{status}" color="{textcol}" />
+			<rect pos="12,-528" width="46" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tprev" depth="3" width="46" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{tprevtxt}" width="46" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<rect pos="66,-528" width="46" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tnext" depth="3" width="46" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{tnexttxt}" width="46" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<label depth="3" pos="120,-532" width="120" height="28" font_size="20" text="{tpage}" color="{textcol}" />
+			<rect pos="348,-528" width="180" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="taccept" depth="3" width="180" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{taccepttxt}" width="180" height="28" pos="0,-5" justify="center" font_size="22" />
+			</rect>
+			<rect pos="536,-528" width="172" height="36" depth="3">
+				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
+				<button name="tdecline" depth="3" width="172" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
+				<label depth="4" text="{tdeclinetxt}" width="172" height="28" pos="0,-5" justify="center" font_size="22" />
 			</rect>
 		</window>
 		<window name="windowAzraelBaitBestiary" anchor="Center" pos="-480, 312" width="960" height="624" depth="16" controller="AzraelBaitBestiary, AzraelBaitUI" cursor_area="true">

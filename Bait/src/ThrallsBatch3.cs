@@ -405,7 +405,8 @@ public static partial class Thralls
     static int chatDepth;
     static readonly string[] KnownVerbs = { "list", "hp", "call", "stow", "tether", "untether", "release", "kill", "name", "stay", "follow", "mode", "heal",
         "revive", "autorevive", "autoheal", "here", "where", "team", "teams", "move", "deaths", "perk", "perks", "guard", "patrol", "bloodmoon", "bm", "top",
-        "scout", "evolve", "admin", "exclude", "config", "scream", "pvp", "duel", "secondchance", "retire", "alias", "last", "kennel", "goto", "stats", "hello", "ui", "help" };
+        "scout", "evolve", "admin", "exclude", "config", "scream", "pvp", "duel", "secondchance", "retire", "alias", "last", "kennel", "goto", "stats", "hello", "ui", "help",
+        "give", "lend", "accept", "decline", "reclaim", "return" };
 
     static string AliasOf(string key, string verb) { return PGet(key, "al." + verb); }
 
