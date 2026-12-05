@@ -227,10 +227,7 @@ jobs:
           filename: ${{ steps.nexus_preflight.outputs.zip_path }}
           version: ${{ steps.meta.outputs.version }}
           display_name: ${{ steps.meta.outputs.nexus_file_name }}
-          description: |
-            ${{ steps.meta.outputs.changelog_bbcode }}
-
-            Extract into the 7 Days to Die Mods folder.
+          description: ${{ steps.meta.outputs.nexus_file_description }}
 
       - name: Nexus backoff 30s
         if: success() && steps.nexus_preflight.outcome == 'success' && steps.nexus_upload_1.outcome == 'failure'
@@ -247,10 +244,7 @@ jobs:
           filename: ${{ steps.nexus_preflight.outputs.zip_path }}
           version: ${{ steps.meta.outputs.version }}
           display_name: ${{ steps.meta.outputs.nexus_file_name }}
-          description: |
-            ${{ steps.meta.outputs.changelog_bbcode }}
-
-            Extract into the 7 Days to Die Mods folder.
+          description: ${{ steps.meta.outputs.nexus_file_description }}
 
       - name: Nexus backoff 2m
         if: success() && steps.nexus_preflight.outcome == 'success' && steps.nexus_upload_1.outcome == 'failure' && steps.nexus_upload_2.outcome == 'failure'
@@ -267,10 +261,7 @@ jobs:
           filename: ${{ steps.nexus_preflight.outputs.zip_path }}
           version: ${{ steps.meta.outputs.version }}
           display_name: ${{ steps.meta.outputs.nexus_file_name }}
-          description: |
-            ${{ steps.meta.outputs.changelog_bbcode }}
-
-            Extract into the 7 Days to Die Mods folder.
+          description: ${{ steps.meta.outputs.nexus_file_description }}
 
       - name: Nexus backoff 5m
         if: success() && steps.nexus_preflight.outcome == 'success' && steps.nexus_upload_1.outcome == 'failure' && steps.nexus_upload_2.outcome == 'failure' && steps.nexus_upload_3.outcome == 'failure'
@@ -291,10 +282,7 @@ jobs:
           filename: ${{ steps.nexus_preflight.outputs.zip_path }}
           version: ${{ steps.meta.outputs.version }}
           display_name: ${{ steps.meta.outputs.nexus_file_name }}
-          description: |
-            ${{ steps.meta.outputs.changelog_bbcode }}
-
-            Extract into the 7 Days to Die Mods folder.
+          description: ${{ steps.meta.outputs.nexus_file_description }}
 
       - name: Nexus Changelog tab (only after a successful file upload)
         id: nexus_changelog
