@@ -45,6 +45,9 @@ public static class CoughSettings
     public static float Volume = 1f;
     public static bool OnlyBiomeHazards = true;
     public static string ChatCommand = "cough";
+    public static string Theme = "Dark";
+    public static float UiScale = 1f;
+    public static float Opacity = 0.96f;
 
     static string FilePath => Path.Combine(ModPath, "settings.txt");
     public static string SoundsDir => Path.Combine(ModPath, "Sounds");
@@ -68,6 +71,9 @@ public static class CoughSettings
                     case "gamesound": GameSound = v; break;
                     case "volume": if (float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var vol)) Volume = Mathf.Clamp01(vol); break;
                     case "onlybiomehazards": OnlyBiomeHazards = !v.Equals("false", StringComparison.OrdinalIgnoreCase); break;
+                    case "theme": Theme = CoughSkin.Normalize(v); break;
+                    case "uiscale": if (float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var sc)) UiScale = Mathf.Clamp(sc, 0.7f, 2f); break;
+                    case "opacity": if (float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var op)) Opacity = Mathf.Clamp(op, 0.5f, 1f); break;
                     case "chatcommand": if (v.Trim('/').Length > 0) ChatCommand = v.Trim('/').ToLowerInvariant(); break;
                 }
             }
@@ -88,6 +94,9 @@ public static class CoughSettings
                 ["Volume"] = Volume.ToString("0.##", CultureInfo.InvariantCulture),
                 ["OnlyBiomeHazards"] = OnlyBiomeHazards ? "true" : "false",
                 ["ChatCommand"] = ChatCommand,
+                ["Theme"] = Theme,
+                ["UiScale"] = UiScale.ToString("0.##", CultureInfo.InvariantCulture),
+                ["Opacity"] = Opacity.ToString("0.##", CultureInfo.InvariantCulture),
             };
             var lines = File.Exists(FilePath) ? File.ReadAllLines(FilePath).ToList() : new List<string>();
             var written = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -480,9 +489,19 @@ public class CoughMenu : MonoBehaviour
             if (p == null) { if (open) Close(); openSoon = false; return; }
             if (openSoon && !GameManager.Instance.isAnyCursorWindowOpen()) { openSoon = false; Open(); }
             if (open && Input.GetKeyDown(KeyCode.Escape)) Close();
+            if (open) ShowMouse();
         }
         catch (Exception e) { Log.Warning("[BiomeCough] menu: " + e.Message); }
     }
+
+    // The game hides and locks the mouse again while no XUi window is open, so keep it free every frame.
+    static void ShowMouse()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    void LateUpdate() { if (open) ShowMouse(); }
 
     void Open()
     {
@@ -491,11 +510,13 @@ public class CoughMenu : MonoBehaviour
         note = "";
         all = Audio.Manager.audioData.Keys.OrderBy(k => k, StringComparer.OrdinalIgnoreCase).ToList();
         lastSearch = null;
-        float w = Mathf.Min(720f, Screen.width - 40f), h = Mathf.Min(760f, Screen.height - 40f);
-        rect = new Rect((Screen.width - w) / 2f, (Screen.height - h) / 2f, w, h);
+        float sw = Screen.width / CoughSettings.UiScale, sh = Screen.height / CoughSettings.UiScale;
+        float w = Mathf.Min(760f, sw - 40f), h = Mathf.Min(800f, sh - 40f);
+        rect = new Rect((sw - w) / 2f, (sh - h) / 2f, w, h);
         GameManager.Instance.SetCursorEnabledOverride(true, true);
         InputUtils.EnableAllPlayerActions(false);   // typing in the search box must not move you or open other windows
         Me()?.SetControllable(false);
+        ShowMouse();
     }
 
     void Close()
@@ -506,6 +527,8 @@ public class CoughMenu : MonoBehaviour
         {
             InputUtils.EnableAllPlayerActions(true);
             GameManager.Instance?.SetCursorEnabledOverride(false, false);
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
             Me()?.SetControllable(true);
         }
         catch (Exception e) { Log.Warning("[BiomeCough] closing menu: " + e.Message); }
@@ -514,16 +537,23 @@ public class CoughMenu : MonoBehaviour
     void OnGUI()
     {
         if (!open) return;
+        var oldSkin = GUI.skin;
+        var oldMatrix = GUI.matrix;
         try
         {
-            if (rowStyle == null)
-            {
-                rowStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, richText = true };
-                smallStyle = new GUIStyle(GUI.skin.label) { fontSize = 11, wordWrap = true, richText = true };
-            }
+            if (Event.current.type == EventType.Repaint) ShowMouse();
+            GUI.skin = CoughSkin.Get(oldSkin);
+            rowStyle = CoughSkin.Row; smallStyle = CoughSkin.Small;
+            float sc = CoughSettings.UiScale;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(sc, sc, 1f));
+            // Keep the window on screen at this size.
+            float sw = Screen.width / sc, sh = Screen.height / sc;
+            rect.width = Mathf.Min(rect.width, sw - 20f); rect.height = Mathf.Min(rect.height, sh - 20f);
+            rect.x = Mathf.Clamp(rect.x, 0f, Mathf.Max(0f, sw - rect.width)); rect.y = Mathf.Clamp(rect.y, 0f, Mathf.Max(0f, sh - rect.height));
             rect = GUI.Window(0x43_4F_55, rect, Draw, "Biome Cough Sound " + AzraelBiomeCoughMod.Version);
         }
         catch (Exception e) { Log.Warning("[BiomeCough] menu draw: " + e.Message); }
+        finally { GUI.skin = oldSkin; GUI.matrix = oldMatrix; }
     }
 
     const float RowH = 26f;
@@ -552,6 +582,23 @@ public class CoughMenu : MonoBehaviour
 
         bool only = GUILayout.Toggle(CoughSettings.OnlyBiomeHazards, " Only in burnt forest, desert, snow and wasteland (leave on unless another mod reuses the cough)");
         if (only != CoughSettings.OnlyBiomeHazards) { CoughSettings.OnlyBiomeHazards = only; CoughSettings.Save(out _); }
+
+        GUILayout.BeginHorizontal();
+        GUILayout.Label("Look", GUILayout.Width(60));
+        foreach (var t in CoughSkin.Themes)
+            if (GUILayout.Toggle(CoughSettings.Theme == t, t, "Button") && CoughSettings.Theme != t) { CoughSettings.Theme = t; CoughSettings.Save(out _); }
+        GUILayout.Space(10);
+        GUILayout.Label("Size " + Mathf.RoundToInt(CoughSettings.UiScale * 100) + "%", GUILayout.Width(80));
+        if (GUILayout.Button("-", GUILayout.Width(30))) { CoughSettings.UiScale = Mathf.Max(0.7f, Mathf.Round((CoughSettings.UiScale - 0.1f) * 10f) / 10f); CoughSettings.Save(out _); }
+        if (GUILayout.Button("+", GUILayout.Width(30))) { CoughSettings.UiScale = Mathf.Min(2f, Mathf.Round((CoughSettings.UiScale + 0.1f) * 10f) / 10f); CoughSettings.Save(out _); }
+        GUILayout.EndHorizontal();
+        GUILayout.BeginHorizontal();
+        GUILayout.Label("Opacity", GUILayout.Width(60));
+        float o = GUILayout.HorizontalSlider(CoughSettings.Opacity, 0.5f, 1f, GUILayout.ExpandWidth(true));
+        o = Mathf.Round(o * 100f) / 100f;
+        if (!Mathf.Approximately(o, CoughSettings.Opacity)) { CoughSettings.Opacity = o; dirtyVolume = true; }
+        GUILayout.Label(Mathf.RoundToInt(CoughSettings.Opacity * 100) + "%", GUILayout.Width(44));
+        GUILayout.EndHorizontal();
 
         GUILayout.Space(6);
         GUILayout.Label("<b>Or pick a sound from the game</b>  (Play to hear it, Use to make it your cough)", rowStyle);
@@ -592,7 +639,7 @@ public class CoughMenu : MonoBehaviour
                     if (!player.PlayGameSound(name, p)) note = name + " has no clip that can play on its own.";
                 }
             }
-            GUILayout.Label(chosen ? "<b><color=#7CFC00>" + name + "</color></b>" : name, rowStyle, GUILayout.Height(RowH - 4));
+            GUILayout.Label(chosen ? "<b><color=" + CoughSkin.AccentHex + ">" + name + "</color></b>" : name, rowStyle, GUILayout.Height(RowH - 4));
             if (GUILayout.Button(chosen ? "In use" : "Use", GUILayout.Width(70), GUILayout.Height(RowH - 4))) Pick(CoughMode.Game, name);
             GUILayout.EndHorizontal();
         }
@@ -627,5 +674,137 @@ public class CoughMenu : MonoBehaviour
             Application.OpenURL(new Uri(Path.GetFullPath(CoughSettings.SoundsDir)).AbsoluteUri);
         }
         catch (Exception e) { note = "Couldn't open the folder: " + e.Message; }
+    }
+}
+
+// The menu's look: a dark skin built from the game's default IMGUI skin, in a few colour themes.
+public static class CoughSkin
+{
+    public static readonly string[] Themes = { "Dark", "Rust", "Blue", "Contrast" };
+    public static GUIStyle Row, Small;
+    public static string AccentHex = "#E8862A";
+
+    static GUISkin skin;
+    static string builtFor;
+    static readonly List<Texture2D> textures = new List<Texture2D>();
+
+    public static string Normalize(string v)
+    {
+        foreach (var t in Themes) if (t.Equals((v ?? "").Trim(), StringComparison.OrdinalIgnoreCase)) return t;
+        return "Dark";
+    }
+
+    struct Palette { public Color Bg, Title, Panel, Button, Hover, Press, Accent, Text, Dim, Field; }
+
+    static Palette For(string theme)
+    {
+        switch (theme)
+        {
+            case "Rust": return new Palette {
+                Bg = C(0x1E1813), Title = C(0x3A2412), Panel = C(0x2A2019), Button = C(0x4A3322), Hover = C(0x6B4528), Press = C(0x8C5526),
+                Accent = C(0xE8862A), Text = C(0xF2E6D8), Dim = C(0xB8A48E), Field = C(0x15110D) };
+            case "Blue": return new Palette {
+                Bg = C(0x111821), Title = C(0x18304A), Panel = C(0x18222E), Button = C(0x233447), Hover = C(0x2E4B69), Press = C(0x2F6496),
+                Accent = C(0x5AB0FF), Text = C(0xE4EEF8), Dim = C(0x93A8BE), Field = C(0x0B1118) };
+            case "Contrast": return new Palette {
+                Bg = C(0x000000), Title = C(0x202020), Panel = C(0x0C0C0C), Button = C(0x2A2A2A), Hover = C(0x4A4A4A), Press = C(0xFFD400),
+                Accent = C(0xFFD400), Text = C(0xFFFFFF), Dim = C(0xDDDDDD), Field = C(0x000000) };
+            default: return new Palette {
+                Bg = C(0x16181B), Title = C(0x24282D), Panel = C(0x1E2125), Button = C(0x30353B), Hover = C(0x434A52), Press = C(0x5A3E22),
+                Accent = C(0xE8862A), Text = C(0xE9E9E9), Dim = C(0xA7ADB3), Field = C(0x0F1113) };
+        }
+    }
+
+    static Color C(int rgb) => new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, 1f);
+
+    static Texture2D Tex(Color fill, Color border, int b = 1)
+    {
+        const int n = 8;
+        var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Point, hideFlags = HideFlags.HideAndDontSave };
+        var px = new Color[n * n];
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+                px[y * n + x] = (x < b || y < b || x >= n - b || y >= n - b) ? border : fill;
+        t.SetPixels(px); t.Apply();
+        textures.Add(t);
+        return t;
+    }
+
+    static void Set(GUIStyle st, Texture2D normal, Texture2D hover, Texture2D active, Color text, Color hoverText)
+    {
+        st.normal.background = normal; st.normal.textColor = text;
+        st.hover.background = hover ?? normal; st.hover.textColor = hoverText;
+        st.active.background = active ?? normal; st.active.textColor = hoverText;
+        st.focused.background = hover ?? normal; st.focused.textColor = hoverText;
+        st.onNormal.background = active ?? normal; st.onNormal.textColor = hoverText;
+        st.onHover.background = active ?? normal; st.onHover.textColor = hoverText;
+        st.onActive.background = active ?? normal; st.onActive.textColor = hoverText;
+        st.onFocused.background = active ?? normal; st.onFocused.textColor = hoverText;
+        st.border = new RectOffset(2, 2, 2, 2);
+    }
+
+    public static GUISkin Get(GUISkin baseSkin)
+    {
+        string key = CoughSettings.Theme + "|" + CoughSettings.Opacity.ToString("0.00", CultureInfo.InvariantCulture);
+        if (skin != null && builtFor == key) return skin;
+        foreach (var t in textures) if (t != null) UnityEngine.Object.Destroy(t);
+        textures.Clear();
+        if (skin != null) UnityEngine.Object.Destroy(skin);
+
+        var p = For(CoughSettings.Theme);
+        float a = CoughSettings.Opacity;
+        Color bg = p.Bg; bg.a = a;
+        AccentHex = "#" + ColorUtility.ToHtmlStringRGB(p.Accent);
+
+        skin = UnityEngine.Object.Instantiate(baseSkin);
+        skin.hideFlags = HideFlags.HideAndDontSave;
+        skin.settings.cursorColor = p.Accent;
+        skin.settings.selectionColor = new Color(p.Accent.r, p.Accent.g, p.Accent.b, 0.4f);
+
+        var w = skin.window;
+        Set(w, Tex(bg, p.Accent, 2), null, null, p.Text, p.Text);
+        w.onNormal.background = w.normal.background;
+        w.fontSize = 18; w.fontStyle = FontStyle.Bold;
+        w.alignment = TextAnchor.UpperCenter;
+        w.padding = new RectOffset(12, 12, 34, 12);
+        w.contentOffset = new Vector2(0, -26);
+
+        foreach (var b in new[] { skin.button, skin.toggle })
+        {
+            Set(b, Tex(p.Button, p.Panel), Tex(p.Hover, p.Accent), Tex(p.Press, p.Accent), p.Text, Color.white);
+            b.fontSize = 14; b.alignment = TextAnchor.MiddleCenter;
+            b.padding = new RectOffset(8, 8, 5, 5); b.margin = new RectOffset(3, 3, 3, 3);
+            b.overflow = new RectOffset(0, 0, 0, 0);
+        }
+        // Check boxes (toggle without "Button") use the same look; the text says what they do.
+        skin.toggle.alignment = TextAnchor.MiddleLeft;
+
+        var l = skin.label;
+        l.normal.textColor = p.Text; l.fontSize = 14; l.richText = true;
+
+        var tf = skin.textField;
+        Set(tf, Tex(p.Field, p.Button), Tex(p.Field, p.Hover), Tex(p.Field, p.Accent), p.Text, Color.white);
+        tf.fontSize = 14; tf.padding = new RectOffset(6, 6, 4, 4);
+
+        Set(skin.horizontalSlider, Tex(p.Field, p.Button), null, null, p.Text, p.Text);
+        skin.horizontalSlider.fixedHeight = 10; skin.horizontalSlider.margin = new RectOffset(4, 4, 9, 4);
+        Set(skin.horizontalSliderThumb, Tex(p.Accent, p.Accent), Tex(Color.Lerp(p.Accent, Color.white, 0.25f), p.Accent), Tex(Color.white, p.Accent), p.Text, p.Text);
+        skin.horizontalSliderThumb.fixedWidth = 14; skin.horizontalSliderThumb.fixedHeight = 16;
+
+        Set(skin.verticalScrollbar, Tex(p.Field, p.Panel), null, null, p.Text, p.Text);
+        skin.verticalScrollbar.fixedWidth = 12;
+        Set(skin.verticalScrollbarThumb, Tex(p.Button, p.Hover), Tex(p.Hover, p.Accent), Tex(p.Accent, p.Accent), p.Text, p.Text);
+        skin.verticalScrollbarThumb.fixedWidth = 12;
+        Set(skin.horizontalScrollbar, Tex(p.Field, p.Panel), null, null, p.Text, p.Text);
+        Set(skin.horizontalScrollbarThumb, Tex(p.Button, p.Hover), Tex(p.Hover, p.Accent), Tex(p.Accent, p.Accent), p.Text, p.Text);
+        Set(skin.scrollView, Tex(p.Panel, p.Button), null, null, p.Text, p.Text);
+        Set(skin.box, Tex(p.Panel, p.Button), null, null, p.Text, p.Text);
+
+        Row = new GUIStyle(l) { alignment = TextAnchor.MiddleLeft, richText = true };
+        Small = new GUIStyle(l) { fontSize = 12, wordWrap = true, richText = true };
+        Small.normal.textColor = p.Dim;
+
+        builtFor = key;
+        return skin;
     }
 }
