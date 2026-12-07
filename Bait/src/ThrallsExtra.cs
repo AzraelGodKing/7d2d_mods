@@ -389,7 +389,14 @@ public static partial class Thralls
                 rec.Active = true;
                 if (c.WasTether) { rec.Tether = true; rec.TX = found.position.x; rec.TY = found.position.y; rec.TZ = found.position.z; rec.TR = c.Radius; }
                 dirty = true;
-                MakeLive(found, rec, p);
+                if (LookWrong(found, rec))
+                {
+                    // the placed creature came out in another outfit colour: swap it for one with the thrall's own look
+                    var at = found.position;
+                    RemoveFromWorld(found);
+                    Spawn(rec, p, at);
+                }
+                else MakeLive(found, rec, p);
                 Notify(p.entityId, Label(rec) + (rec.Tether ? " is tethered here again." : " is back with you."));
             }
             catch (Exception ex) { Dbg("adopt: " + ex.Message); carried.RemoveAt(i); }
