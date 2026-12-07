@@ -39,6 +39,7 @@ public class ThrallRecord
     public string LentBy;    // 1.17.0: the real owner's key while this thrall is on loan (see ThrallsTransfer.cs); null otherwise
     public int Stars;        // 1.17.0: prestige stars (0-5, see ThrallsBatch5.cs)
     public int DayMode = -1, NightMode = -1;   // 1.17.0: modes it switches to at dawn and dusk (-1 = off)
+    public string Look;      // 1.17.1: outfit variant "<index>:<material>" ("-1:" = plain; null = not seen yet, see ThrallsLook.cs)
 }
 public class LiveThrall
 {
@@ -287,7 +288,7 @@ public static partial class Thralls
                       .Append('\t').Append(r.AutoRevive ? "1" : "0").Append('\t').Append(r.AutoHeal ? "1" : "0")
                       .Append('\t').Append(r.Perks ?? "").Append('\t').Append(r.Guard ? "1" : "0").Append('\t').Append(r.Patrol ? "1" : "0").Append('\t').Append(r.PatrolPts ?? "")
                       .Append('\t').Append(r.BmCalled ? "1" : "0").Append('\t').Append(r.BmPrevMode).Append('\t').Append(r.Deaths).Append('\t').Append(r.TamedAt)
-                      .Append('\t').Append(r.Xp).Append('\t').Append(r.SecondChance ? "1" : "0").Append('\t').Append(r.Alpha ? "1" : "0").Append('\t').Append(r.LastFed).Append('\t').Append(r.LentBy ?? "").Append('\t').Append(r.Stars).Append('\t').Append(r.DayMode).Append('\t').Append(r.NightMode).Append('\n');
+                      .Append('\t').Append(r.Xp).Append('\t').Append(r.SecondChance ? "1" : "0").Append('\t').Append(r.Alpha ? "1" : "0").Append('\t').Append(r.LastFed).Append('\t').Append(r.LentBy ?? "").Append('\t').Append(r.Stars).Append('\t').Append(r.DayMode).Append('\t').Append(r.NightMode).Append('\t').Append(r.Look ?? "").Append('\n');
             string text = sb.ToString();
             WriteSafe(FilePath, text);
             KeepCopy(text);
@@ -600,6 +601,7 @@ public static partial class Thralls
         Live[z.entityId] = new LiveThrall { EntityId = z.entityId, OwnerEntityId = owner != null ? owner.entityId : -1, RecordId = rec.Id, OwnerKey = rec.OwnerKey, Hold = rec.Stay, Mode = rec.Mode,
                                            Perks = rec.Perks ?? "", Guard = rec.Tether && (rec.Guard || rec.Patrol), GX = rec.TX, GY = rec.TY, GZ = rec.TZ, GR = rec.TR };
         liveByRecord[rec.Id] = z.entityId;
+        RememberLook(z, rec);
         if (rec.Level < 1 && z is EntityZombie) { rec.Level = 1; dirty = true; }   // a zombie thrall is never level 0 (older ones are brought up to 1 here)
         if (IsAnimalClass(rec.ClassName)) KeepUpWithDay(rec);
         if (rec.Level > 0) levels[z.entityId] = rec.Level; else levels.Remove(z.entityId);
@@ -754,7 +756,8 @@ public static partial class Thralls
             else if (rec.Tether) pos = new Vector3(rec.TX, rec.TY + 0.5f, rec.TZ);
             else if (owner != null) pos = BehindOwner(owner);
             else return;
-            var e = EntityFactory.CreateEntity(cid, pos, Vector3.zero) as EntityAlive;
+            int lookId = IdForLook(rec, cid);   // same outfit colour as before (ThrallsLook.cs)
+            var e = (lookId >= 0 ? EntityFactory.CreateEntity(cid, lookId, pos, Vector3.zero) : EntityFactory.CreateEntity(cid, pos, Vector3.zero)) as EntityAlive;
             if (e == null) { Log.Warning("[Bait] could not create " + rec.ClassName); return; }
             e.SetSpawnerSource(EnumSpawnerSource.StaticSpawner);
             W.SpawnEntityInWorld(e);
