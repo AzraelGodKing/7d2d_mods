@@ -38,6 +38,7 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 - **Thralls keep their look:** a thrall now comes back in the same outfit colour every time it is called, revived, put down after being carried, or loaded after a restart. A red hoodie stays a red hoodie. Zombies with colour variants (Joe, Arlene, Marlene, the Nurse, the Party Girl and their feral and radiated kinds, plus any modded class with `AltMats`) used to roll a new colour each time they spawned.
 - The look is the one it had when you tamed it. Thralls tamed before 1.17.1 keep the look they have the next time they are out. An evolved thrall keeps the same colour slot (a Joe in his second outfit becomes a Radiated Joe in his second outfit).
+- `ThrallsKeepLook=true` (default). Set it to `false` in AzraelBait.cfg to go back to a random colour on every spawn. The colour is still remembered while it's off, so turning it back on brings every thrall back in its own colour.
 - Server side only: clients work the colour out from the creature's id, so nothing new is sent and players install nothing.
 
 ## New in 1.17.0

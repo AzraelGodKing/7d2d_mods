@@ -10,6 +10,8 @@ using UnityEngine;
 // colour. Now its record keeps the variant it had when it was tamed (ThrallRecord.Look), and
 // Spawn picks a free entity id whose seed gives that same variant. Nothing has to be sent to
 // clients: they work the variant out from the id, as they always do.
+// ThrallsKeepLook=false turns it off (random colour each spawn); the look is still recorded, so
+// turning it back on brings each thrall back in its own colour.
 public static partial class Thralls
 {
     // The variant (-1 = the class's own material, 0.. = AltMatNames index) the game shows for this id.
@@ -72,6 +74,7 @@ public static partial class Thralls
         {
             EntityClass ec;
             if (!EntityClass.list.TryGetValue(cid, out ec)) return -1;
+            if (!BaitConfig.ThrallsKeepLook) return -1;
             int want = WantedLook(rec, ec);
             if (want == int.MinValue) return -1;
             var w = W;
@@ -91,6 +94,7 @@ public static partial class Thralls
     // is a new creature with a random look).
     static bool LookWrong(EntityAlive e, ThrallRecord rec)
     {
+        if (!BaitConfig.ThrallsKeepLook) return false;
         try
         {
             var ec = ClassOf(rec.ClassName);
