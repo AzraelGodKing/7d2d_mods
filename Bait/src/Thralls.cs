@@ -775,11 +775,15 @@ public static partial class Thralls
             var killer = data.KillingEntity as EntityAlive;
             if (victim == null) return;
 
+            // bosses and elites: every thrall that fought it gets the kill, whoever or whatever landed the last hit
+            var bigDone = CreditBigKill(victim, killer);
             LiveThrall klt;
             if (killer != null && Live.TryGetValue(killer.entityId, out klt) && !(victim is EntityPlayer) && !Live.ContainsKey(victim.entityId))
-                ThrallKilledSomething(klt, killer, victim, false);
+            {
+                if (bigDone == null || !bigDone.Contains(killer.entityId)) ThrallKilledSomething(klt, killer, victim, false);
+            }
             else if (killer is EntityPlayer && !(victim is EntityPlayer) && !Live.ContainsKey(victim.entityId))
-                ShareKill((EntityPlayer)killer, victim);
+                ShareKill((EntityPlayer)killer, victim, bigDone);
             else if (killer is EntityZombie && !Live.ContainsKey(killer.entityId) && BaitConfig.ZombieLevels
                      && (victim is EntityPlayer || Live.ContainsKey(victim.entityId)))
                 LevelUp(killer);
@@ -856,7 +860,7 @@ public static partial class Thralls
 
     // Thralls level up from kills. A thrall that is out with its owner shares in the owner's kills of hostile creatures
     // (so a POI cleared mostly by the player still counts), as long as it or the owner is within OwnerKillShareRange.
-    static void ShareKill(EntityPlayer owner, EntityAlive victim)
+    static void ShareKill(EntityPlayer owner, EntityAlive victim, HashSet<int> already = null)
     {
         float r = BaitConfig.OwnerKillShareRange;
         if (r <= 0f || owner == null || victim == null || W == null) return;
@@ -864,6 +868,7 @@ public static partial class Thralls
         foreach (var kv in new List<KeyValuePair<int, LiveThrall>>(Live))
         {
             if (kv.Value.OwnerEntityId != owner.entityId) continue;
+            if (already != null && already.Contains(kv.Key)) continue;
             var th = W.GetEntity(kv.Key) as EntityAlive;
             if (th == null || th.IsDead()) continue;
             if ((th.position - victim.position).sqrMagnitude > r * r && (th.position - owner.position).sqrMagnitude > r * r) continue;
@@ -880,7 +885,7 @@ public static partial class Thralls
         UiKill(lt.OwnerEntityId, rec, victim, shared);
         if (!shared) OwnerCredit(lt, victim);
         int per = Math.Max(1, BaitConfig.KillsPerLevel);
-        rec.Xp += CatchUpCredit(rec);
+        rec.Xp += CatchUpCredit(rec) * BigKillXp(victim);
         if (rec.Xp >= per && rec.Level < BaitConfig.MaxLevel)
         {
             int from = rec.Level;
