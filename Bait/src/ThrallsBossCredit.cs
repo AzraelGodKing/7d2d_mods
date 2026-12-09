@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// 1.17.3: boss and mini-boss kills count for thrall levels.
+// 1.17.2: boss and mini-boss kills count for thrall levels.
 //
 // A thrall only got a kill when the game named it as the killer, or when its owner landed the blow within
 // OwnerKillShareRange. A boss fight is long and shared: players, other players' thralls, turrets, bleeding, fire and

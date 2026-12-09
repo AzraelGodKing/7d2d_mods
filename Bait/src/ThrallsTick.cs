@@ -209,7 +209,7 @@ public static partial class Thralls
         for (int i = 0; i < TierBuff.Length; i++)
         {
             bool want = (i + 1) == tier, has = p.Buffs.HasBuff(TierBuff[i]);
-            if (want && !has) p.Buffs.AddBuff(TierBuff[i]);
+            if (want && !has) BuffCompat.Add(p.Buffs, TierBuff[i]);
             else if (!want && has) p.Buffs.RemoveBuff(TierBuff[i]);
         }
         int prev;
