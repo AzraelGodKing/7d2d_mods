@@ -34,6 +34,11 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.17.2
+
+- **Works on V3.5.** V3.5 added a parameter to the game's `EntityBuffs.AddBuff`. Bait 1.17.1 and older then fail every time they give a buff (thrall tiers, the ward buff, treats, the pack perk) with a MissingMethodException, and the guard that keeps harmful buffs (bleeding, burning, debuffs, auras) off thralls and off players a thrall may not hit does not load at all. 1.17.2 is rebuilt against V3.5 and patches the new method.
+- Needs V3.5 or newer. Stay on 1.17.1 for a V3.4 server.
+
 ## New in 1.17.1
 
 - **Thralls keep their look:** a thrall now comes back in the same outfit colour every time it is called, revived, put down after being carried, or loaded after a restart. A red hoodie stays a red hoodie. Zombies with colour variants (Joe, Arlene, Marlene, the Nurse, the Party Girl and their feral and radiated kinds, plus any modded class with `AltMats`) used to roll a new colour each time they spawned.
