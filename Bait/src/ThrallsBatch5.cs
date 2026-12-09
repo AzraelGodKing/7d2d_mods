@@ -494,13 +494,14 @@ public static partial class Thralls
         t = 0;
         try
         {
+            // whole tag words only: PROJECT Z's bossMajor, bossBrigadier... tags are on ordinary zombies (see BigTier)
             if (cls.IndexOf("boss", StringComparison.OrdinalIgnoreCase) >= 0) t = 2;
             EntityClass ec;
-            if (t == 0 && EntityClass.list.TryGetValue(EntityClass.FromString(cls), out ec) && ec != null && ec.Properties != null && ec.Properties.Values.ContainsKey("Tags"))
+            if (t == 0 && EntityClass.list.TryGetValue(EntityClass.FromString(cls), out ec) && ec != null)
             {
-                string tags = "," + ec.Properties.Values["Tags"].Replace(" ", "") + ",";
-                if (tags.IndexOf("boss", StringComparison.OrdinalIgnoreCase) >= 0) t = 2;
-                else if (tags.IndexOf(",elite,", StringComparison.OrdinalIgnoreCase) >= 0) t = 1;
+                var tags = TagSet(ec);
+                if (Any(tags, bossTags) || Any(tags, miniBossTags)) t = 2;
+                else if (tags.Contains("elite")) t = 1;
             }
         }
         catch { }

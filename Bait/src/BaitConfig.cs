@@ -73,6 +73,7 @@ public static class BaitConfig
     public static float TransferRange = 20f;    // both players have to be this close to each other to offer and to accept
     public static int TransferOfferSeconds = 60; // how long an offer waits for /thrall accept
     public static bool ThrallsStripAuras = true;   // thralls lose aura buffs that put effects on everything near them (PROJECT Z elite radiation, boss auras)
+    public static bool ThrallsKeepLook = true;   // 1.17.1: thralls respawn in the outfit colour they were tamed in (false: a new random colour each spawn, like before)
     public static bool ThrallsSpareBlocks = true;   // true: thralls never damage blocks (swings, spit and other shots, explosions such as a Demolisher's)
     public static bool BleedCanKillThralls = false; // false: bleeding (and other blood loss) stops at 1 HP on a thrall; only a real hit can finish it
     public static bool ThrallsImmuneToBleed = true;  // true: thralls never start bleeding at all
@@ -88,6 +89,10 @@ public static class BaitConfig
     public static int DaysPerLevel = 5;         // game days per starting level
     public static float OwnerKillShareRange = 30f;   // an active thrall gets credit for a hostile kill its owner makes within this many blocks (0 = off)
     public static int KillsPerLevel = 8;        // thralls gain a level per this many kills
+    public static float BossAssistSeconds = 120f; // 1.17.2: every thrall that hurt a boss, mini-boss or elite this recently gets the kill when it dies, whoever lands the last hit (0 = off)
+    public static int BossKillXp = 8;           // a boss kill is worth this many kills toward the next level (1 = same as any kill)
+    public static int MiniBossKillXp = 4;       // mini-boss (miniboss, smallboss, mediumBoss tags)
+    public static int EliteKillXp = 2;          // elite (PROJECT Z elite tag)
     public static int TierLevelBonus = 5;       // starting levels added per tier (feral 1, radiated 2, charged/infernal 3)
     public static float LevelDamagePct = 3f;   // extra damage dealt per level
     public static float LevelToughPct = 3f;    // damage reduction per level (1/(1+pct*level))

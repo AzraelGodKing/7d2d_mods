@@ -346,7 +346,7 @@ public static partial class Thralls
         bool has = p.Buffs.HasBuff("azraelPackPerk");
         if (lastPack.TryGetValue(p.entityId, out prev) && prev == slots && has == (slots > 0)) return;
         p.Buffs.SetCustomVar("$azraelPackSlots", slots);
-        if (slots > 0 && !has) p.Buffs.AddBuff("azraelPackPerk");
+        if (slots > 0 && !has) BuffCompat.Add(p.Buffs, "azraelPackPerk");
         else if (slots == 0 && has) p.Buffs.RemoveBuff("azraelPackPerk");
         if (lastPack.TryGetValue(p.entityId, out prev) && prev != slots)
             Notify(p.entityId, slots > 0 ? "Your pack animals carry for you: +" + slots + " bag slots." : "No pack animals with you, so the extra bag slots are gone.");
@@ -389,7 +389,14 @@ public static partial class Thralls
                 rec.Active = true;
                 if (c.WasTether) { rec.Tether = true; rec.TX = found.position.x; rec.TY = found.position.y; rec.TZ = found.position.z; rec.TR = c.Radius; }
                 dirty = true;
-                MakeLive(found, rec, p);
+                if (LookWrong(found, rec))
+                {
+                    // the placed creature came out in another outfit colour: swap it for one with the thrall's own look
+                    var at = found.position;
+                    RemoveFromWorld(found);
+                    Spawn(rec, p, at);
+                }
+                else MakeLive(found, rec, p);
                 Notify(p.entityId, Label(rec) + (rec.Tether ? " is tethered here again." : " is back with you."));
             }
             catch (Exception ex) { Dbg("adopt: " + ex.Message); carried.RemoveAt(i); }

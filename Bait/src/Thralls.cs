@@ -39,6 +39,7 @@ public class ThrallRecord
     public string LentBy;    // 1.17.0: the real owner's key while this thrall is on loan (see ThrallsTransfer.cs); null otherwise
     public int Stars;        // 1.17.0: prestige stars (0-5, see ThrallsBatch5.cs)
     public int DayMode = -1, NightMode = -1;   // 1.17.0: modes it switches to at dawn and dusk (-1 = off)
+    public string Look;      // 1.17.1: outfit variant "<index>:<material>" ("-1:" = plain; null = not seen yet, see ThrallsLook.cs)
 }
 public class LiveThrall
 {
@@ -287,7 +288,7 @@ public static partial class Thralls
                       .Append('\t').Append(r.AutoRevive ? "1" : "0").Append('\t').Append(r.AutoHeal ? "1" : "0")
                       .Append('\t').Append(r.Perks ?? "").Append('\t').Append(r.Guard ? "1" : "0").Append('\t').Append(r.Patrol ? "1" : "0").Append('\t').Append(r.PatrolPts ?? "")
                       .Append('\t').Append(r.BmCalled ? "1" : "0").Append('\t').Append(r.BmPrevMode).Append('\t').Append(r.Deaths).Append('\t').Append(r.TamedAt)
-                      .Append('\t').Append(r.Xp).Append('\t').Append(r.SecondChance ? "1" : "0").Append('\t').Append(r.Alpha ? "1" : "0").Append('\t').Append(r.LastFed).Append('\t').Append(r.LentBy ?? "").Append('\t').Append(r.Stars).Append('\t').Append(r.DayMode).Append('\t').Append(r.NightMode).Append('\n');
+                      .Append('\t').Append(r.Xp).Append('\t').Append(r.SecondChance ? "1" : "0").Append('\t').Append(r.Alpha ? "1" : "0").Append('\t').Append(r.LastFed).Append('\t').Append(r.LentBy ?? "").Append('\t').Append(r.Stars).Append('\t').Append(r.DayMode).Append('\t').Append(r.NightMode).Append('\t').Append(r.Look ?? "").Append('\n');
             string text = sb.ToString();
             WriteSafe(FilePath, text);
             KeepCopy(text);
@@ -585,7 +586,7 @@ public static partial class Thralls
             bool pvp = BaitConfig.PvpThralls && Live.TryGetValue(z.entityId, out klt) && PvpOn(klt.OwnerKey);   // a PvP thrall can be hit back
             bool want = !BaitConfig.OwnerCanHurtThralls && !BaitConfig.OthersCanHurtThralls && !pvp;
             bool has = z.Buffs.HasBuff(WardBuff);
-            if (want && !has) z.Buffs.AddBuff(WardBuff);
+            if (want && !has) BuffCompat.Add(z.Buffs, WardBuff);
             else if (!want && has) z.Buffs.RemoveBuff(WardBuff);
         }
         catch (Exception ex) { Dbg("keep safe failed: " + ex.Message); }
@@ -600,6 +601,7 @@ public static partial class Thralls
         Live[z.entityId] = new LiveThrall { EntityId = z.entityId, OwnerEntityId = owner != null ? owner.entityId : -1, RecordId = rec.Id, OwnerKey = rec.OwnerKey, Hold = rec.Stay, Mode = rec.Mode,
                                            Perks = rec.Perks ?? "", Guard = rec.Tether && (rec.Guard || rec.Patrol), GX = rec.TX, GY = rec.TY, GZ = rec.TZ, GR = rec.TR };
         liveByRecord[rec.Id] = z.entityId;
+        RememberLook(z, rec);
         if (rec.Level < 1 && z is EntityZombie) { rec.Level = 1; dirty = true; }   // a zombie thrall is never level 0 (older ones are brought up to 1 here)
         if (IsAnimalClass(rec.ClassName)) KeepUpWithDay(rec);
         if (rec.Level > 0) levels[z.entityId] = rec.Level; else levels.Remove(z.entityId);
@@ -754,7 +756,8 @@ public static partial class Thralls
             else if (rec.Tether) pos = new Vector3(rec.TX, rec.TY + 0.5f, rec.TZ);
             else if (owner != null) pos = BehindOwner(owner);
             else return;
-            var e = EntityFactory.CreateEntity(cid, pos, Vector3.zero) as EntityAlive;
+            int lookId = IdForLook(rec, cid);   // same outfit colour as before (ThrallsLook.cs)
+            var e = (lookId >= 0 ? EntityFactory.CreateEntity(cid, lookId, pos, Vector3.zero) : EntityFactory.CreateEntity(cid, pos, Vector3.zero)) as EntityAlive;
             if (e == null) { Log.Warning("[Bait] could not create " + rec.ClassName); return; }
             e.SetSpawnerSource(EnumSpawnerSource.StaticSpawner);
             W.SpawnEntityInWorld(e);
@@ -772,11 +775,15 @@ public static partial class Thralls
             var killer = data.KillingEntity as EntityAlive;
             if (victim == null) return;
 
+            // bosses and elites: every thrall that fought it gets the kill, whoever or whatever landed the last hit
+            var bigDone = CreditBigKill(victim, killer);
             LiveThrall klt;
             if (killer != null && Live.TryGetValue(killer.entityId, out klt) && !(victim is EntityPlayer) && !Live.ContainsKey(victim.entityId))
-                ThrallKilledSomething(klt, killer, victim, false);
+            {
+                if (bigDone == null || !bigDone.Contains(killer.entityId)) ThrallKilledSomething(klt, killer, victim, false);
+            }
             else if (killer is EntityPlayer && !(victim is EntityPlayer) && !Live.ContainsKey(victim.entityId))
-                ShareKill((EntityPlayer)killer, victim);
+                ShareKill((EntityPlayer)killer, victim, bigDone);
             else if (killer is EntityZombie && !Live.ContainsKey(killer.entityId) && BaitConfig.ZombieLevels
                      && (victim is EntityPlayer || Live.ContainsKey(victim.entityId)))
                 LevelUp(killer);
@@ -853,7 +860,7 @@ public static partial class Thralls
 
     // Thralls level up from kills. A thrall that is out with its owner shares in the owner's kills of hostile creatures
     // (so a POI cleared mostly by the player still counts), as long as it or the owner is within OwnerKillShareRange.
-    static void ShareKill(EntityPlayer owner, EntityAlive victim)
+    static void ShareKill(EntityPlayer owner, EntityAlive victim, HashSet<int> already = null)
     {
         float r = BaitConfig.OwnerKillShareRange;
         if (r <= 0f || owner == null || victim == null || W == null) return;
@@ -861,6 +868,7 @@ public static partial class Thralls
         foreach (var kv in new List<KeyValuePair<int, LiveThrall>>(Live))
         {
             if (kv.Value.OwnerEntityId != owner.entityId) continue;
+            if (already != null && already.Contains(kv.Key)) continue;
             var th = W.GetEntity(kv.Key) as EntityAlive;
             if (th == null || th.IsDead()) continue;
             if ((th.position - victim.position).sqrMagnitude > r * r && (th.position - owner.position).sqrMagnitude > r * r) continue;
@@ -877,7 +885,7 @@ public static partial class Thralls
         UiKill(lt.OwnerEntityId, rec, victim, shared);
         if (!shared) OwnerCredit(lt, victim);
         int per = Math.Max(1, BaitConfig.KillsPerLevel);
-        rec.Xp += CatchUpCredit(rec);
+        rec.Xp += CatchUpCredit(rec) * BigKillXp(victim);
         if (rec.Xp >= per && rec.Level < BaitConfig.MaxLevel)
         {
             int from = rec.Level;

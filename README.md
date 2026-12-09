@@ -1,6 +1,6 @@
 # 7 Days to Die mods
 
-Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each one's Harmony patches and XML were checked against it.
+Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each one's Harmony patches and XML were checked against it (Bait needs 1.17.2 or newer on V3.5; 1.17.2 also runs on V3.4).
 
 | Mod | Type | Install on | Version |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
-| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.17.0 |
+| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.17.2 |
 | [Gyro Safe](#gyro-safe) | Code (Harmony) | Server and players who fly | 1.0.0 |
 | [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server only | 1.2.0 |
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.0 |
@@ -522,6 +522,8 @@ Companion for tehAon's Drone Automation. Each player chooses items their Auto-Lo
 - **Limits:** turret bullets are credited to the turret's owner, so a stray bullet from the thrower's own turret can still hit a baited creature in its line of fire (the turret just won't aim at it). Hits from other players are not blocked (their client sends that damage to the server).
 - Tune the radius, time and eat ticks in `Config/items.xml`.
 - Taming, thralls and every `/thrall` command: see [Bait/README.md](Bait/README.md).
+- **1.17.2:** works on 7 Days to Die V3.5 and still on V3.4 (V3.5 changed the game's add-buff method; Bait now finds it at runtime, so 1.17.1 and older break on V3.5 but 1.17.2 runs on both). Also: thralls get the kill on bosses, mini-bosses and elites they fought, whoever lands the last hit (`BossAssistSeconds`), and those kills are worth more toward the next level (`BossKillXp` 8, `MiniBossKillXp` 4, `EliteKillXp` 2). PROJECT Z's ordinary zombies with boss-named tags (`bossMajor`, ...) no longer count as bosses.
+- **1.17.1:** thralls keep the same outfit colour every time they come back (called, revived, put down, after a restart); a red hoodie stays red. `ThrallsKeepLook=false` turns it off.
 - **1.17.0:** give or lend a thrall to another player: `/thrall give|lend <n> <player>`, they `/thrall accept` or `/thrall decline`; `/thrall reclaim` and `/thrall return` end a loan. Both players within `TransferRange` (20), the receiver needs room, everything about the thrall carries over. Also: `/thrall retreat`, party assist, sentry alerts, stuck rescue, `/thrall swap`, random names, prestige stars, kill bounty, admin taming events, a blood moon report, day/night modes, AFK guard, elite and boss tiers, baited creatures spare blocks, a claim leash, corpse cleanup, roster backups and a mod clash check. Bait UI 1.11.0 adds buttons, windows and HUD parts for all of it.
 - **1.16.0:** follow distance per player: `/thrall distance <blocks>|near|mid|far|default` (range set by `PlayerFollowMin`/`PlayerFollowMax`), also on Bait UI 1.10.0's Groups tab.
 - **1.15.1:** fix: PROJECT Z elite radiated thralls gave nearby players radiation sickness. Thralls now lose aura buffs that hit everything around them (`ThrallsStripAuras`).
@@ -941,6 +943,9 @@ To use a different sound, edit the ClipName in `Config/sounds.xml` (any clip pat
 ## Slot Lock Fix
 
 Makes the padlock button in the backpack, storage bag and loot windows work again on V3.4.
+
+**Not needed on V3.5.** V3.5 fixed this in the game (each window now sets `UpdateLockedSlotStates` itself), so
+the mod's hook steps aside. Leaving it installed does no harm, but players on V3.5 can remove it.
 
 Vanilla bug (V3.4 b6): in lock mode, clicking a slot only flips the padlock on screen. Each window has a
 method that copies those padlocks into the bag or container's real slot locks (`UpdateLockedSlots`), but
