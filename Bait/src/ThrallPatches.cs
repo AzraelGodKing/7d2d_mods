@@ -106,6 +106,7 @@ public static class ThrallDamagePatch
         if (!Thralls.Batch5Damage(__instance, attacker, victimThrall, attackerThrall, ref _strength)) { __result = -1; return false; }
         if (duel) Thralls.DuelHit(attacker, __instance, ref _strength);
         if (victimThrall) Thralls.NoteHit(__instance, _damageSource, attacker, _strength);
+        if (attackerThrall && !victimThrall) Thralls.NoteThrallHit(__instance, attacker, _strength);
 
         if (Thralls.Live.Count > 0 && (attackerThrall || victimThrall) && attacker != null && (attacker.entityFlags & EntityFlags.Zombie) != 0)
         {
