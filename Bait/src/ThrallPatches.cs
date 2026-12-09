@@ -191,7 +191,8 @@ public static class ThrallRangeCheckedHitPatch
 // them on is allowed to hurt it. A weapon's bleed is added as its own step after the hit, so the hit being blocked
 // (owner, other players, another thrall, a trap) did not stop the bleed, and the bleed alone could kill the thrall.
 // A client's hit adds the buff on its own copy and sends it here, which also goes through AddBuff.
-[HarmonyPatch(typeof(EntityBuffs), nameof(EntityBuffs.AddBuff), new[] { typeof(string), typeof(Vector3i), typeof(int), typeof(bool), typeof(bool), typeof(float) })]
+// V3.5 added a last string parameter (_instigatorItemName) to both AddBuff overloads, so the target names 7 types.
+[HarmonyPatch(typeof(EntityBuffs), nameof(EntityBuffs.AddBuff), new[] { typeof(string), typeof(Vector3i), typeof(int), typeof(bool), typeof(bool), typeof(float), typeof(string) })]
 public static class ThrallHarmfulBuffPatch
 {
     static bool Prefix(EntityBuffs __instance, string _name, Vector3i _instigatorPos, int _instigatorId, bool _fromElectrical, ref EntityBuffs.BuffStatus __result)
