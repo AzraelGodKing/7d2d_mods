@@ -586,7 +586,7 @@ public static partial class Thralls
             bool pvp = BaitConfig.PvpThralls && Live.TryGetValue(z.entityId, out klt) && PvpOn(klt.OwnerKey);   // a PvP thrall can be hit back
             bool want = !BaitConfig.OwnerCanHurtThralls && !BaitConfig.OthersCanHurtThralls && !pvp;
             bool has = z.Buffs.HasBuff(WardBuff);
-            if (want && !has) z.Buffs.AddBuff(WardBuff);
+            if (want && !has) BuffCompat.Add(z.Buffs, WardBuff);
             else if (!want && has) z.Buffs.RemoveBuff(WardBuff);
         }
         catch (Exception ex) { Dbg("keep safe failed: " + ex.Message); }

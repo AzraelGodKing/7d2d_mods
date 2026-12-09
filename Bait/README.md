@@ -34,17 +34,13 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
-## New in 1.17.3
+## New in 1.17.2
 
+- **Works on V3.5 and V3.4.** V3.5 added a parameter to the game's `EntityBuffs.AddBuff`. Bait 1.17.1 and older then fail on V3.5 every time they give a buff (thrall tiers, the ward buff, treats, the pack perk) with a MissingMethodException, and the guard that keeps harmful buffs (bleeding, burning, debuffs, auras) off thralls and off players a thrall may not hit does not load at all. 1.17.2 finds the right `AddBuff` at runtime, so the same build runs on V3.4 and V3.5.
 - **Boss and mini-boss kills count:** every thrall that hurt a boss, mini-boss or elite in the last `BossAssistSeconds` (120) now gets the kill when it dies, whoever or whatever lands the last hit (you, another player, a turret, fire, bleeding, an explosion). Before, a thrall only got a kill when the game named it as the killer, or when you landed the blow nearby, so a thrall that fought a whole boss fight usually got nothing toward its level. The thrall that did the most damage counts as the killer for the kill bounty and your XP share.
 - **Big kills are worth more:** a boss kill counts as `BossKillXp` (8, one full level by default) kills toward the next level, a mini-boss as `MiniBossKillXp` (4) and an elite as `EliteKillXp` (2). Catch-up and double-XP events still multiply that. Set any of them to 1 for the old one-kill value. The kill counter itself still goes up by one.
 - **Boss check fixed:** a boss is a creature with boss in its class name or `boss`, `bigBoss`, `hardBoss`, `ultraboss`, `miniboss`, `smallboss` or `mediumBoss` as a whole tag. PROJECT Z also puts tags like `bossMajor` and `bossBrigadier` on ordinary soldiers, janitors, utility workers, business men, inmates and lab zombies (so its bosses can find "their" zombies), and Bait used to treat all of those as bosses: Feast Bait only, 10 extra meals, boss starting levels. They are normal zombies again.
 - Server side only. Bait UI unchanged.
-
-## New in 1.17.2
-
-- **Works on V3.5.** V3.5 added a parameter to the game's `EntityBuffs.AddBuff`. Bait 1.17.1 and older then fail every time they give a buff (thrall tiers, the ward buff, treats, the pack perk) with a MissingMethodException, and the guard that keeps harmful buffs (bleeding, burning, debuffs, auras) off thralls and off players a thrall may not hit does not load at all. 1.17.2 is rebuilt against V3.5 and patches the new method.
-- Needs V3.5 or newer. Stay on 1.17.1 for a V3.4 server.
 
 ## New in 1.17.1
 

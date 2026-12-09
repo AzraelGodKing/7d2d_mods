@@ -89,7 +89,7 @@ public static class BaitConfig
     public static int DaysPerLevel = 5;         // game days per starting level
     public static float OwnerKillShareRange = 30f;   // an active thrall gets credit for a hostile kill its owner makes within this many blocks (0 = off)
     public static int KillsPerLevel = 8;        // thralls gain a level per this many kills
-    public static float BossAssistSeconds = 120f; // 1.17.3: every thrall that hurt a boss, mini-boss or elite this recently gets the kill when it dies, whoever lands the last hit (0 = off)
+    public static float BossAssistSeconds = 120f; // 1.17.2: every thrall that hurt a boss, mini-boss or elite this recently gets the kill when it dies, whoever lands the last hit (0 = off)
     public static int BossKillXp = 8;           // a boss kill is worth this many kills toward the next level (1 = same as any kill)
     public static int MiniBossKillXp = 4;       // mini-boss (miniboss, smallboss, mediumBoss tags)
     public static int EliteKillXp = 2;          // elite (PROJECT Z elite tag)

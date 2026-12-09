@@ -43,7 +43,7 @@ public static partial class Thralls
             {
                 foreach (string old in new[] { "azraelTreatDamage1", "azraelTreatDamage2", "azraelTreatDamage3", "azraelTreatSpeed1", "azraelTreatSpeed2", "azraelTreatSpeed3" })
                     if (old != buff && e.Buffs.HasBuff(old) && old.StartsWith(speed ? "azraelTreatSpeed" : "azraelTreatDamage")) e.Buffs.RemoveBuff(old);
-                e.Buffs.AddBuff(buff, -1, true, false, BaitConfig.TreatSeconds);
+                BuffCompat.Add(e.Buffs, buff, -1, true, false, BaitConfig.TreatSeconds);
             }
             catch (Exception ex) { Dbg("treat buff failed: " + ex.Message); }
             FedNow(r);
