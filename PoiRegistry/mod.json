@@ -4,7 +4,7 @@
   "game": "7-days-to-die",
   "private": true,
   "description": "Private server mod. Works out which player owns which POI from land claims and reports it to a web page. Not released.",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "screenshots": [],
   "download": {
     "file": null
