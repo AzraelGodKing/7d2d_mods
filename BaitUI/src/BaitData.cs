@@ -376,7 +376,6 @@ public static class BaitData
     public static bool ServerHasOwners;   // got the owner list (Bait 1.7.3+), which the party members' bars need
     public const string NeedsServer = "1.3.0";     // the oldest Bait this UI can talk to at all
     public const string PartyBarsNeed = "1.7.3";   // party members' bars
-    public const string AutoReviveNeed = "1.8.0";  // the Auto tick box on each roster row (/thrall autorevive)
     public const string QolNeed = "1.9.0";         // Heal box, move arrows, teams, Bring all here, deaths, bait counts
     public const string RolesNeed = "1.10.0";      // thrall page (perks, guard, patrol, scout, evolve), Top, blood moon mode, taming helper, map markers for posts
     public const string Batch3Need = "1.12.0";     // PvP, kennel, second chance, retire, scream, stats, go-to ping, target lines, feed rates, player browser
@@ -388,7 +387,6 @@ public static class BaitData
         return System.Version.TryParse(have, out h) && System.Version.TryParse(need, out n) && h < n;
     }
     public static bool ServerTooOld { get { return !string.IsNullOrEmpty(ServerVersion) && Older(ServerVersion, NeedsServer); } }
-    public static bool ServerHasAutoRevive { get { return !string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, AutoReviveNeed); } }
     public static bool ServerHasQol { get { return !string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, QolNeed); } }
     public static bool ServerHasRoles { get { return !string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, RolesNeed); } }
     public static bool ServerHasBatch3 { get { return !string.IsNullOrEmpty(ServerVersion) && !Older(ServerVersion, Batch3Need); } }
@@ -536,7 +534,6 @@ public static class UiSettings
         return Mathf.RoundToInt(m.r * 255) + "," + Mathf.RoundToInt(m.g * 255) + "," + Mathf.RoundToInt(m.b * 255) + "," + parts[3];
     }
     public static Color HudBack { get { return Theme == 1 ? new Color(0.85f, 0.85f, 0.82f, 0.55f) : Theme == 2 ? new Color(0, 0, 0, 0.9f) : new Color(0, 0, 0, 0.35f); } }
-    public static Color HudText { get { return Theme == 1 ? new Color(0.08f, 0.08f, 0.08f) : Theme == 2 ? new Color(1f, 1f, 0.25f) : Color.white; } }
     public static int RosterDX, RosterDY;  // where the roster window was dragged to (offset from the centre, XUi units)
     public static KeyCode WheelKey = KeyCode.Mouse2;   // hold for the quick-actions wheel (middle mouse button by default)
     public static bool CaptureWheel;       // the next key pressed becomes the wheel key
