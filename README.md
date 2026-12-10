@@ -28,7 +28,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Turret Claim Guard](#turret-claim-guard) | Code (Harmony) | Server only | 1.0.0 |
 | [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
 | [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.0 |
-| [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.0 |
+| [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.1 |
 
 Ideas not built yet are kept in [docs/ideas.md](docs/ideas.md).
 
@@ -808,6 +808,7 @@ play through the game's player voice source, so the game's volume sliders apply.
 there are no XUi files for a dedicated server to overwrite.
 
 **Changelog**
+- 1.0.1: `cough` now works on multiplayer servers that don't have the mod (runs on the player's PC).
 - 1.0.0: first version.
 
 ---
