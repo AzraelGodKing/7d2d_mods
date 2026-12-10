@@ -133,6 +133,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "knuckles-driver-tweaks",
+    "modDir": "KnucklesDriverTweaks",
+    "zipName": "ZZ_AzraelKnucklesDriverTweaks",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "storage-backpack",
     "modDir": "StorageBackpack",
     "zipName": "AzraelStorageBackpack",
