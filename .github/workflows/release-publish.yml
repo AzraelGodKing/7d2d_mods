@@ -45,6 +45,7 @@ on:
           - no-ding-sound
           - stress-dysentery-fix
           - backpack-plus
+          - knuckles-driver-tweaks
           - storage-backpack
           - turret-claim-guard
           - drag-spread

@@ -1,0 +1,68 @@
+<configs>
+	<!--
+		Butcher Knuckles and Mining Driver 1.0.0 (Azrael)
+		Written for 7DTD V3.5, with or without PROJECT Z 3.4.2. The folder is named ZZ_... so it
+		loads after "Project Z 3.4.2" and its values win.
+
+		How the game uses these numbers (checked in the V3.5 Assembly-CSharp):
+		- Hitting a carcass: damage = EntityDamage x the action's ToolCategory "Butcher" param1.
+		  Higher param1 = the carcass breaks down in fewer hits.
+		- Harvest yield: each drop's count x HarvestCount for the drop's tag
+		  (butcherHarvest for meat/hide/bone, oreWoodHarvest for ore and stone).
+		- Hitting a block: BlockDamage (item + perks), then DamageModifier for the block's damage
+		  category (stone, metal, ...) and block tags (ore). Perk bonuses only reach DamageModifier
+		  through the item's own effects, which is how Miner 69'er is added below without touching
+		  salvage speed.
+	-->
+
+	<!-- ===================== STEEL KNUCKLES: messy but fast butcher ===================== -->
+
+	<!-- Yield: 75% (vanilla 100%, PROJECT Z already 75%). The Huntsman does not boost it (no perkTheHuntsman tag). -->
+	<set xpath="/items/item[@name='meleeWpnKnucklesT3SteelKnuckles']/effect_group/passive_effect[@name='HarvestCount'][@tags='butcherHarvest']/@value">.75</set>
+
+	<!-- Speed: carcass damage multiplier 1.5 -> 4 on both punches.
+	     24 dmg x 4 at 100 attacks/min = 160 per second, vs hunting knife 12 x 5 at 120/min = 120 and machete 25 x 4.7 at 65/min = 127. -->
+	<set xpath="/items/item[@name='meleeWpnKnucklesT3SteelKnuckles']/property[@class='Action0']/property[@class='ToolCategory']/property[@name='Butcher']/@param1">4</set>
+	<set xpath="/items/item[@name='meleeWpnKnucklesT3SteelKnuckles']/property[@class='Action1']/property[@class='ToolCategory']/property[@name='Butcher']/@param1">4</set>
+
+	<!-- ===================== IMPACT DRIVER: also a mining tool ===================== -->
+
+	<!-- miningTool: Art of Mining books, Strength Mastery and miner armor work with it. perkMotherLode: marks it as a Mother Lode tool.
+	     perkMiner69r is NOT added as a tag, because that would also raise its salvage speed; Miner 69'er is added for rock only below.
+	     Salvage Operations keeps working exactly as before. -->
+	<append xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver']/property[@name='Tags']/@value">,miningTool,perkMotherLode</append>
+
+	<!-- Ore yield 75% (vanilla 100%, PROJECT Z 50%). Mother Lode still adds +20% per rank on top. -->
+	<remove xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver']/effect_group/passive_effect[@name='HarvestCount'][@tags='oreWoodHarvest']" />
+
+	<!-- Stone: -50% -> +20%. Steel pickaxe 85 x 1.8 = 153 per hit on stone, driver 110 x 1.2 = 132 (about 86%). -->
+	<set xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver']/effect_group/passive_effect[@name='DamageModifier'][@tags='stone']/@value">.2</set>
+
+	<append xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver']">
+		<effect_group name="Azrael mining yield">
+			<passive_effect name="HarvestCount" operation="base_set" value=".75" tags="oreWoodHarvest"/>
+		</effect_group>
+		<!-- Miner 69'er: +6% per rank against stone and ore only (+30% at rank 5). Together with Salvage Operations at
+		     the same rank the driver stays around 82-86% of a steel pickaxe with Miner 69'er at that rank. -->
+		<effect_group name="Azrael Miner 69er 1">
+			<requirement name="ProgressionLevel" progression_name="perkMiner69r" operation="GTE" value="1"/>
+			<passive_effect name="DamageModifier" operation="perc_add" value=".06" tags="stone,ore"/>
+		</effect_group>
+		<effect_group name="Azrael Miner 69er 2">
+			<requirement name="ProgressionLevel" progression_name="perkMiner69r" operation="GTE" value="2"/>
+			<passive_effect name="DamageModifier" operation="perc_add" value=".06" tags="stone,ore"/>
+		</effect_group>
+		<effect_group name="Azrael Miner 69er 3">
+			<requirement name="ProgressionLevel" progression_name="perkMiner69r" operation="GTE" value="3"/>
+			<passive_effect name="DamageModifier" operation="perc_add" value=".06" tags="stone,ore"/>
+		</effect_group>
+		<effect_group name="Azrael Miner 69er 4">
+			<requirement name="ProgressionLevel" progression_name="perkMiner69r" operation="GTE" value="4"/>
+			<passive_effect name="DamageModifier" operation="perc_add" value=".06" tags="stone,ore"/>
+		</effect_group>
+		<effect_group name="Azrael Miner 69er 5">
+			<requirement name="ProgressionLevel" progression_name="perkMiner69r" operation="GTE" value="5"/>
+			<passive_effect name="DamageModifier" operation="perc_add" value=".06" tags="stone,ore"/>
+		</effect_group>
+	</append>
+</configs>

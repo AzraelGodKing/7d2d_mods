@@ -15,6 +15,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
+| [Butcher Knuckles and Mining Driver](#butcher-knuckles-and-mining-driver) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
 | [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.17.0 |
@@ -193,6 +194,30 @@ A bigger backpack that you can see all at once. Inspired by AuroraGiggleFairy's 
 - **PROJECT Z:** it replaces PROJECT Z's backpack window and sets the bag back from 60 to 119. PROJECT Z's backpack items still add slots, but the bag is capped at 119.
 - **Keep the folder name `ZZ_AzraelBackpackPlus`.** Mods load in folder-name order, and this one has to load after `Project Z 3.4.2`.
 - Remove AGF BackpackPlus (and the AGF temp fixes) first. Don't run both.
+
+**Changelog**
+- 1.0.0: first version.
+
+---
+## Butcher Knuckles and Mining Driver
+
+**Server only (XML); players install nothing.** Works with or without PROJECT Z 3.4.2. Checked against V3.5.
+
+Requested by Kats. Two tools get a second job:
+
+**Steel Knuckles: messy but fast butchering.** They already harvest carcasses; now they tear through them.
+- Carcass damage multiplier 1.5 → 4 on both punches: about 160 carcass damage a second, against 120 for the hunting knife and 127 for the machete.
+- Butchering yield 75% (all those blades make a mess). Vanilla is 100%; PROJECT Z already uses 75%.
+- The Huntsman perk does **not** boost them. Leather and iron knuckles are unchanged.
+
+**Impact Driver: a mining tool on top of salvaging.** Salvaging works exactly as before.
+- Ore and stone yield 75% (vanilla 100%, PROJECT Z 50%). Mother Lode adds its usual +20% per rank on top.
+- Stone damage -50% → +20%: 132 per hit against 153 for a steel pickaxe (about 86%), so it is a little weaker and a little slower than a pickaxe.
+- Miner 69'er now boosts it against stone and ore only (+6% per rank). With Miner 69'er and Salvage Operations at the same rank it stays around 82-86% of a steel pickaxe. Salvage Operations still boosts everything, as before.
+- Tagged as a mining tool, so the Art of Mining books, Strength Mastery and miner armor bonuses that need a mining tool work with it.
+- Iron and lead ore count as metal, which the driver never had a penalty against, so it already hit them as hard as a pickaxe. That is unchanged (a metal penalty would also slow salvaging cars).
+- The wrench and ratchet are unchanged.
+- **Keep the folder name `ZZ_AzraelKnucklesDriverTweaks`** so it loads after `Project Z 3.4.2`. Without PROJECT Z the server log shows one harmless "no match" line for the PROJECT Z ore-yield entry it removes.
 
 **Changelog**
 - 1.0.0: first version.
