@@ -157,6 +157,19 @@ it does not change recipes the game already has. It replaces the old **Craftable
 > `AzraelCraftables` defines the same blocks and recipes twice. Signs and stained glass already
 > placed in a world stay as they are: the block names did not change.
 
+### Turning a craftable off
+
+Each craftable has its own folder in `Config/Craftables/` and one switch line in
+`Config/blocks.xml` and one in `Config/recipes.xml`:
+
+```xml
+<include filename="Craftables/Signs/blocks.xml" />
+```
+
+To turn a craftable off, delete its line (or put it in a `<!-- -->` comment) in **both** files and
+restart the server. The others keep working. Turning one off later does not remove blocks already
+placed in a world, it only stops new ones from being crafted.
+
 ### Picture signs
 
 The game has picture signs you can draw on with the in-game sign editor, but only places them in
@@ -169,7 +182,7 @@ POIs: they are flagged developer-only and have no recipe. There are two families
 | Canvas / decal sign, corrugated iron | 10 forged iron, 10 cloth, 5 paint |
 
 - You pick the size when you place it (up to 13 blocks wide), so a big billboard costs the same as a small sign.
-- Tougher than vanilla: 10x the HP (wood 225 -> 2250, iron 300 -> 3000). Only the picture signs change, not other wood or metal blocks. Adjust `MaxDamage` in `Config/blocks.xml` (Picture signs section).
+- Tougher than vanilla: 10x the HP (wood 225 -> 2250, iron 300 -> 3000). Only the picture signs change, not other wood or metal blocks. Adjust `MaxDamage` in `Config/Craftables/Signs/blocks.xml`.
 
 ### Stained glass
 
@@ -182,11 +195,10 @@ hitting one with a hammer turns it into a wood plug.
 - The bulletproof stained plates are also in the forge's Bulletproof Glass Block shape menu, so you can craft them directly.
 - Only the stained panels change. Plain business and industrial glass still upgrade to wood as in vanilla.
 
-Change the costs in `Config/recipes.xml` and the blocks in `Config/blocks.xml`; each file has one
-section per feature.
+Change the costs and blocks in each craftable's own folder, `Config/Craftables/<Name>/`.
 
 **Changelog**
-- 1.0.0: first version. Merges Craftable Canvas Signs 1.0.0 and Craftable Stained Glass 1.0.0 into one mod, with no changes to recipes, blocks or HP.
+- 1.0.0: first version. Merges Craftable Canvas Signs 1.0.0 and Craftable Stained Glass 1.0.0 into one mod, with no changes to recipes, blocks or HP. Each craftable can be turned off on its own.
 
 ### Deprecated: Craftable Canvas Signs, Craftable Stained Glass
 
