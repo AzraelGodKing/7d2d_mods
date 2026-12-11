@@ -43,7 +43,7 @@ public static partial class Thralls
             {
                 foreach (string old in new[] { "azraelTreatDamage1", "azraelTreatDamage2", "azraelTreatDamage3", "azraelTreatSpeed1", "azraelTreatSpeed2", "azraelTreatSpeed3" })
                     if (old != buff && e.Buffs.HasBuff(old) && old.StartsWith(speed ? "azraelTreatSpeed" : "azraelTreatDamage")) e.Buffs.RemoveBuff(old);
-                e.Buffs.AddBuff(buff, -1, true, false, BaitConfig.TreatSeconds);
+                BuffCompat.Add(e.Buffs, buff, -1, true, false, BaitConfig.TreatSeconds);
             }
             catch (Exception ex) { Dbg("treat buff failed: " + ex.Message); }
             FedNow(r);
@@ -241,27 +241,10 @@ public static partial class Thralls
     }
 
     // ------------------------------------------------------------------ bosses need Feast Bait (like Alphas)
-    // A boss is a creature whose entity class tags or name say so: PROJECT Z uses boss, bossMajor, bigBoss, miniboss,
-    // smallboss, mediumBoss, hardBoss, ultraboss and boss<Name> tags.
-    static readonly Dictionary<int, bool> bossCache = new Dictionary<int, bool>();
-    public static bool IsBoss(EntityAlive z)
-    {
-        if (z == null) return false;
-        bool b;
-        if (bossCache.TryGetValue(z.entityClass, out b)) return b;
-        b = false;
-        try
-        {
-            string cls = ClassName(z) ?? "";
-            if (cls.IndexOf("boss", StringComparison.OrdinalIgnoreCase) >= 0) b = true;
-            EntityClass ec;
-            if (!b && EntityClass.list.TryGetValue(z.entityClass, out ec) && ec != null && ec.Properties != null && ec.Properties.Values.ContainsKey("Tags"))
-                b = ec.Properties.Values["Tags"].IndexOf("boss", StringComparison.OrdinalIgnoreCase) >= 0;
-        }
-        catch (Exception ex) { Dbg("boss check failed: " + ex.Message); }
-        bossCache[z.entityClass] = b;
-        return b;
-    }
+    // A boss is a creature whose class name has boss in it or whose tags hold boss, bigBoss, hardBoss, ultraboss,
+    // miniboss, smallboss or mediumBoss as whole words (see BigTier). PROJECT Z's bossMajor, bossBrigadier... tags sit on
+    // ordinary zombies and don't count.
+    public static bool IsBoss(EntityAlive z) { return BigTier(z) >= 2; }
 
     // ------------------------------------------------------------------ per-player follow distance (1.16.0)
     // /thrall distance <blocks>|default: how close a player's followers stay. Saved per player (fd=), the server's

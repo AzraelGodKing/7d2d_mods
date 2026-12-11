@@ -22,7 +22,8 @@ public static partial class Thralls
         try
         {
             ClearBodies(world, now);
-            if (now >= nextTaunt) { nextTaunt = now + 1f; ChestScan(world); ChestTick(world); RemoveStaleCopies(world); Taunt(world, now); VehicleWatch(world); GuardTick(world, now); ScoutTick(world, now); Batch3Second(world, now); WebTick(); TransferTick(); UiPush(); }
+            PurgeBigHits(now);
+            if (now >= nextTaunt) { nextTaunt = now + 1f; ChestScan(world); ChestTick(world); RemoveStaleCopies(world); Taunt(world, now); VehicleWatch(world); GuardTick(world, now); ScoutTick(world, now); Batch3Second(world, now); WebTick(); TransferTick(); UiPush(); LevelToastTick(now); }
             if (now >= nextLook) { nextLook = now + 0.5f; Calm(); LookHp(world, now); TamingHelperTick(world); WhistleTick(world); }
             if (now >= nextSlow) { nextSlow = now + 5f; Slow(world, now); }
         }
@@ -208,7 +209,7 @@ public static partial class Thralls
         for (int i = 0; i < TierBuff.Length; i++)
         {
             bool want = (i + 1) == tier, has = p.Buffs.HasBuff(TierBuff[i]);
-            if (want && !has) p.Buffs.AddBuff(TierBuff[i]);
+            if (want && !has) BuffCompat.Add(p.Buffs, TierBuff[i]);
             else if (!want && has) p.Buffs.RemoveBuff(TierBuff[i]);
         }
         int prev;
