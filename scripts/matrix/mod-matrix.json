@@ -98,16 +98,9 @@
     "nexus_file_id": ""
   },
   {
-    "modKey": "craftable-signs",
-    "modDir": "CraftableSigns",
-    "zipName": "AzraelCraftableSigns",
-    "nexus_mod_id": "",
-    "nexus_file_id": ""
-  },
-  {
-    "modKey": "stained-glass",
-    "modDir": "StainedGlass",
-    "zipName": "AzraelStainedGlass",
+    "modKey": "craftables",
+    "modDir": "Craftables",
+    "zipName": "AzraelCraftables",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },

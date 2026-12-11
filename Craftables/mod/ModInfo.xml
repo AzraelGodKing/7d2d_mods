@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AzraelCraftables" />
+	<DisplayName value="Azrael Craftables" />
+	<Description value="Makes blocks the game never lets you craft craftable: picture signs (canvas and decal, wood and iron, every size, 10x HP) and stained glass panels (forge, hammer upgrade to bulletproof stained glass). Replaces Craftable Canvas Signs and Craftable Stained Glass. Server-side: players install nothing." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>

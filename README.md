@@ -7,8 +7,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Remove Any Entity](#remove-any-entity) | Code (Harmony) | Server only | 2.2.0 |
 | [Quest Disconnect Fix](#quest-disconnect-fix) | Code (Harmony) | Server only | 1.1.0 |
 | [Honk Door Fix](#honk-door-fix) | Code (Harmony) | Server only | 1.0.0 |
-| [Craftable Canvas Signs](#craftable-canvas-signs) | XML only | Server only | 1.0.0 |
-| [Craftable Stained Glass](#craftable-stained-glass) | XML only | Server only | 1.0.0 |
+| [Azrael Craftables](#azrael-craftables) | XML only | Server only | 1.0.0 |
 | [Speedometer](#speedometer) | Code + UI | Players only | 1.1.1 |
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
@@ -146,12 +145,36 @@ Server-side only; players install nothing.
 - 1.1.0: fix parties breaking after a robotic drone unloads (3.3). Website is the GitHub repo, matching the other mods. DisplayName is `Quest Disconnect Fix (No Ghost Players and No Broken Parties)` so Nexus will accept the zip (it rejects a comma in the file name).
 - 1.0.0: first version.
 
-## Craftable Canvas Signs
+## Azrael Craftables
 
-**Server only (XML); players install nothing.** The game has picture signs you can draw on with the
-in-game sign editor, but only places them in POIs: they are flagged developer-only and have no
-recipe. This makes them craftable. There are two families: **canvas** signs (framed) and **decal**
-signs (just the picture, no frame; the Doggo's billboard is made of these).
+**Server only (XML); players install nothing.** Makes blocks the game never lets players craft
+craftable. It only adds recipes for things that have none (plus the small fixes those blocks need),
+it does not change recipes the game already has. It replaces the old **Craftable Canvas Signs** and
+**Craftable Stained Glass** mods, with the same recipes and blocks.
+
+> **Upgrading from the old mods:** delete the `AzraelCraftableSigns` and `AzraelStainedGlass`
+> folders from the server's `Mods` folder before installing this. Running them next to
+> `AzraelCraftables` defines the same blocks and recipes twice. Signs and stained glass already
+> placed in a world stay as they are: the block names did not change.
+
+### Turning a craftable off
+
+Each craftable has its own folder in `Config/Craftables/` and one switch line in
+`Config/blocks.xml` and one in `Config/recipes.xml`:
+
+```xml
+<include filename="Craftables/Signs/blocks.xml" />
+```
+
+To turn a craftable off, delete its line (or put it in a `<!-- -->` comment) in **both** files and
+restart the server. The others keep working. Turning one off later does not remove blocks already
+placed in a world, it only stops new ones from being crafted.
+
+### Picture signs
+
+The game has picture signs you can draw on with the in-game sign editor, but only places them in
+POIs: they are flagged developer-only and have no recipe. There are two families: **canvas** signs
+(framed) and **decal** signs (just the picture, no frame; the Doggo's billboard is made of these).
 
 | Sign | Recipe (one craft, any size) |
 |---|---|
@@ -159,24 +182,28 @@ signs (just the picture, no frame; the Doggo's billboard is made of these).
 | Canvas / decal sign, corrugated iron | 10 forged iron, 10 cloth, 5 paint |
 
 - You pick the size when you place it (up to 13 blocks wide), so a big billboard costs the same as a small sign.
-- Tougher than vanilla: 10x the HP (wood 225 -> 2250, iron 300 -> 3000). Only the picture signs change, not other wood or metal blocks. Adjust `MaxDamage` in `Config/blocks.xml`.
-- Change the costs in `Config/recipes.xml`.
+- Tougher than vanilla: 10x the HP (wood 225 -> 2250, iron 300 -> 3000). Only the picture signs change, not other wood or metal blocks. Adjust `MaxDamage` in `Config/Craftables/Signs/blocks.xml`.
 
----
-## Craftable Stained Glass
+### Stained glass
 
-**Server only (XML); players install nothing.** The stained glass panels you find in churches and
-other POIs. In vanilla they are hidden as two of the eleven shapes inside the forge's Glass Block,
-and they share the business glass upgrade, so hitting one with a hammer turns it into a wood plug.
+The stained glass panels you find in churches and other POIs. In vanilla they are hidden as two of
+the eleven shapes inside the forge's Glass Block, and they share the business glass upgrade, so
+hitting one with a hammer turns it into a wood plug.
 
 - **Craftable on its own:** a new **Stained Glass** entry at the forge. Pick the plate or the centered plate from the shape menu (hold Reload), like other variant blocks. Same cost as the vanilla Glass Block (12 glass, 5 lead, 5 clay; 3 crushed sand, 5 scrap lead, 1 clay with the forge-without-smelting sandbox option).
 - **No more wood:** the hammer now upgrades stained glass to **Bulletproof Stained Glass**, which keeps the stained look, for one Bulletproof Glass Block (the item vanilla uses to repair bulletproof glass). It has the vanilla bulletproof glass HP and material and is repaired the same way.
 - The bulletproof stained plates are also in the forge's Bulletproof Glass Block shape menu, so you can craft them directly.
 - Only the stained panels change. Plain business and industrial glass still upgrade to wood as in vanilla.
-- Change the costs in `Config/recipes.xml`, and the upgrade item in `Config/blocks.xml`.
+
+Change the costs and blocks in each craftable's own folder, `Config/Craftables/<Name>/`.
 
 **Changelog**
-- 1.0.0: first version.
+- 1.0.0: first version. Merges Craftable Canvas Signs 1.0.0 and Craftable Stained Glass 1.0.0 into one mod, with no changes to recipes, blocks or HP. Each craftable can be turned off on its own.
+
+### Deprecated: Craftable Canvas Signs, Craftable Stained Glass
+
+Both were merged into Azrael Craftables 1.0.0. Their folders (`CraftableSigns/`, `StainedGlass/`)
+stay in the repo for now, but they are no longer built, released or offered on the website.
 
 ---
 ## Backpack Plus
