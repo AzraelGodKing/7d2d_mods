@@ -55,7 +55,7 @@ Keep Backpacks 1.3.0 (KB1-KB3), Blood Moon Sound 1.3.0 (BM1-BM5) and the README 
 - **QDF1** Clear a ghost by hand: a `ghostkick <name>` command that removes a stuck player without a
   restart, for any ghost the fix doesn't catch.
 
-## Craftable Canvas Signs (server)
+## Azrael Craftables (server; was Craftable Canvas Signs)
 
 - **CS1** More craftable blocks: other developer-only decor blocks (picture frames, posters) made
   craftable the same way.
