@@ -892,9 +892,7 @@ public static partial class Thralls
             while (rec.Xp >= per && rec.Level < BaitConfig.MaxLevel) { rec.Xp -= per; rec.Level++; }
             if (rec.Level >= BaitConfig.MaxLevel) rec.Xp = 0;
             levels[killer.entityId] = rec.Level;
-            if (rec.Level - from > 1) Notify(lt.OwnerEntityId, "Catch-up: " + Pretty(rec.ClassName) + " gained " + (rec.Level - from) + " levels.");
-            Notify(lt.OwnerEntityId, Pretty(rec.ClassName) + " reached level " + rec.Level + "."
-                + (PerkSlots(rec.Level) > PerkSlots(rec.Level - 1) ? " A perk slot opened: /thrall perk " + (RosterOf(rec.OwnerKey).IndexOf(rec) + 1) + " tough|hit|regen|taunt" : ""));
+            QueueLevelToast(lt.OwnerEntityId, rec, from);
             WebhookLevel(rec);
         }
     }
