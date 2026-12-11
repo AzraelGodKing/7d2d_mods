@@ -149,6 +149,8 @@ public static class BaitConfig
     public static float LookHpRange = 25f;
     public static float LookHpAngle = 12f;       // degrees of aim tolerance
     public static bool UseToasts = true;        // events (fed, tamed, level up, alerts) show as an on-screen toast instead of chat
+    public static float LevelToastSeconds = 4f; // level-ups are gathered this long and shown as one toast per player (the game shows toasts one by one, so one per level fell minutes behind)
+    public static bool LevelToastsWithUi = false; // players with Bait UI see level-ups in its roster (gold level glow), so they get no level-up toast unless this is true
     public static bool HealthAlerts = true;     // whisper the owner when a thrall drops below 50%, 25%, 10%
     public static bool RestoreRosterFromBackup = true; // a save with no (or an empty or unreadable) thrall roster takes the kept copy from <UserDataFolder>/AzraelBait
     public static bool RestoreLostBait = true;  // give back bait a player held at logout but no longer has at their next login (see BaitLedger.cs)

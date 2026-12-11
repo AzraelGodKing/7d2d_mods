@@ -34,6 +34,11 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.17.3
+
+- **Level-up toasts keep up.** The game shows toasts one at a time, a few seconds each. Bait used to send one toast per level, so a strong thrall on a kill streak queued dozens and the toast said "reached level 157" while it was already level 266. Level-ups now wait `LevelToastSeconds` (4) and go out as one toast per player with the current level, for example "Baloo reached level 266 (+3)." or "Level ups: Baloo 91, Bear 197.". The perk slot hint still shows when a slot opened.
+- **No level-up toast with Bait UI.** A player whose client runs Bait UI sees levels in the roster (and the gold level glow), so the server no longer sends them a level-up toast. Set `LevelToastsWithUi=true` to send it anyway. Players without Bait UI still get the toast. Server only; Bait UI needs no update.
+
 ## New in 1.17.2
 
 - **Works on V3.5 and V3.4.** V3.5 added a parameter to the game's `EntityBuffs.AddBuff`. Bait 1.17.1 and older then fail on V3.5 every time they give a buff (thrall tiers, the ward buff, treats, the pack perk) with a MissingMethodException, and the guard that keeps harmful buffs (bleeding, burning, debuffs, auras) off thralls and off players a thrall may not hit does not load at all. 1.17.2 finds the right `AddBuff` at runtime, so the same build runs on V3.4 and V3.5.

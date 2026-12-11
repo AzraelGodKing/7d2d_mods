@@ -23,7 +23,7 @@ public static partial class Thralls
         {
             ClearBodies(world, now);
             PurgeBigHits(now);
-            if (now >= nextTaunt) { nextTaunt = now + 1f; ChestScan(world); ChestTick(world); RemoveStaleCopies(world); Taunt(world, now); VehicleWatch(world); GuardTick(world, now); ScoutTick(world, now); Batch3Second(world, now); WebTick(); TransferTick(); UiPush(); }
+            if (now >= nextTaunt) { nextTaunt = now + 1f; ChestScan(world); ChestTick(world); RemoveStaleCopies(world); Taunt(world, now); VehicleWatch(world); GuardTick(world, now); ScoutTick(world, now); Batch3Second(world, now); WebTick(); TransferTick(); UiPush(); LevelToastTick(now); }
             if (now >= nextLook) { nextLook = now + 0.5f; Calm(); LookHp(world, now); TamingHelperTick(world); WhistleTick(world); }
             if (now >= nextSlow) { nextSlow = now + 5f; Slow(world, now); }
         }
