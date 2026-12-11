@@ -1,0 +1,62 @@
+<configs>
+	<!--
+		Azrael Craftables: makes blocks the game never lets players craft craftable.
+		Each section is one feature, so a section can be removed on its own.
+		Do not run this next to the old AzraelCraftableSigns / AzraelStainedGlass mods:
+		they define the same blocks and recipes.
+	-->
+
+	<!-- ===== Picture signs (canvas and decal) ===== -->
+	<!--
+		One craft gives one sign of any size (you pick the size when you place it), so a 13x2
+		billboard costs the same as a 1x1. Wood signs use wood, iron signs use forged iron. Change
+		the counts here to rebalance.
+	-->
+	<append xpath="/recipes">
+		<recipe name="canvasSignBlockVariantHelper" count="1" craft_time="5">
+			<ingredient name="resourceWood" count="10"/>
+			<ingredient name="resourceCloth" count="10"/>
+			<ingredient name="resourcePaint" count="5"/>
+		</recipe>
+		<recipe name="canvasSignCorrugatedMetalBlockVariantHelper" count="1" craft_time="5">
+			<ingredient name="resourceForgedIron" count="10"/>
+			<ingredient name="resourceCloth" count="10"/>
+			<ingredient name="resourcePaint" count="5"/>
+		</recipe>
+		<recipe name="decalSignBlockVariantHelper" count="1" craft_time="5">
+			<ingredient name="resourceWood" count="10"/>
+			<ingredient name="resourceCloth" count="10"/>
+			<ingredient name="resourcePaint" count="5"/>
+		</recipe>
+		<recipe name="decalSignCorrugatedMetalBlockVariantHelper" count="1" craft_time="5">
+			<ingredient name="resourceForgedIron" count="10"/>
+			<ingredient name="resourceCloth" count="10"/>
+			<ingredient name="resourcePaint" count="5"/>
+		</recipe>
+	</append>
+
+	<!-- ===== Stained glass ===== -->
+	<!--
+		Same cost as the vanilla forge "Glass Block" (one craft = one panel). There are two recipes
+		because vanilla has two: the normal forge one (smelted units) and the one the "forge without
+		smelting" sandbox option uses (raw resources). Change the counts here to rebalance.
+	-->
+	<append xpath="/recipes">
+		<recipe name="stainedGlassBlockVariantHelper" count="1" material_based="true" craft_area="forge" is_trackable="false" tags="use_smelter,perkAdvancedEngineering">
+			<ingredient name="unit_glass" count="12"/>
+			<ingredient name="unit_lead" count="5"/>
+			<ingredient name="unit_clay" count="5"/>
+			<effect_group>
+				<passive_effect name="CraftingIngredientCount" operation="perc_add" level="0,1,2,3,4" value=".25,.25,.25,.12,.06" tags="unit_clay,unit_glass,unit_lead"/>
+			</effect_group>
+		</recipe>
+		<recipe name="stainedGlassBlockVariantHelper" count="1" craft_area="forge" is_trackable="false" tags="replace_smelter,perkAdvancedEngineering">
+			<ingredient name="resourceCrushedSand" count="3"/>
+			<ingredient name="resourceScrapLead" count="5"/>
+			<ingredient name="resourceClayLump" count="1"/>
+			<effect_group>
+				<passive_effect name="CraftingIngredientCount" operation="perc_add" level="0,1,2,3,4" value=".25,.25,.25,.12,.06" tags="resourceCrushedSand,resourceScrapLead"/>
+			</effect_group>
+		</recipe>
+	</append>
+</configs>
