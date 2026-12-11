@@ -24,7 +24,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Spawn Tuner](#spawn-tuner) | Code (Harmony) | Server only | 1.1.0 |
 | [Slot Lock Fix](#slot-lock-fix) | Code (Harmony) | Players only | 1.0.0 |
 | [K9 Death Sound](#k9-death-sound) | XML + Code (Harmony) | Server (sounds for everyone); players optional (own clip) | 1.1.0 |
-| [Storage Backpack](#storage-backpack) | Code (Harmony) + XML | Server only | 1.0.4 |
+| [Storage Backpack](#storage-backpack) | Code (Harmony) + XML | Server only | 1.1.0 |
 | [Turret Claim Guard](#turret-claim-guard) | Code (Harmony) | Server only | 1.0.0 |
 | [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
 | [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.0 |
@@ -668,6 +668,7 @@ stood as a **Storage Backpack (Packed)** with the contents inside. Whoever place
 - Packed backpacks don't stack, can't be sold to traders and can't be scrapped.
 - No backpacks inside backpacks: a packed backpack can't go inside another one. If one is inside when you break a backpack, it drops next to it (still packed, contents safe). Empty backpacks can go inside, they are plain items.
 - Drone Automation's Auto-Loot drones leave both backpack items alone, on the ground and in containers (no need to add them to `/dai`).
+- **POI resets don't take it.** A quest (or a reset command) puts a POI back the way it was, which used to wipe a backpack placed inside it, contents and all. Now the server saves every backpack in the POI just before it resets and gives the owner (whoever placed it) a Storage Backpack (Packed) at their feet: right away if they're online, otherwise when they next join. Place it and everything is back.
 
 **How it stays dupe-safe.** Vanilla places blocks on the client and sends only the block, never the
 item, so the contents can't live inside the item. The server keeps them instead: packing saves the
@@ -679,15 +680,19 @@ its contents. Unpacked records move to `used/` and are deleted after 7 days.
 | Server console | What it does |
 |---|---|
 | `sbp` | List stored backpacks, newest first (`active` = still packed, `used` = unpacked in the last 7 days) |
+| `sbp lost` | Lost backpacks: every backpack a POI reset saved, and every Packed backpack placed without its contents, with id, owner, where, why and what was inside. `sbp lost all` also shows ones that were unpacked since. The same list is in `<save>/AzraelStorageBackpack/lost.txt`. |
+| `sbp items <id>` | What's inside a stored backpack (still packed, or unpacked in the last 7 days) |
 | `sbp give <player> <id>` | Drop a packed backpack with that id at an online player (name or entity id). Brings back a lost one; a `used` id is made active again. |
 
 Every pack and unpack is in the server log (`[StorageBackpack] Packed backpack at ... into <id> for <name>`), which is where to find the id.
+A backpack that was placed and then wiped (for example by a POI reset before 1.1.0) can still be brought back for 7 days: take the id of the last `Unpacked <id> at ...` line for it and run `sbp give <player> <id>`. If a player's name has look-alike characters (O and 0), use their entity id from `lp`.
 
 Change the size in `Config/loot.xml` (`size="8,6"`), the recipe in `Config/recipes.xml`, and the HP in
 `Config/blocks.xml` (`MaxDamage`). Don't shrink the size on a running server: placed backpacks drop
 whatever no longer fits as a loot bag.
 
 **Changelog**
+- 1.1.0: backpacks inside a POI are saved just before the POI resets and handed back to whoever placed them (at once, or when they next join). New lost list (`sbp lost`, `lost.txt`) with id, owner and contents, and `sbp items <id>`. `sbp give` explains why it failed.
 - 1.0.4: a backpack with things in it comes back as a Storage Backpack (Packed), not the plain one. So it no longer stacks with empty backpacks, drops out when it's inside another backpack you pack, and can't be scrapped. A placed backpack turns into the Packed block when you close it with things inside.
 - 1.0.3: breaking a backpack with a melee tool puts it back in your inventory (the game does that itself); the server keeps the contents for you and refills the next Storage Backpack you place. Chat messages say what was packed and unpacked.
 - 1.0.2: packed backpacks inside a backpack drop out next to it when it's packed instead of nesting (nesting gave unlimited storage in one slot).

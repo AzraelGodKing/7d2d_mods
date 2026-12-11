@@ -19,6 +19,7 @@ using UnityEngine;
 //         data, so the server reads the record id from the item that player is holding (the client sends the
 //         held item, metadata included, whenever it changes). It swaps the block for a normal backpack, puts
 //         the contents back and retires the record, so an id can be unpacked only once.
+// POI reset: see Rescue.cs (1.1.0).
 // Clients need nothing: the XML (blocks, loot, recipe, text) is sent to them by the server on join.
 
 public class AzraelStorageBackpack : IModApi
@@ -27,16 +28,32 @@ public class AzraelStorageBackpack : IModApi
 
     public void InitMod(Mod _modInstance)
     {
-        new Harmony("azrael.storagebackpack").PatchAll(typeof(AzraelStorageBackpack).Assembly);
+        var harmony = new Harmony("azrael.storagebackpack");
+        harmony.PatchAll(typeof(AzraelStorageBackpack).Assembly);
+        Patch_PoiReset.Apply(harmony);
         ModEvents.GameStartDone.RegisterHandler(OnGameStart);
-        Log.Out($"{Tag} Loaded. Break a Storage Backpack to pack it, place the packed one to unpack. Players do not install this mod.");
+        ModEvents.PlayerSpawnedInWorld.RegisterHandler(OnPlayerSpawned);
+        Log.Out($"{Tag} Loaded. Break a Storage Backpack to pack it, place the packed one to unpack. Backpacks in a POI are saved before it resets. Players do not install this mod.");
     }
 
     static void OnGameStart(ref ModEvents.SGameStartDoneData _data)
     {
+        Placers.Reset();
+        Lost.Reset();
         try { PackStore.PurgeUsed(); }
         catch (Exception e) { Log.Warning($"{Tag} Could not clean old records: {e.Message}"); }
         DroneGuard.TryPatch();
+    }
+
+    // Hand over backpacks a POI reset saved while their owner was away.
+    static void OnPlayerSpawned(ref ModEvents.SPlayerSpawnedInWorldData _data)
+    {
+        try
+        {
+            if (!Packs.IsServer) return;
+            if (GameManager.Instance.World?.GetEntity(_data.EntityId) is EntityPlayer p) Lost.Deliver(p);
+        }
+        catch (Exception e) { Log.Warning($"{Tag} Could not hand over saved backpacks: {e.Message}"); }
     }
 }
 
@@ -147,11 +164,20 @@ public static class Packs
         return fallback;
     }
 
+    // Drop a Storage Backpack (Packed) with this id at the player's feet.
+    public static void DropPacked(EntityPlayer player, string id)
+    {
+        ItemValue iv = Block.GetBlockValue(PackedName).ToItemValue();
+        iv.SetMetadata(MetaKey, id);
+        GameManager.Instance.ItemDropServer(new ItemStack(iv, 1), player.GetPosition() + new Vector3(0f, 0.5f, 0f), Vector3.zero, -1, DropLifetime);
+    }
+
     // ---- pack ----
 
     public static void Pack(TEFeatureStorage storage, BlockValue bvOld)
     {
         Vector3i pos = storage.ToWorldPos();
+        Placers.Remove(pos);
         ItemStack[] items = storage.ItemGrid.CloneItems();
         // No packed backpacks inside packed backpacks (1.0.2): they come out and drop next to it instead,
         // otherwise nesting gives unlimited storage in one inventory slot. Empty backpacks are plain items and stay.
@@ -228,7 +254,10 @@ public static class Packs
         string id = HeldPackId(player);
         ItemStack[] items = id != null ? PackStore.Take(id) : null;
         if (items == null && id != null)
+        {
             Log.Warning($"{AzraelStorageBackpack.Tag} No contents found for packed backpack {id} placed at {pos} (already unpacked?).");
+            Lost.Add(id, OwnerKey(player), player?.EntityName, pos, "placed a Packed backpack whose contents were not found (already unpacked, or a copied item)", null);
+        }
 
         // A Packed item without an id came back to its owner's inventory: take the newest set kept for them.
         bool owned = false;
@@ -312,7 +341,7 @@ public static class PackStore
 {
     static readonly Regex IdPattern = new Regex("^[0-9a-f]{32}$");
 
-    static string Dir => Path.Combine(GameIO.GetSaveGameDir(), "AzraelStorageBackpack");
+    public static string Dir => Path.Combine(GameIO.GetSaveGameDir(), "AzraelStorageBackpack");
     static string UsedDir => Path.Combine(Dir, "used");
 
     static readonly Regex Unsafe = new Regex("[^A-Za-z0-9_-]");
@@ -385,6 +414,37 @@ public static class PackStore
         if (File.Exists(used)) File.Delete(used);
         File.Move(path, used);
         return items ?? new ItemStack[0];
+    }
+
+    // True once the record was unpacked (in used/) or no longer exists anywhere.
+    public static bool IsUsedOrGone(string id) => Find(id) == null || Find(id).StartsWith(UsedDir);
+
+    // Path of a record: active, kept for an owner, or used. Null if none.
+    public static string Find(string id)
+    {
+        if (string.IsNullOrEmpty(id) || !IdPattern.IsMatch(id)) return null;
+        string p = Path.Combine(Dir, id + ".bin");
+        if (File.Exists(p)) return p;
+        string owners = Path.Combine(Dir, "owners");
+        if (Directory.Exists(owners))
+            foreach (string d in Directory.GetDirectories(owners))
+                if (File.Exists(Path.Combine(d, id + ".bin"))) return Path.Combine(d, id + ".bin");
+        p = Path.Combine(UsedDir, id + ".bin");
+        return File.Exists(p) ? p : null;
+    }
+
+    // Read a record without retiring it (admin look-up).
+    public static ItemStack[] Peek(string id)
+    {
+        string path = Find(id);
+        if (path == null) return null;
+        using (var ms = new MemoryStream(File.ReadAllBytes(path)))
+        using (PooledBinaryReader br = MemoryPools.poolBinaryReader.AllocSync(_bReset: false))
+        {
+            ms.ReadByte();
+            br.SetBaseStream(ms);
+            return ItemStack.ReadArray(br) ?? new ItemStack[0];
+        }
     }
 
     public static bool Exists(string id) =>
@@ -506,7 +566,7 @@ public static class Patch_HoldingItem
 [HarmonyPatch(typeof(GameManager), nameof(GameManager.ChangeBlocks))]
 public static class Patch_ChangeBlocks
 {
-    static void Prefix(GameManager __instance, PlatformUserIdentifierAbs persistentPlayerId, List<BlockChangeInfo> _blocksToChange, out List<Vector3i> __state)
+    static void Prefix(GameManager __instance, PlatformUserIdentifierAbs persistentPlayerId, List<BlockChangeInfo> _blocksToChange, out List<(Vector3i pos, bool packed)> __state)
     {
         __state = null;
         if (!Packs.IsServer || __instance.World == null || _blocksToChange == null) return;
@@ -515,25 +575,27 @@ public static class Patch_ChangeBlocks
         if (packed < 0) return;
         foreach (BlockChangeInfo c in _blocksToChange)
         {
-            if (!c.bChangeBlockValue || c.blockValue.ischild || c.blockValue.type != packed) continue;
+            if (!c.bChangeBlockValue || c.blockValue.ischild || (c.blockValue.type != packed && c.blockValue.type != normal)) continue;
             if (!c.blockValueRef.TryGetBlockPos(out Vector3i pos)) continue;
             int old = __instance.World.GetBlock(pos).type;
             if (old == packed || old == normal) continue; // damage, rotation, or our own plain <-> packed swap
-            (__state ??= new List<Vector3i>()).Add(pos);
+            (__state ??= new List<(Vector3i, bool)>()).Add((pos, c.blockValue.type == packed));
         }
     }
 
-    static void Postfix(GameManager __instance, PlatformUserIdentifierAbs persistentPlayerId, List<Vector3i> __state)
+    static void Postfix(GameManager __instance, PlatformUserIdentifierAbs persistentPlayerId, List<(Vector3i pos, bool packed)> __state)
     {
         EntityPlayer changer = Packs.CurrentChanger;
         Packs.CurrentChanger = null;
         if (__state == null) return;
-        foreach (Vector3i pos in __state)
+        foreach (var (pos, packed) in __state)
         {
             try
             {
                 BlockValue bv = __instance.World.GetBlock(pos);
-                if (bv.type == Packs.PackedType) Packs.Unpack(pos, bv, changer);
+                if (!Packs.IsOurs(bv.type)) continue;
+                if (changer != null) Placers.Set(pos, changer); // the placer owns it (POI reset rescue)
+                if (packed && bv.type == Packs.PackedType) Packs.Unpack(pos, bv, changer);
             }
             catch (Exception e)
             {
@@ -553,9 +615,17 @@ public static class Patch_ChangeBlocks
 [HarmonyPatch(typeof(TEFeatureStorage), nameof(TEFeatureStorage.OnUnlockedServer))]
 public static class Patch_StorageClosed
 {
-    static void Postfix(TEFeatureStorage __instance)
+    static void Postfix(TEFeatureStorage __instance, int _unlockingPlayerId)
     {
         if (!Packs.IsServer) return;
+        try
+        {
+            // Backpacks placed before 1.1.0 have no recorded owner: take the first player who closes one.
+            if (GameManager.Instance.World.GetEntity(_unlockingPlayerId) is EntityPlayer p &&
+                Packs.IsOurs(GameManager.Instance.World.GetBlock(__instance.ToWorldPos()).type))
+                Placers.Set(__instance.ToWorldPos(), p, onlyIfUnknown: true);
+        }
+        catch (Exception e) { Log.Warning($"{AzraelStorageBackpack.Tag} Owner record failed: {e.Message}"); }
         try { Packs.SyncType(__instance); }
         catch (Exception e) { Log.Error($"{AzraelStorageBackpack.Tag} Type sync failed: {e}"); }
     }
@@ -578,19 +648,29 @@ public static class Patch_StorageReplaced
             // If saving failed the grid is untouched and vanilla drops the contents as a loot bag. If it failed
             // after saving, the contents are in the record: sbp list / sbp give recover them.
             Log.Error($"{AzraelStorageBackpack.Tag} Pack failed: {e}");
+            try
+            {
+                Vector3i pos = __instance.ToWorldPos();
+                Placers.TryGet(pos, out string key, out string name);
+                Lost.Add("-", key, name, pos, "pack failed (contents may be in a loot bag where it stood; see the server log)", __instance.ItemGrid.CloneItems());
+            }
+            catch { }
         }
     }
 }
 
-// Admin recovery, for a packed backpack that was lost (despawned on the ground, server crash, and so on).
+// Admin recovery, for a packed backpack that was lost (POI reset, despawned on the ground, server crash, and so on).
 // The server log names every pack and unpack: "[StorageBackpack] Packed backpack at ... into <id> for <name>".
 public class ConsoleCmdStorageBackpack : ConsoleCmdAbstract
 {
     public override int DefaultPermissionLevel => 0;
     public override string[] getCommands() => new[] { "storagebackpack", "sbp" };
-    public override string getDescription() => "Storage Backpack: list stored backpack contents, or give one back to a player";
+    public override string getDescription() => "Storage Backpack: list stored and lost backpacks, show what's in one, or give one back to a player";
     public override string getHelp() =>
         "sbp                      - list stored backpacks, newest first (active = still packed, used = unpacked in the last 7 days)\n" +
+        "sbp lost [all]           - lost backpacks (POI resets, missing contents) with id, owner and contents; 'all' includes finished ones.\n" +
+        "                           Also written to <save>/AzraelStorageBackpack/lost.txt\n" +
+        "sbp items <id>           - what is inside a stored backpack (active, kept or used)\n" +
         "sbp give <player> <id>   - drop a packed backpack with that id at the player (name or entity id). A used id is made active again.\n" +
         "Ids are in the server log: [StorageBackpack] Packed backpack at ... into <id> for <name>.";
 
@@ -610,6 +690,22 @@ public class ConsoleCmdStorageBackpack : ConsoleCmdAbstract
             }
             return;
         }
+        if (arg == "lost")
+        {
+            bool everything = _params.Count > 1 && _params[1].ToLowerInvariant() == "all";
+            foreach (string line in Lost.BuildReport(everything).TrimEnd('\n').Split('\n')) con.Output(line);
+            return;
+        }
+        if (arg == "items" && _params.Count >= 2)
+        {
+            string id = _params[1].Trim().ToLowerInvariant();
+            ItemStack[] items = PackStore.Peek(id);
+            if (items == null) { con.Output("No stored backpack with that id (used ones are deleted after 7 days)."); return; }
+            string d = Lost.Describe(items);
+            con.Output(PackStore.IsUsedOrGone(id) ? $"{id} (used, unpacked already):" : $"{id}:");
+            foreach (string part in (d == "" ? "(empty)" : d).Split(new[] { "; " }, StringSplitOptions.None)) con.Output("  " + part);
+            return;
+        }
         if (arg == "give" && _params.Count >= 3)
         {
             string id = _params[2].Trim().ToLowerInvariant();
@@ -620,15 +716,19 @@ public class ConsoleCmdStorageBackpack : ConsoleCmdAbstract
                      (_params[1] == GameManager.Instance.myEntityPlayerLocal.entityId.ToString() ||
                       string.Equals(_params[1], GameManager.Instance.myEntityPlayerLocal.EntityName, StringComparison.OrdinalIgnoreCase)))
                 player = GameManager.Instance.myEntityPlayerLocal;
-            if (player == null) { con.Output("Player not found (must be online)."); return; }
-            if (!PackStore.Reactivate(id)) { con.Output("No stored backpack with that id."); return; }
-            ItemValue iv = Block.GetBlockValue(Packs.PackedName).ToItemValue();
-            iv.SetMetadata(Packs.MetaKey, id);
-            GameManager.Instance.ItemDropServer(new ItemStack(iv, 1), player.GetPosition() + new Vector3(0f, 0.5f, 0f), Vector3.zero, -1, Packs.DropLifetime);
+            if (player == null) { con.Output("Player not found (must be online). Use the entity id (in 'lp') if the name has look-alike characters such as O and 0."); return; }
+            if (!PackStore.Reactivate(id))
+            {
+                con.Output("No stored backpack with that id. Ids are 32 letters/digits, from the server log or 'sbp lost'.");
+                con.Output("Lost backpacks and their owners: 'sbp lost' (or <save>/AzraelStorageBackpack/lost.txt).");
+                return;
+            }
+            Packs.DropPacked(player, id);
+            Lost.MarkGiven(id);
             con.Output($"Dropped packed backpack {id} at {player.EntityName}.");
             Log.Out($"{AzraelStorageBackpack.Tag} Admin gave packed backpack {id} to {player.EntityName}.");
             return;
         }
-        con.Output("Usage: sbp | sbp give <player> <id>");
+        con.Output("Usage: sbp | sbp lost [all] | sbp items <id> | sbp give <player> <id>");
     }
 }
