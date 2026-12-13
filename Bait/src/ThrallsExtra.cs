@@ -373,7 +373,7 @@ public static partial class Thralls
             {
                 var rec = Find(c.RecId);
                 var p = W.GetEntity(c.PlayerId) as EntityPlayer;
-                if (rec == null || rec.Active) { carried.RemoveAt(i); continue; }
+                if (rec == null || rec.Active) { carried.RemoveAt(i); CalmCarry(p, false); continue; }
                 if (p == null) continue;
                 int cid = EntityClass.FromString(c.ClassName);
                 EntityAlive found = null;
@@ -386,10 +386,13 @@ public static partial class Thralls
                 }
                 if (found == null) continue;
                 carried.RemoveAt(i);
+                CalmCarry(p, false);
                 rec.Active = true;
                 if (c.WasTether) { rec.Tether = true; rec.TX = found.position.x; rec.TY = found.position.y; rec.TZ = found.position.z; rec.TR = c.Radius; }
                 dirty = true;
-                if (LookWrong(found, rec))
+                // A tamed chicken is always swapped for a fresh one: the player's game marks the chicken it just put down as
+                // distressed (it clucks in distress every few seconds and gets a map marker) and only the swap clears that.
+                if (LookWrong(found, rec) || CalmChicken(c.ClassName))
                 {
                     // the placed creature came out in another outfit colour: swap it for one with the thrall's own look
                     var at = found.position;
@@ -436,6 +439,94 @@ public static partial class Thralls
         }
     }
 
+    // 1.17.4 (ThrallChickensCalm): vanilla chicken stress builds on the player's own game while they carry a chicken
+    // (ItemClassHeldEntity.updateTimer keeps it in the player's stressTimer cvar) and at 100% fires a random event: the
+    // chicken is dropped, turns hostile, a zombie horde or murder chickens spawn, or nearby zombies enrage. That all runs
+    // on the client, so the server flags the carrier with azrCalmCarry and Bait's buffs.xml adds an effect to the vanilla
+    // carry buff (buffChickenStress) that keeps stressTimer at 0 while the flag is on. The buff removes the flag itself
+    // when the chicken leaves the player's hands, so a wild chicken grabbed later stresses as usual.
+    public const string CalmCarryVar = "azrCalmCarry";
+
+    public static bool CalmChicken(string className)
+    {
+        return BaitConfig.ThrallChickensCalm && !string.IsNullOrEmpty(className) && className.IndexOf("chicken", StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    static void CalmCarry(EntityPlayer p, bool on)
+    {
+        try
+        {
+            if (p == null || p.Buffs == null) return;
+            if (!on && p.Buffs.GetCustomVar(CalmCarryVar) <= 0f) return;
+            // forced, so a value the server already had (the client cleared its own copy) is still sent again
+            p.Buffs.SetCustomVar(CalmCarryVar, on ? 1f : 0f, true, CVarOperation.set, true);
+            if (on) p.Buffs.SetCustomVar("stressTimer", 0f, true, CVarOperation.set, true);
+        }
+        catch (Exception ex) { Dbg("calm carry: " + ex.Message); }
+    }
+
+    // A tamed chicken carries no stress of its own either: the game copies the chicken's stressTimer to whoever grabs it.
+    // Names come from the entity class's properties (read as text so the same build runs on V3.4 and V3.5).
+    static void CalmLiveChicken(EntityAlive z, string className)
+    {
+        try
+        {
+            if (z == null || z.Buffs == null || !CalmChicken(className)) return;
+            var ec = z.EntityClass;
+            string cv = Prop(ec, "PickupStressCVar", "stressTimer");
+            string buff = Prop(ec, "PickupStressBuff", "buffChickenStressChicken");
+            if (z.Buffs.GetCustomVar(cv) > 0f) z.Buffs.SetCustomVar(cv, 0f, true, CVarOperation.set, true);
+            if (z.Buffs.HasBuff(buff)) z.Buffs.RemoveBuff(buff);
+        }
+        catch (Exception ex) { Dbg("calm chicken: " + ex.Message); }
+    }
+
+    static string Prop(EntityClass ec, string key, string fallback)
+    {
+        string v;
+        if (ec != null && ec.Properties != null && ec.Properties.Values.TryGetValue(key, out v) && !string.IsNullOrEmpty(v)) return v;
+        return fallback;
+    }
+
+    // Anti-dupe (1.17.4): a player's game hands over the pickup item the moment they grab, before the server hears of it.
+    // If Bait had just removed that creature (a put-down chicken swapped for a fresh copy, a look fix, a stale copy), the
+    // grab reaches the server for an entity that is gone, the game ignores it, and the player would keep the item while
+    // the thrall lives on. Those grabs queue the item to be taken back, the same way as a thrall summoned while carried.
+    static readonly Dictionary<int, KeyValuePair<float, string>> removedRecently = new Dictionary<int, KeyValuePair<float, string>>();
+
+    static void NoteRemoved(EntityAlive z)
+    {
+        try
+        {
+            if (z == null) return;
+            var ec = z.EntityClass;
+            if (ec == null || string.IsNullOrEmpty(ec.PickupItem)) return;
+            float now = Time.time;
+            if (removedRecently.Count > 64)
+            {
+                var old = new List<int>();
+                foreach (var kv in removedRecently) if (now - kv.Value.Key > 15f) old.Add(kv.Key);
+                foreach (var id in old) removedRecently.Remove(id);
+            }
+            removedRecently[z.entityId] = new KeyValuePair<float, string>(now, ec.PickupItem);
+        }
+        catch { }
+    }
+
+    public static void OnGrabGone(int entityId, int playerId)
+    {
+        try
+        {
+            KeyValuePair<float, string> r;
+            if (!removedRecently.TryGetValue(entityId, out r)) return;
+            removedRecently.Remove(entityId);
+            if (Time.time - r.Key > 15f) return;
+            grabItems.Add(new GrabItem { PlayerId = playerId, Item = r.Value, At = Time.time });
+            Log.Out("[Bait] took back a " + r.Value + " grabbed from a removed thrall copy #" + entityId + " (player #" + playerId + ")");
+        }
+        catch (Exception ex) { Dbg("grab gone: " + ex.Message); }
+    }
+
     // A thrall that gets picked up (a chicken can be grabbed) leaves the roster, so it is not respawned as a copy.
     public static void OnGrabbed(Entity e, int playerId)
     {
@@ -454,6 +545,7 @@ public static partial class Thralls
             var c = new Carried { RecId = rec.Id, PlayerId = playerId, ClassName = rec.ClassName, WasTether = rec.Tether, Radius = rec.TR, MaxId = maxId, At = Time.time };
             carried.RemoveAll(x => x.RecId == rec.Id);
             carried.Add(c);
+            if (CalmChicken(rec.ClassName)) CalmCarry(W.GetEntity(playerId) as EntityPlayer, true);
             rec.Active = false; rec.Tether = false; ClearPost(rec); dirty = true;
             if (lt.OwnerEntityId >= 0) Notify(lt.OwnerEntityId, Label(rec) + " is in your inventory. Place it down to bring it back" + (c.WasTether ? " (tethered there)." : "."));
         }
