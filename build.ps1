@@ -41,8 +41,9 @@ $mods = @(
     @{ Dir = 'BiomeCough';         Name = 'AzraelBiomeCough';         Project = 'src/AzraelBiomeCough.csproj'; Exclude = @('*.ogg', '*.wav', '*.mp3') },
     # Private: built for your own server, never released (not in the release matrix; mod.json says private, so the website skips it)
     @{ Dir = 'PoiRegistry';        Name = 'AzraelPoiRegistry';        Project = 'src/AzraelPoiRegistry.csproj' },
-    @{ Dir = 'CraftableSigns';     Name = 'AzraelCraftableSigns' },
-    @{ Dir = 'StainedGlass';       Name = 'AzraelStainedGlass' },
+    @{ Dir = 'Craftables';         Name = 'AzraelCraftables' },
+    # CraftableSigns/ and StainedGlass/ are deprecated (merged into Craftables) and not built: installing them next to
+    # AzraelCraftables would define the same blocks twice. Their folders stay in the repo for now.
     @{ Dir = 'NoDingSound';        Name = 'AzraelNoDingSound' },
     # ZZ_ prefix: must load after the "Project Z 3.4.2" folder it patches
     @{ Dir = 'StressDysenteryFix'; Name = 'ZZ_AzraelStressDysenteryFix' },

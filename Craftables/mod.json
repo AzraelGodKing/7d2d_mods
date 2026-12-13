@@ -1,0 +1,16 @@
+{
+  "slug": "craftables",
+  "name": "Azrael Craftables",
+  "game": "7-days-to-die",
+  "description": "Makes blocks the game never lets you craft craftable: picture signs (canvas and decal, wood and iron, every size, 10x HP) and stained glass panels (forge, hammer upgrade to bulletproof stained glass). Replaces Craftable Canvas Signs and Craftable Stained Glass. Server-side: players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "craftables-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

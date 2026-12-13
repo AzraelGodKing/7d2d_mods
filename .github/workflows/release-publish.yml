@@ -40,8 +40,7 @@ on:
           - gyro-safe
           - drone-loot-filter
           - slot-lock-fix
-          - craftable-signs
-          - stained-glass
+          - craftables
           - no-ding-sound
           - stress-dysentery-fix
           - backpack-plus

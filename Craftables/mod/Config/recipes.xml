@@ -1,0 +1,18 @@
+<configs>
+	<!--
+		Azrael Craftables: on/off switches (recipes).
+
+		Each line below turns one craftable on. To turn one OFF, delete its line or put it inside a
+		comment, in BOTH Config/blocks.xml and Config/recipes.xml, then restart the server.
+		The craftable's own files are in Config/Craftables/<Name>/ (edit costs and HP there).
+
+		Do not run this next to the old AzraelCraftableSigns / AzraelStainedGlass mods: they
+		define the same blocks and recipes.
+	-->
+
+	<!-- Picture signs: canvas and decal signs, wood and iron, every size, 10x HP -->
+	<include filename="Craftables/Signs/recipes.xml" />
+
+	<!-- Stained glass: forge recipe, hammer upgrade to bulletproof stained glass -->
+	<include filename="Craftables/StainedGlass/recipes.xml" />
+</configs>
