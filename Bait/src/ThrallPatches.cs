@@ -557,6 +557,21 @@ public static class ThrallGrabPatch
     }
 }
 
+// 1.17.4 anti-dupe: a grab that reaches the server after Bait removed that creature (see Thralls.OnGrabGone).
+[HarmonyPatch(typeof(NetPackageEntityCollect), nameof(NetPackageEntityCollect.ProcessPackage))]
+public static class ThrallGrabGoneGuard
+{
+    static void Prefix(NetPackageEntityCollect __instance, World _world, int ___entityId, int ___playerId)
+    {
+        try
+        {
+            if (_world == null || !Thralls.IsServer || _world.GetEntity(___entityId) != null || !__instance.ValidEntityIdForSender(___playerId)) return;
+            Thralls.OnGrabGone(___entityId, ___playerId);
+        }
+        catch { }
+    }
+}
+
 // Thralls never dig through or hit blocks: the move helper starts "digging" when a path is blocked and breaking is allowed.
 [HarmonyPatch(typeof(EntityMoveHelper), "DigStart")]
 public static class ThrallNoDigPatch

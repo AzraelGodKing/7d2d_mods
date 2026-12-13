@@ -697,6 +697,7 @@ public static partial class Thralls
     // ------------------------------------------------------------------ world helpers
     static void RemoveFromWorld(EntityAlive z)
     {
+        NoteRemoved(z);   // 1.17.4: a grab that lands on it after this hands the item back (ThrallGrabGoneGuard)
         try { var w = W; if (w != null) w.RemoveEntity(z.entityId, EnumRemoveEntityReason.Despawned); }
         catch (Exception e) { Log.Warning("[Bait] despawn failed: " + e.Message); }
     }
