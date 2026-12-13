@@ -62,7 +62,6 @@ public partial class BaitHud : MonoBehaviour
                 else if (helloTries >= 3 && Time.time > nextHello) BaitData.HelloGaveUp = true;   // stop asking: a server without Bait would show every ask as a chat line
             }
 
-            // old fed tags
             if (BaitData.Feeds.Count > 0)
             {
                 List<int> gone = null;
