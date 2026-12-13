@@ -1,0 +1,16 @@
+{
+  "slug": "boss-aura-calm",
+  "name": "Boss Aura Calm (PROJECT Z)",
+  "game": "7-days-to-die",
+  "description": "For PROJECT Z 3.4 and 3.5: removes the wavy, blur, grey and dark screen effects near bosses and plays the boss warning sound once instead of over and over. Server-side: players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "boss-aura-calm-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

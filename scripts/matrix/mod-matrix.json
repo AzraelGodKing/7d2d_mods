@@ -119,6 +119,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "boss-aura-calm",
+    "modDir": "BossAuraCalm",
+    "zipName": "ZZ_AzraelBossAuraCalm",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "backpack-plus",
     "modDir": "BackpackPlus",
     "zipName": "ZZ_AzraelBackpackPlus",

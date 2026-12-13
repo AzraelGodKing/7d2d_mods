@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="ZZ_AzraelBossAuraCalm" />
+	<DisplayName value="Boss Aura Calm (PROJECT Z)" />
+	<Description value="For PROJECT Z 3.4 and 3.5: removes the wavy, blur, grey and dark screen effects that bosses put on you when you get near them, and plays the boss warning sound once when you get close instead of over and over. Boss damage, fear and every other boss effect are unchanged. Must load after Project Z, so keep the ZZ_ folder name. Server-side: players install nothing." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>
