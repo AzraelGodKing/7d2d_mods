@@ -14,6 +14,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.4** (b6), and each o
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
+| [Boss Aura Calm](#boss-aura-calm) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
@@ -179,6 +180,24 @@ and they share the business glass upgrade, so hitting one with a hammer turns it
 - 1.0.0: first version.
 
 ---
+## Boss Aura Calm
+
+**Server only (XML), for PROJECT Z 3.4.x and 3.5; players install nothing.** Without PROJECT Z it does nothing.
+
+Every PROJECT Z boss and mini-boss puts an aura buff on each player within 50 m, once a second.
+The aura warps the screen (the wavy "Trippy" effect) and plays a loud warning sound, and in
+multiplayer the aura can drop and come back while you stand near the boss, so the sound repeats.
+The Shocker's phase attack also warps and blurs the screen hard for 16 seconds.
+
+- Removes the Trippy and Blur screen effects from every boss aura and from the Shocker's phase attack. The grey and dark tints, the heat, cold and smoke overlays, and the radiation overlay stay.
+- The warning sound plays once when you first get within 50 m of a boss, then stays quiet until you have been out of range of every boss for 30 seconds (hidden buff `buffAzraelBossSoundQuiet`).
+- Boss damage, fear, radiation and every other boss effect are unchanged.
+- Finds the auras by their `name_key` (`BuffSmallBossAOEName`, `BuffMiniBossAOEName`, `BuffBossAOEName`), so new bosses such as 3.5's Broodmother and Warden are covered too.
+- **Keep the folder name `ZZ_AzraelBossAuraCalm`.** It has to load after `Project Z 3.4.2` / `ProjectZ`.
+
+**Changelog**
+- 1.0.0: first version.
+
 ## Backpack Plus
 
 **Server only (XML); players install nothing.** Works with or without PROJECT Z 3.4.2.
