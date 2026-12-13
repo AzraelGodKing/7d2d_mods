@@ -47,6 +47,8 @@ $mods = @(
     @{ Dir = 'NoDingSound';        Name = 'AzraelNoDingSound' },
     # ZZ_ prefix: must load after the "Project Z 3.4.2" folder it patches
     @{ Dir = 'StressDysenteryFix'; Name = 'ZZ_AzraelStressDysenteryFix' },
+    # ZZ_ prefix: must load after the "Project Z 3.4.2" / "ProjectZ" folder it patches
+    @{ Dir = 'BossAuraCalm';       Name = 'ZZ_AzraelBossAuraCalm' },
     # ZZ_ prefix: loads after "Project Z 3.4.2" so its bag size and backpack window win (works without PROJECT Z too)
     @{ Dir = 'BackpackPlus';       Name = 'ZZ_AzraelBackpackPlus' },
     # ZZ_ prefix: loads after "Project Z 3.4.2" so its knuckles/driver values win (works without PROJECT Z too)

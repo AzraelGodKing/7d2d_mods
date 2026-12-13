@@ -1,0 +1,42 @@
+<configs>
+	<!--
+		PROJECT Z (Z_Bosses module, 3.4.x and 3.5) gives every boss and mini-boss a "<Boss>Self" buff
+		that adds a "<Boss>AOE" buff to every player within 50 m once a second. The AOE buffs are
+		the ones whose name_key is BuffSmallBossAOEName, BuffMiniBossAOEName or BuffBossAOEName.
+		Matching on name_key instead of buff names also covers bosses added later (3.5 added the
+		Broodmother and the Warden). Without PROJECT Z every xpath matches nothing (harmless).
+		The folder must load after "Project Z 3.4.2" / "ProjectZ", hence the ZZ_ prefix.
+	-->
+
+	<!--
+		1. Screen distortion. The AOE buffs run ModifyScreenEffect "Trippy" (the wavy warp) every
+		update, and the Shocker's phase attack (BuffBossShockerPhase, 30 m) ramps Trippy up to 2 and
+		Blur up to 4 for 16 seconds. Remove both effects; the grey and dark tints, the Hot/Cold/Smoke
+		overlays and the radiation overlay stay.
+	-->
+	<remove xpath="/buffs/buff[contains(@name_key,'BossAOEName')]//triggered_effect[@action='ModifyScreenEffect'][@effect_name='Trippy' or @effect_name='Blur']" />
+	<remove xpath="/buffs/buff[@name='BuffBossShockerPhase']//triggered_effect[@action='ModifyScreenEffect'][@effect_name='Trippy' or @effect_name='Blur']" />
+
+	<!--
+		2. Sound spam. Each AOE buff plays a loud twitch_* sound in onSelfBuffStart. The buff ends
+		itself when its $Buff<Boss>Duration counter reaches 3 without a refresh, so in multiplayer
+		(server and client both counting) it can drop and come back while you stay near the boss,
+		and every comeback plays the sound again. Several bosses close together stack this too.
+		Fix: buffAzraelBossSoundQuiet. The sound only plays while you don't have it, and every AOE
+		buff gives it to you on start and on every update. So you hear the sound once when you first
+		get within 50 m of a boss, then not again until you have been out of range for 30 seconds.
+	-->
+	<append xpath="/buffs">
+		<buff name="buffAzraelBossSoundQuiet" hidden="true">
+			<stack_type value="replace" />
+			<duration value="30" />
+		</buff>
+	</append>
+	<append xpath="/buffs/buff[contains(@name_key,'BossAOEName')]//triggered_effect[@action='PlaySound'][@trigger='onSelfBuffStart']">
+		<requirement name="!HasBuff" buff="buffAzraelBossSoundQuiet" />
+	</append>
+	<append xpath="/buffs/buff[contains(@name_key,'BossAOEName')]/effect_group[triggered_effect[@action='PlaySound'][@trigger='onSelfBuffStart']]">
+		<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffAzraelBossSoundQuiet" />
+		<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffAzraelBossSoundQuiet" />
+	</append>
+</configs>

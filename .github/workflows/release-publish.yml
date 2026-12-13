@@ -43,6 +43,7 @@ on:
           - craftables
           - no-ding-sound
           - stress-dysentery-fix
+          - boss-aura-calm
           - backpack-plus
           - knuckles-driver-tweaks
           - storage-backpack
