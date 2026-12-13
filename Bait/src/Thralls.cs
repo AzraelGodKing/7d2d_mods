@@ -602,6 +602,7 @@ public static partial class Thralls
                                            Perks = rec.Perks ?? "", Guard = rec.Tether && (rec.Guard || rec.Patrol), GX = rec.TX, GY = rec.TY, GZ = rec.TZ, GR = rec.TR };
         liveByRecord[rec.Id] = z.entityId;
         RememberLook(z, rec);
+        CalmLiveChicken(z, rec.ClassName);   // 1.17.4: a tamed chicken holds no carry stress
         if (rec.Level < 1 && z is EntityZombie) { rec.Level = 1; dirty = true; }   // a zombie thrall is never level 0 (older ones are brought up to 1 here)
         if (IsAnimalClass(rec.ClassName)) KeepUpWithDay(rec);
         if (rec.Level > 0) levels[z.entityId] = rec.Level; else levels.Remove(z.entityId);
@@ -744,6 +745,7 @@ public static partial class Thralls
             if (cr != null)
             {
                 carried.Remove(cr);
+                CalmCarry(W.GetEntity(cr.PlayerId) as EntityPlayer, false);
                 var ci = EntityClass.list[EntityClass.FromString(rec.ClassName)];
                 if (!string.IsNullOrEmpty(ci.PickupItem)) grabItems.Add(new GrabItem { PlayerId = cr.PlayerId, Item = ci.PickupItem, At = Time.time });
             }

@@ -34,6 +34,11 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.17.4
+
+- **Tamed chickens don't stress.** Carrying one of your tamed chickens no longer fills the vanilla chicken stress meter, so none of the full-stress events can happen (the chicken drops, turns hostile, a zombie horde or murder chickens spawn, nearby zombies enrage). When you put it down it is calm: no distressed clucking every few seconds and no map marker. Wild chickens stress as usual. `ThrallChickensCalm=false` turns it off.
+- How: the stress is worked out on the carrying player's game, so the server flags the carrier while they hold a tamed chicken and Bait's `Config/buffs.xml` keeps the vanilla stress timer at 0 for them. Players get that XML from the server, so it stays server only. The put-down chicken is swapped for a fresh copy of the thrall (same name, level and look), which clears the distressed state the player's game puts on it.
+
 ## New in 1.17.3
 
 - **Level-up toasts keep up.** The game shows toasts one at a time, a few seconds each. Bait used to send one toast per level, so a strong thrall on a kill streak queued dozens and the toast said "reached level 157" while it was already level 266. Level-ups now wait `LevelToastSeconds` (4) and go out as one toast per player with the current level, for example "Baloo reached level 266 (+3)." or "Level ups: Baloo 91, Bear 197.". The perk slot hint still shows when a slot opened.

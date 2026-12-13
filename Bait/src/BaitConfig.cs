@@ -73,6 +73,7 @@ public static class BaitConfig
     public static float TransferRange = 20f;    // both players have to be this close to each other to offer and to accept
     public static int TransferOfferSeconds = 60; // how long an offer waits for /thrall accept
     public static bool ThrallsStripAuras = true;   // thralls lose aura buffs that put effects on everything near them (PROJECT Z elite radiation, boss auras)
+    public static bool ThrallChickensCalm = true;   // 1.17.4: carrying a tamed chicken never builds chicken stress (no freak-out events), and it is put down calm
     public static bool ThrallsKeepLook = true;   // 1.17.1: thralls respawn in the outfit colour they were tamed in (false: a new random colour each spawn, like before)
     public static bool ThrallsSpareBlocks = true;   // true: thralls never damage blocks (swings, spit and other shots, explosions such as a Demolisher's)
     public static bool BleedCanKillThralls = false; // false: bleeding (and other blood loss) stops at 1 HP on a thrall; only a real hit can finish it

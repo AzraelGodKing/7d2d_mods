@@ -114,4 +114,23 @@
 			</effect_group>
 		</buff>
 	</append>
+	<!--
+		1.17.4 (ThrallChickensCalm): carrying one of your tamed chickens builds no chicken stress.
+		Vanilla works out carry stress on the player's own game (the stressTimer cvar) and shows it with buffChickenStress.
+		When the grabbed chicken is a thrall, the server sets azrCalmCarry=1 on the carrier; while it is set this keeps
+		stressTimer at 0, so none of the full-stress events (dropped chicken, angry chicken, zombie horde, murder chickens,
+		enraged zombies) can happen. The flag goes away as soon as the chicken leaves the player's hands, so wild chickens
+		stress as usual. The buff is checked 10 times a second (vanilla: once a second) so the meter never gets going.
+	-->
+	<append xpath="/buffs/buff[@name='buffChickenStress']">
+		<update_rate value="0.1"/>
+		<effect_group>
+			<requirement name="CVarCompare" cvar="azrCalmCarry" operation="GT" value="0"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="stressTimer" operation="set" value="0"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="%stressAmount" operation="set" value="0"/>
+		</effect_group>
+		<effect_group>
+			<triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="azrCalmCarry"/>
+		</effect_group>
+	</append>
 </configs>
