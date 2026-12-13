@@ -185,11 +185,11 @@ and they share the business glass upgrade, so hitting one with a hammer turns it
 **Server only (XML), for PROJECT Z 3.4.x and 3.5; players install nothing.** Without PROJECT Z it does nothing.
 
 Every PROJECT Z boss and mini-boss puts an aura buff on each player within 50 m, once a second.
-The aura warps the screen (the wavy "Trippy" effect) and plays a loud warning sound, and in
+The aura warps, greys and darkens the screen and plays a loud warning sound, and in
 multiplayer the aura can drop and come back while you stand near the boss, so the sound repeats.
 The Shocker's phase attack also warps and blurs the screen hard for 16 seconds.
 
-- Removes the Trippy and Blur screen effects from every boss aura and from the Shocker's phase attack. The grey and dark tints, the heat, cold and smoke overlays, and the radiation overlay stay.
+- Removes the Trippy (wavy), Blur, Greyscale and FadeToBlack screen effects from every boss aura, the Trippy and Blur from the Shocker's phase attack, and the darkening from Hot Harry's phase effect. The heat, cold and smoke overlays and the radiation overlay stay.
 - The warning sound plays once when you first get within 50 m of a boss, then stays quiet until you have been out of range of every boss for 30 seconds (hidden buff `buffAzraelBossSoundQuiet`).
 - Boss damage, fear, radiation and every other boss effect are unchanged.
 - Finds the auras by their `name_key` (`BuffSmallBossAOEName`, `BuffMiniBossAOEName`, `BuffBossAOEName`), so new bosses such as 3.5's Broodmother and Warden are covered too.
