@@ -11,10 +11,12 @@
 	<!--
 		1. Screen distortion. The AOE buffs run ModifyScreenEffect "Trippy" (the wavy warp) every
 		update, and the Shocker's phase attack (BuffBossShockerPhase, 30 m) ramps Trippy up to 2 and
-		Blur up to 4 for 16 seconds. Remove both effects; the grey and dark tints, the Hot/Cold/Smoke
-		overlays and the radiation overlay stay.
+		Blur up to 4 for 16 seconds. The auras also grey out (Greyscale) and darken (FadeToBlack) the
+		screen, and Hot Harry's phase screen effect (BuffHarryScreenEffect, 25 m) darkens it up to .8.
+		Remove all of these; the Hot/Cold/Smoke overlays and the radiation overlay stay.
 	-->
-	<remove xpath="/buffs/buff[contains(@name_key,'BossAOEName')]//triggered_effect[@action='ModifyScreenEffect'][@effect_name='Trippy' or @effect_name='Blur']" />
+	<remove xpath="/buffs/buff[contains(@name_key,'BossAOEName')]//triggered_effect[@action='ModifyScreenEffect'][@effect_name='Trippy' or @effect_name='Blur' or @effect_name='Greyscale' or @effect_name='FadeToBlack']" />
+	<remove xpath="/buffs/buff[@name='BuffHarryScreenEffect']//triggered_effect[@action='ModifyScreenEffect'][@effect_name='FadeToBlack']" />
 	<remove xpath="/buffs/buff[@name='BuffBossShockerPhase']//triggered_effect[@action='ModifyScreenEffect'][@effect_name='Trippy' or @effect_name='Blur']" />
 
 	<!--
