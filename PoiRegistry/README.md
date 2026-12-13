@@ -74,4 +74,4 @@ world, a claim in a POI, a claim next to one, two players (allied and not), and 
 
 ## Changelog
 
-- 1.2.1: `poi now` pushes at once even while the mod is waiting (up to 10 minutes) after a failed push.
+- 1.2.1: `poi now` pushes at once even while the mod is waiting (up to 10 minutes) after a failed push. `mod.json` version matched to 1.2.1 (was 1.0.0).
