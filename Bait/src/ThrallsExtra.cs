@@ -346,7 +346,7 @@ public static partial class Thralls
         bool has = p.Buffs.HasBuff("azraelPackPerk");
         if (lastPack.TryGetValue(p.entityId, out prev) && prev == slots && has == (slots > 0)) return;
         p.Buffs.SetCustomVar("$azraelPackSlots", slots);
-        if (slots > 0 && !has) p.Buffs.AddBuff("azraelPackPerk");
+        if (slots > 0 && !has) BuffCompat.Add(p.Buffs, "azraelPackPerk");
         else if (slots == 0 && has) p.Buffs.RemoveBuff("azraelPackPerk");
         if (lastPack.TryGetValue(p.entityId, out prev) && prev != slots)
             Notify(p.entityId, slots > 0 ? "Your pack animals carry for you: +" + slots + " bag slots." : "No pack animals with you, so the extra bag slots are gone.");
