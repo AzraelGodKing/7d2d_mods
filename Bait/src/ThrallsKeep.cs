@@ -85,6 +85,7 @@ public static partial class Thralls
                 if (p.Length >= 29) r.LastFed = PI(p[28]);   // from before 1.12.0: carry on from where the kill count was
                 if (p.Length >= 30 && p[29].Length > 0 && p[29] != r.OwnerKey) r.LentBy = p[29];
                 if (p.Length >= 33) { r.Stars = PI(p[30]); int dm, nm; r.DayMode = int.TryParse(p[31], out dm) ? dm : -1; r.NightMode = int.TryParse(p[32], out nm) ? nm : -1; }
+                if (p.Length >= 34 && p[33].Length > 0) r.Look = p[33];
                 into.Add(r);
             }
             catch (Exception e) { Log.Warning("[Bait] skipped a bad roster line in " + path + ": " + e.Message); }
