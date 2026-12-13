@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="ZZ_AzraelKnucklesDriverTweaks" />
+	<DisplayName value="Butcher Knuckles and Mining Driver" />
+	<Description value="Steel Knuckles chop up carcasses faster than a knife (75% butchering yield, messy but fast), and the Impact Driver becomes a mining tool on top of salvaging (75% ore yield, a bit weaker than a steel pickaxe, Miner 69'er and Mother Lode apply). Works with or without PROJECT Z; keep the ZZ_ folder name so it loads after it. Server-side: players install nothing." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>
