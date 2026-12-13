@@ -488,6 +488,45 @@ public static partial class Thralls
         return fallback;
     }
 
+    // Anti-dupe (1.17.4): a player's game hands over the pickup item the moment they grab, before the server hears of it.
+    // If Bait had just removed that creature (a put-down chicken swapped for a fresh copy, a look fix, a stale copy), the
+    // grab reaches the server for an entity that is gone, the game ignores it, and the player would keep the item while
+    // the thrall lives on. Those grabs queue the item to be taken back, the same way as a thrall summoned while carried.
+    static readonly Dictionary<int, KeyValuePair<float, string>> removedRecently = new Dictionary<int, KeyValuePair<float, string>>();
+
+    static void NoteRemoved(EntityAlive z)
+    {
+        try
+        {
+            if (z == null) return;
+            var ec = z.EntityClass;
+            if (ec == null || string.IsNullOrEmpty(ec.PickupItem)) return;
+            float now = Time.time;
+            if (removedRecently.Count > 64)
+            {
+                var old = new List<int>();
+                foreach (var kv in removedRecently) if (now - kv.Value.Key > 15f) old.Add(kv.Key);
+                foreach (var id in old) removedRecently.Remove(id);
+            }
+            removedRecently[z.entityId] = new KeyValuePair<float, string>(now, ec.PickupItem);
+        }
+        catch { }
+    }
+
+    public static void OnGrabGone(int entityId, int playerId)
+    {
+        try
+        {
+            KeyValuePair<float, string> r;
+            if (!removedRecently.TryGetValue(entityId, out r)) return;
+            removedRecently.Remove(entityId);
+            if (Time.time - r.Key > 15f) return;
+            grabItems.Add(new GrabItem { PlayerId = playerId, Item = r.Value, At = Time.time });
+            Log.Out("[Bait] took back a " + r.Value + " grabbed from a removed thrall copy #" + entityId + " (player #" + playerId + ")");
+        }
+        catch (Exception ex) { Dbg("grab gone: " + ex.Message); }
+    }
+
     // A thrall that gets picked up (a chicken can be grabbed) leaves the roster, so it is not respawned as a copy.
     public static void OnGrabbed(Entity e, int playerId)
     {

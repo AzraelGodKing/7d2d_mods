@@ -38,6 +38,7 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 - **Tamed chickens don't stress.** Carrying one of your tamed chickens no longer fills the vanilla chicken stress meter, so none of the full-stress events can happen (the chicken drops, turns hostile, a zombie horde or murder chickens spawn, nearby zombies enrage). When you put it down it is calm: no distressed clucking every few seconds and no map marker. Wild chickens stress as usual. `ThrallChickensCalm=false` turns it off.
 - How: the stress is worked out on the carrying player's game, so the server flags the carrier while they hold a tamed chicken and Bait's `Config/buffs.xml` keeps the vanilla stress timer at 0 for them. Players get that XML from the server, so it stays server only. The put-down chicken is swapped for a fresh copy of the thrall (same name, level and look), which clears the distressed state the player's game puts on it.
+- **No dupes from the swap.** A player's game gives the chicken item the moment they press grab, before the server hears of it. If they grab the put-down chicken in the split second before Bait swaps it, that grab reaches the server for a creature that is already gone, and they would keep an extra chicken. Bait now notices those grabs and takes the item back (logged as `[Bait] took back a wildChicken ...`). This also covers the outfit-colour swap from 1.17.1.
 
 ## New in 1.17.3
 
