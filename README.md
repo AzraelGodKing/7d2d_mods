@@ -928,9 +928,9 @@ Rules:
 | `RequirePower` | the pad only works while powered (`on`/`off`) | `on` |
 | `RepairsPerFrame` | blocks repaired per frame; lower it if a big repair hitches | `100` |
 | `LogRuns` | a server log line for every pad run (`on`/`off`) | `on` |
-| `LogFile` | the mod's own log file, `Mods/AzraelRepairPad/logs/RepairPad.log`: every pad run (who, which claims, what was repaired, used and missing), every chat message the pad sent, and warnings. Written even when `LogRuns` is off (`on`/`off`) | `on` |
-| `LogFileMaxKB` | size in KB at which the log file rotates (`RepairPad.log` becomes `RepairPad.1.log`, `.1` becomes `.2`, and so on) | `1024` |
-| `LogFileKeep` | how many rotated files to keep; `0` keeps none | `5` |
+| `LogFile` | the mod's own log files in `Mods/AzraelRepairPad/logs` (`on`/`off`), written even when `LogRuns` is off. `repairs.log`: every run that repaired something (who, which claims, what was repaired, used and missing). `problems.log`: every run that repaired nothing and why, refused steps (no power, outside a claim, recharging), warnings and errors | `on` |
+| `LogFileMaxKB` | size in KB at which a log file rotates (`repairs.log` becomes `repairs.1.log`, `.1` becomes `.2`, and so on); each file rotates on its own | `1024` |
+| `LogFileKeep` | how many rotated files to keep per log; `0` keeps none | `5` |
 
 | Server console | What it does |
 |---|---|
@@ -943,7 +943,7 @@ vanilla), scans the claim one chunk layer per frame, and charges materials with 
 game's own land claim repair (each block's repair items scaled by how damaged it is).
 
 **Changelog**
-- 1.1.1: fixed "Nothing in this claim needs repairing" when a base has two land claim blocks on top of each other or overlapping. The pad used only the nearest claim block, so damage in the part only the other claim covers was missed. It now repairs every overlapping claim (yours or an ally's) and takes supplies from chests in any of them. When nothing is repaired it also says if damaged blocks have no repair cost or part of the claim isn't loaded, and the server log line lists the claims it scanned. New rotating log file `logs/RepairPad.log` in the mod folder (`LogFile`, `LogFileMaxKB`, `LogFileKeep`).
+- 1.1.1: fixed "Nothing in this claim needs repairing" when a base has two land claim blocks on top of each other or overlapping. The pad used only the nearest claim block, so damage in the part only the other claim covers was missed. It now repairs every overlapping claim (yours or an ally's) and takes supplies from chests in any of them. When nothing is repaired it also says if damaged blocks have no repair cost or part of the claim isn't loaded, and the server log line lists the claims it scanned. New rotating log files in the mod's `logs` folder: `repairs.log` for runs that repaired something, `problems.log` for runs that didn't, refused steps, warnings and errors (`LogFile`, `LogFileMaxKB`, `LogFileKeep`). Much more error logging: unloaded chunks, broken supply chests, blocks with no repair cost or an unknown repair item, blocks that fail to repair, chests that give less than they counted, and players who leave mid-run.
 - 1.1.0: repair kits are now used as well. `CostMode=both` (new default) spends materials first, then kits on what is left. When supplies run short the chat message lists what is missing.
 - 1.0.0: first version.
 
