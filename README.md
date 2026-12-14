@@ -28,7 +28,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Storage Backpack](#storage-backpack) | Code (Harmony) + XML | Server only | 1.1.0 |
 | [Turret Claim Guard](#turret-claim-guard) | Code (Harmony) | Server only | 1.0.0 |
 | [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
-| [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.0 |
+| [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.1 |
 | [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.1 |
 
 Ideas not built yet are kept in [docs/ideas.md](docs/ideas.md).
@@ -911,6 +911,8 @@ is missing to finish (for example `Missing: 40 Concrete Mix, 12 Forged Iron, or 
 Rules:
 - The pad works only inside an active land claim owned by the player stepping on it or one of their allies.
   The area is the whole claim (your server's land claim size), full height.
+- Claims that overlap count as one base: two claim blocks stacked on top of each other, or placed so their
+  areas overlap, are all repaired, and Repair Supply Chests in any of them are used.
 - It fires once per step, then waits `CooldownSeconds` before it can run again.
 - A supply chest someone has open is skipped, so close them before stepping on the pad.
 - The scan and the repairs are spread over many frames, so even a big claim never stalls the server.
@@ -938,6 +940,7 @@ vanilla), scans the claim one chunk layer per frame, and charges materials with 
 game's own land claim repair (each block's repair items scaled by how damaged it is).
 
 **Changelog**
+- 1.1.1: fixed "Nothing in this claim needs repairing" when a base has two land claim blocks on top of each other or overlapping. The pad used only the nearest claim block, so damage in the part only the other claim covers was missed. It now repairs every overlapping claim (yours or an ally's) and takes supplies from chests in any of them. When nothing is repaired it also says if damaged blocks have no repair cost or part of the claim isn't loaded, and the server log line lists the claims it scanned.
 - 1.1.0: repair kits are now used as well. `CostMode=both` (new default) spends materials first, then kits on what is left. When supplies run short the chat message lists what is missing.
 - 1.0.0: first version.
 
