@@ -15,8 +15,10 @@ using UnityEngine;
 // - Stepping on it: the server already moves every player, so a postfix on EntityPlayer.OnUpdateEntity checks
 //   the block under each player's feet and fires once when they step onto a pad (not every frame they stand on it).
 // - The claim: the pad must sit inside an active land claim owned by the stepping player or one of their allies
-//   (same Self/Ally rules as World.GetLandClaimOwner). The area is the claim block +/- (LandClaimSize-1)/2 on X/Z,
-//   full height, the same square vanilla protects.
+//   (same Self/Ally rules as World.GetLandClaimOwner). Each claim's area is its claim block +/- (LandClaimSize-1)/2
+//   on X/Z, full height, the same square vanilla protects. Claims that overlap the pad's claim (two claim blocks
+//   stacked on top of each other, or placed side by side so their squares overlap) count as one base: the pad
+//   repairs all of them and takes supplies from chests in any of them.
 // - Scanning: one 4-block-high chunk layer per frame, so a whole claim never stalls the server.
 // - Cost: materials copy vanilla's own claim repair (TEFeatureAreaRepair.repairBlock): each block's
 //   RepairItems scaled by how damaged it is. Repair kits are a pool of hit points. "both" (default) runs a
@@ -241,44 +243,70 @@ public static class RepairPad
         }
 
         PersistentPlayerData ppd = GameManager.Instance.persistentPlayers?.GetPlayerDataFromEntityID(player.entityId);
-        if (ppd == null || !FindClaim(world, padPos, ppd, out Vector3i claimPos, out int half))
+        int half = 0;
+        List<Vector3i> claims = ppd == null ? null : FindClaims(world, padPos, ppd, out half);
+        if (claims == null || claims.Count == 0)
         {
             Tell(player, "The pad only works inside your land claim or an ally's.");
             return;
         }
 
         running.Add(padPos);
-        GameManager.Instance.StartCoroutine(Guard(padPos, Repair(world, player.entityId, padPos, claimPos, half)));
+        GameManager.Instance.StartCoroutine(Guard(padPos, Repair(world, player.entityId, padPos, claims, half)));
     }
 
-    // Finds the active land claim (owned by this player or an ally) whose area holds the pad. Nearest wins.
-    static bool FindClaim(World world, Vector3i padPos, PersistentPlayerData ppd, out Vector3i claimPos, out int half)
+    // The claims the pad works on: every active land claim (owned by this player or an ally) whose area holds the
+    // pad, plus every such claim that overlaps one of those, and so on. Two claim blocks stacked on top of each
+    // other, or side by side with overlapping squares, are one base. Before 1.1.1 only the nearest claim block was
+    // used, so damage in the part of the base that only the other claim covers was "nothing to repair".
+    static List<Vector3i> FindClaims(World world, Vector3i padPos, PersistentPlayerData ppd, out int half)
     {
-        claimPos = Vector3i.zero;
         half = Math.Max(0, (GameStats.GetInt(EnumGameStats.LandClaimSize) - 1) / 2);
         var map = GameManager.Instance.persistentPlayers?.m_lpBlockMap;
-        if (map == null) return false;
-        bool found = false;
-        int best = int.MaxValue;
+        var result = new List<Vector3i>();
+        if (map == null) return result;
+
+        var candidates = new List<Vector3i>();
         foreach (var kv in map)
         {
             Vector3i lcb = kv.Key;
             PersistentPlayerData owner = kv.Value;
-            int dx = Math.Abs(lcb.x - padPos.x), dz = Math.Abs(lcb.z - padPos.z);
-            if (dx > half || dz > half || owner == null) continue;
+            if (owner == null) continue;
             if (owner != ppd && !owner.IsAlly(ppd)) continue;
             if (!world.IsLandProtectionValidForPlayer(owner)) continue;
             TEFeatureLandClaim claim = world.GetTileEntity(lcb)?.GetSelfOrFeature<TEFeatureLandClaim>();
             if (claim == null || !claim.IsPrimary()) continue;
-            int d = dx * dx + dz * dz;
-            if (d < best)
+            candidates.Add(lcb);
+        }
+
+        // Start with the claims that hold the pad, then grow through overlapping claims.
+        var queue = new Queue<Vector3i>();
+        foreach (Vector3i c in candidates)
+        {
+            if (Math.Abs(c.x - padPos.x) > half || Math.Abs(c.z - padPos.z) > half) continue;
+            result.Add(c);
+            queue.Enqueue(c);
+        }
+        while (queue.Count > 0)
+        {
+            Vector3i cur = queue.Dequeue();
+            foreach (Vector3i c in candidates)
             {
-                best = d;
-                claimPos = lcb;
-                found = true;
+                if (result.Contains(c)) continue;
+                // Two squares of the same size overlap when their centres are at most 2*half apart on both axes.
+                if (Math.Abs(c.x - cur.x) > 2 * half || Math.Abs(c.z - cur.z) > 2 * half) continue;
+                result.Add(c);
+                queue.Enqueue(c);
             }
         }
-        return found;
+        return result;
+    }
+
+    static bool InAnyClaim(List<Vector3i> claims, int half, int x, int z)
+    {
+        foreach (Vector3i c in claims)
+            if (Math.Abs(c.x - x) <= half && Math.Abs(c.z - z) <= half) return true;
+        return false;
     }
 
     // Runs a repair and always clears the "running" flag, even if something throws.
@@ -314,53 +342,78 @@ public static class RepairPad
         public bool Changed;
     }
 
-    static IEnumerator Repair(World world, int playerId, Vector3i padPos, Vector3i claimPos, int half)
+    static IEnumerator Repair(World world, int playerId, Vector3i padPos, List<Vector3i> claims, int half)
     {
-        int minX = claimPos.x - half, maxX = claimPos.x + half;
-        int minZ = claimPos.z - half, maxZ = claimPos.z + half;
         int chestT = ChestType;
+        string where = claims.Count == 1 ? "this claim" : $"these {claims.Count} land claims";
 
         var damaged = new List<Damaged>();
         var chests = new List<Vector3i>();
+        int cantRepair = 0, skippedChunks = 0;
 
-        // 1. Scan the claim, one chunk layer per frame.
-        for (int cx = World.toChunkXZ(minX); cx <= World.toChunkXZ(maxX); cx++)
+        // Every chunk any of the claims touches, each scanned once even where claims overlap.
+        var chunkKeys = new List<(int cx, int cz)>();
+        var seenChunks = new HashSet<long>();
+        foreach (Vector3i c in claims)
         {
-            for (int cz = World.toChunkXZ(minZ); cz <= World.toChunkXZ(maxZ); cz++)
+            for (int cx = World.toChunkXZ(c.x - half); cx <= World.toChunkXZ(c.x + half); cx++)
+                for (int cz = World.toChunkXZ(c.z - half); cz <= World.toChunkXZ(c.z + half); cz++)
+                    if (seenChunks.Add(((long)cx << 32) ^ (uint)cz)) chunkKeys.Add((cx, cz));
+        }
+
+        // 1. Scan the claims, one chunk layer per frame.
+        foreach (var (cx, cz) in chunkKeys)
+        {
+            if (!(world.GetChunkSync(cx, cz) is Chunk chunk))
             {
-                if (!(world.GetChunkSync(cx, cz) is Chunk chunk)) continue;
-                Vector3i origin = chunk.worldPosIMin;
-                ChunkBlockLayer.LoopBlocksDelegate visit = (x, y, z, bv) =>
+                skippedChunks++;
+                continue;
+            }
+            Vector3i origin = chunk.worldPosIMin;
+            ChunkBlockLayer.LoopBlocksDelegate visit = (x, y, z, bv) =>
+            {
+                int wx = origin.x + x, wz = origin.z + z;
+                if (!InAnyClaim(claims, half, wx, wz)) return;
+                if (bv.type == chestT) chests.Add(new Vector3i(wx, origin.y + y, wz));
+                if (bv.damage <= 0 || bv.isair) return;
+                Block block = bv.Block;
+                if (block == null || block.MaxDamage <= 0) return;
+                if (block.RepairItems == null && block.RepairItemsMeshDamage == null)
                 {
-                    int wx = origin.x + x, wz = origin.z + z;
-                    if (wx < minX || wx > maxX || wz < minZ || wz > maxZ) return;
-                    if (bv.type == chestT) chests.Add(new Vector3i(wx, origin.y + y, wz));
-                    if (bv.damage <= 0 || bv.isair) return;
-                    Block block = bv.Block;
-                    if (block == null || block.MaxDamage <= 0) return;
-                    if (block.RepairItems == null && block.RepairItemsMeshDamage == null) return; // a hammer can't fix it either
-                    damaged.Add(new Damaged
-                    {
-                        Pos = new Vector3i(wx, origin.y + y, wz),
-                        Type = bv.type,
-                        Fraction = (float)bv.damage / block.MaxDamage
-                    });
-                };
-                ChunkBlockLayer[] layers = chunk.m_BlockLayers;
-                for (int i = 0; i < layers.Length; i++)
-                {
-                    if (layers[i] == null) continue;
-                    layers[i].LoopOverAllBlocks(chunk, i << 2, visit);
-                    yield return null;
+                    cantRepair++; // a hammer can't fix it either
+                    return;
                 }
+                damaged.Add(new Damaged
+                {
+                    Pos = new Vector3i(wx, origin.y + y, wz),
+                    Type = bv.type,
+                    Fraction = (float)bv.damage / block.MaxDamage
+                });
+            };
+            ChunkBlockLayer[] layers = chunk.m_BlockLayers;
+            for (int i = 0; i < layers.Length; i++)
+            {
+                if (layers[i] == null) continue;
+                layers[i].LoopOverAllBlocks(chunk, i << 2, visit);
+                yield return null;
             }
         }
 
         EntityPlayer player = world.GetEntity(playerId) as EntityPlayer;
 
+        if (RpConfig.LogRuns)
+            Log.Out($"{AzraelRepairPad.Tag} Pad {padPos} scanned {claims.Count} claim(s) [{string.Join(" ", claims)}], " +
+                    $"{chunkKeys.Count - skippedChunks}/{chunkKeys.Count} chunks loaded: {damaged.Count} damaged, " +
+                    $"{cantRepair} damaged with no repair cost, {chests.Count} supply chest(s).");
+
         if (damaged.Count == 0)
         {
-            Tell(player, "Nothing in this claim needs repairing.");
+            string msg = $"Nothing in {where} needs repairing.";
+            if (cantRepair > 0)
+                msg += $" {cantRepair} damaged block{(cantRepair == 1 ? " has" : "s have")} no repair cost, so neither the pad nor a hammer can fix {(cantRepair == 1 ? "it" : "them")}.";
+            if (skippedChunks > 0)
+                msg += $" {skippedChunks} part{(skippedChunks == 1 ? "" : "s")} of the claim {(skippedChunks == 1 ? "was" : "were")} not loaded; walk closer and try again.";
+            Tell(player, msg);
             yield break;
         }
 
@@ -382,7 +435,7 @@ public static class RepairPad
         if (supplies.Count == 0)
         {
             Tell(player, chests.Count == 0
-                ? $"{damaged.Count} blocks need repair, but there is no Repair Supply Chest in this claim."
+                ? $"{damaged.Count} blocks need repair, but there is no Repair Supply Chest in {where}."
                 : $"{damaged.Count} blocks need repair, but every Repair Supply Chest is open. Close them and step on the pad again.");
             yield break;
         }
@@ -527,7 +580,7 @@ public static class RepairPad
         Tell(player, sb.ToString());
 
         if (RpConfig.LogRuns)
-            Log.Out($"{AzraelRepairPad.Tag} Pad {padPos} (claim {claimPos}) for {player?.EntityName ?? playerId.ToString()}: " +
+            Log.Out($"{AzraelRepairPad.Tag} Pad {padPos} ({claims.Count} claim(s)) for {player?.EntityName ?? playerId.ToString()}: " +
                     $"{repaired} repaired, {partial} partly, {left} left, {hpRestored} HP, " +
                     $"items {string.Join(", ", used.Select(kv => kv.Key + " x" + kv.Value))}, {kitsUsed} kits, " +
                     $"{supplies.Count} chest(s), {openChests} open.");

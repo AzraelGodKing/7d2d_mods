@@ -1,7 +1,8 @@
 # Repair Pad. The server reads this at startup and when you run:  rpad reload
 # Players do not install this mod.
 
-# How repairs are paid for, taken only from Repair Supply Chests inside the same land claim.
+# How repairs are paid for, taken only from Repair Supply Chests inside the same land claim
+# (or any land claim of yours or an ally's that overlaps it).
 #   both      = materials first, then repair kits for whatever the materials couldn't pay for
 #   materials = only materials: each block costs what a repair hammer would (concrete mix for concrete, forged iron for steel...)
 #   kits      = only repair kits; each kit restores HpPerKit hit points, spread over as many blocks as it covers
