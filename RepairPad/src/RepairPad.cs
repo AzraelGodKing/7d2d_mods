@@ -37,9 +37,9 @@ public class AzraelRepairPad : IModApi
         {
             if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
             try { harmony.CreateClassProcessor(t).Patch(); }
-            catch (Exception e) { Log.Error(Tag + " BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+            catch (Exception e) { RpLog.Error("BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
         }
-        Log.Out(Tag + " Loaded. " + RpConfig.Describe() + " Players do not install this mod.");
+        RpLog.Out("Loaded. " + RpConfig.Describe() + " Players do not install this mod.");
     }
 }
 
@@ -55,6 +55,9 @@ public static class RpConfig
     public static bool RequirePower = true;
     public static int RepairsPerFrame = 100;
     public static bool LogRuns = true;
+    public static bool LogFile = true;
+    public static int LogFileMaxKB = 1024;
+    public static int LogFileKeep = 5;
 
     static string SettingsPath => Path.Combine(ModPath, "settings.txt");
 
@@ -67,11 +70,15 @@ public static class RpConfig
         RequirePower = true;
         RepairsPerFrame = 100;
         LogRuns = true;
+        LogFile = true;
+        LogFileMaxKB = 1024;
+        LogFileKeep = 5;
+        RpLog.Reset();
         try
         {
             if (!File.Exists(SettingsPath))
             {
-                Log.Warning(AzraelRepairPad.Tag + " settings.txt not found, using defaults.");
+                RpLog.Warn("settings.txt not found, using defaults.");
                 return;
             }
             foreach (var raw in File.ReadAllLines(SettingsPath))
@@ -110,15 +117,24 @@ public static class RpConfig
                     case "logruns":
                         if (TryBool(lower, out bool lr)) LogRuns = lr; else Warn(key, value, "on or off");
                         break;
+                    case "logfile":
+                        if (TryBool(lower, out bool lf)) LogFile = lf; else Warn(key, value, "on or off");
+                        break;
+                    case "logfilemaxkb":
+                        if (int.TryParse(value, out int kb) && kb > 0) LogFileMaxKB = kb; else Warn(key, value, "a whole number of KB above 0");
+                        break;
+                    case "logfilekeep":
+                        if (int.TryParse(value, out int keep) && keep >= 0) LogFileKeep = keep; else Warn(key, value, "a whole number, 0 or more");
+                        break;
                     default:
-                        Log.Warning($"{AzraelRepairPad.Tag} Unknown setting '{line.Substring(0, eq).Trim()}'.");
+                        RpLog.Warn($"Unknown setting '{line.Substring(0, eq).Trim()}'.");
                         break;
                 }
             }
         }
         catch (Exception e)
         {
-            Log.Warning($"{AzraelRepairPad.Tag} Could not read settings.txt: {e.Message}");
+            RpLog.Warn($"Could not read settings.txt: {e.Message}");
         }
     }
 
@@ -129,7 +145,7 @@ public static class RpConfig
     }
 
     static void Warn(string key, string value, string expected) =>
-        Log.Warning($"{AzraelRepairPad.Tag} Ignoring {key}={value} (use {expected}).");
+        RpLog.Warn($"Ignoring {key}={value} (use {expected}).");
 
     public static string Describe()
     {
@@ -137,7 +153,72 @@ public static class RpConfig
         string cost = CostMode == RpCostMode.Kits ? "Cost: " + kits + "."
             : CostMode == RpCostMode.Materials ? "Cost: materials, same as a repair hammer."
             : "Cost: materials first (same as a repair hammer), then " + kits + " for the rest.";
-        return cost + $" Cooldown {CooldownSeconds:0.#}s. Power {(RequirePower ? "required" : "not required")}.";
+        string file = LogFile ? $" Log file {RpLog.FilePath} ({LogFileMaxKB} KB, {LogFileKeep} old kept)." : " Log file off.";
+        return cost + $" Cooldown {CooldownSeconds:0.#}s. Power {(RequirePower ? "required" : "not required")}." + file;
+    }
+}
+
+// Writes to the game log and to the mod's own log file, Mods/AzraelRepairPad/logs/RepairPad.log.
+// The file rotates by size: when it passes LogFileMaxKB it becomes RepairPad.1.log, the old .1 becomes .2 and so
+// on, and anything past LogFileKeep is deleted.
+public static class RpLog
+{
+    static readonly object gate = new object();
+    static bool broken;
+
+    // Called on (re)load so a fixed folder permission works again after "rpad reload".
+    public static void Reset() => broken = false;
+
+    public static string Dir => Path.Combine(RpConfig.ModPath, "logs");
+    public static string FilePath => Path.Combine(Dir, "RepairPad.log");
+
+    public static void Out(string msg) { Log.Out(AzraelRepairPad.Tag + " " + msg); File("INFO  " + msg); }
+    public static void Warn(string msg) { Log.Warning(AzraelRepairPad.Tag + " " + msg); File("WARN  " + msg); }
+    public static void Error(string msg) { Log.Error(AzraelRepairPad.Tag + " " + msg); File("ERROR " + msg); }
+
+    // A pad run: always in the file, in the game log only with LogRuns=on.
+    public static void Run(string msg)
+    {
+        if (RpConfig.LogRuns) Log.Out(AzraelRepairPad.Tag + " " + msg);
+        File("RUN   " + msg);
+    }
+
+    public static void File(string msg)
+    {
+        if (!RpConfig.LogFile || broken || string.IsNullOrEmpty(RpConfig.ModPath)) return;
+        lock (gate)
+        {
+            try
+            {
+                Directory.CreateDirectory(Dir);
+                var info = new FileInfo(FilePath);
+                if (info.Exists && info.Length >= (long)RpConfig.LogFileMaxKB * 1024) Rotate();
+                System.IO.File.AppendAllText(FilePath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {msg}{Environment.NewLine}");
+            }
+            catch (Exception e)
+            {
+                broken = true; // don't retry (and warn) on every line
+                Log.Warning($"{AzraelRepairPad.Tag} Can't write {FilePath}, log file off until restart: {e.Message}");
+            }
+        }
+    }
+
+    static string Old(int n) => Path.Combine(Dir, $"RepairPad.{n}.log");
+
+    static void Rotate()
+    {
+        int keep = RpConfig.LogFileKeep;
+        // Drop anything past the keep count (also cleans up after LogFileKeep was lowered).
+        for (int n = Math.Max(keep, 1); n < keep + 50; n++)
+            if (System.IO.File.Exists(Old(n))) System.IO.File.Delete(Old(n));
+        if (keep <= 0)
+        {
+            System.IO.File.Delete(FilePath);
+            return;
+        }
+        for (int n = keep - 1; n >= 1; n--)
+            if (System.IO.File.Exists(Old(n))) System.IO.File.Move(Old(n), Old(n + 1));
+        System.IO.File.Move(FilePath, Old(1));
     }
 }
 
@@ -180,7 +261,7 @@ public static class RepairPad
         Block b = Block.GetBlockByName(name);
         if (b == null)
         {
-            Log.Warning($"{AzraelRepairPad.Tag} Block {name} not found (XML missing?). The pad does nothing.");
+            RpLog.Warn($"Block {name} not found (XML missing?). The pad does nothing.");
             return -1;
         }
         return b.blockID;
@@ -251,6 +332,7 @@ public static class RepairPad
             return;
         }
 
+        RpLog.Run($"{player.EntityName} ({ppd.PrimaryId?.CombinedString ?? "?"}) stepped on pad {padPos}: {claims.Count} claim(s) [{string.Join(" ", claims)}].");
         running.Add(padPos);
         GameManager.Instance.StartCoroutine(Guard(padPos, Repair(world, player.entityId, padPos, claims, half)));
     }
@@ -318,7 +400,7 @@ public static class RepairPad
             try { more = inner.MoveNext(); }
             catch (Exception e)
             {
-                Log.Error($"{AzraelRepairPad.Tag} Repair at {padPos} failed: {e}");
+                RpLog.Error($"Repair at {padPos} failed: {e}");
                 more = false;
             }
             if (!more) break;
@@ -401,8 +483,7 @@ public static class RepairPad
 
         EntityPlayer player = world.GetEntity(playerId) as EntityPlayer;
 
-        if (RpConfig.LogRuns)
-            Log.Out($"{AzraelRepairPad.Tag} Pad {padPos} scanned {claims.Count} claim(s) [{string.Join(" ", claims)}], " +
+        RpLog.Run($"Pad {padPos} scanned {claims.Count} claim(s) [{string.Join(" ", claims)}], " +
                     $"{chunkKeys.Count - skippedChunks}/{chunkKeys.Count} chunks loaded: {damaged.Count} damaged, " +
                     $"{cantRepair} damaged with no repair cost, {chests.Count} supply chest(s).");
 
@@ -450,7 +531,7 @@ public static class RepairPad
             kit = ItemClass.GetItem(RpConfig.KitItem);
             if (kit == null || kit.IsEmpty() || kit.ItemClass == null)
             {
-                Log.Warning($"{AzraelRepairPad.Tag} KitItem '{RpConfig.KitItem}' is not an item. Check settings.txt.");
+                RpLog.Warn($"KitItem '{RpConfig.KitItem}' is not an item. Check settings.txt.");
                 if (!useMaterials)
                 {
                     Tell(player, "The pad is set up wrong (unknown repair kit item). Tell an admin.");
@@ -579,8 +660,7 @@ public static class RepairPad
         if (openChests > 0) sb.Append($" Skipped {openChests} open chest{(openChests == 1 ? "" : "s")}.");
         Tell(player, sb.ToString());
 
-        if (RpConfig.LogRuns)
-            Log.Out($"{AzraelRepairPad.Tag} Pad {padPos} ({claims.Count} claim(s)) for {player?.EntityName ?? playerId.ToString()}: " +
+        RpLog.Run($"Pad {padPos} ({claims.Count} claim(s)) for {player?.EntityName ?? playerId.ToString()}: " +
                     $"{repaired} repaired, {partial} partly, {left} left, {hpRestored} HP, " +
                     $"items {string.Join(", ", used.Select(kv => kv.Key + " x" + kv.Value))}, {kitsUsed} kits, " +
                     $"{supplies.Count} chest(s), {openChests} open.");
@@ -642,12 +722,13 @@ public static class RepairPad
     public static void Tell(EntityPlayer player, string msg)
     {
         if (player == null) return;
+        RpLog.File($"Told {player.EntityName}: {msg}");
         try
         {
             GameManager.Instance.ChatMessageServer(null, EChatType.Whisper, -1, "[60d080][Repair Pad][-] " + msg,
                 new List<int> { player.entityId }, EMessageSender.None);
         }
-        catch (Exception e) { Log.Warning($"{AzraelRepairPad.Tag} chat: {e.Message}"); }
+        catch (Exception e) { RpLog.Warn($"chat: {e.Message}"); }
     }
 }
 
@@ -667,7 +748,7 @@ public static class RpPlayerUpdatePatch
             }
             RepairPad.CheckPlayer(__instance);
         }
-        catch (Exception e) { Log.Warning($"{AzraelRepairPad.Tag} player check: {e.Message}"); }
+        catch (Exception e) { RpLog.Warn($"player check: {e.Message}"); }
     }
 }
 
