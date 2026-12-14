@@ -34,6 +34,12 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.18.0
+
+- **Thralls stay out of your way.** Followers no longer walk right up to you: each one goes to its own spot behind you, fanned out to the sides, so they don't crowd you or each other (`FollowBehind=false` goes back to walking straight to you).
+- **They step aside.** A thrall that isn't fighting moves out of the way when any player gets within 2.5 m of it (`GiveWayRadius`), or when it stands up to 6 m in front of a player who is walking or aiming its way (`GiveWayAhead`, within `GiveWayAngle` 30 degrees either side). It steps off to the side it is already on, so it clears doorways and hallways. Followers fall back in behind you, and daycare and patrol thralls go back to their circle or route afterwards. A thrall told to `/thrall stay` steps aside too and stays on its new spot. `GiveWay=false` turns it off.
+- The follow distance (`/thrall distance`) still works; the closest a follower waits is just outside the step-aside circle, so the two never fight each other.
+
 ## New in 1.17.4
 
 - **Tamed chickens don't stress.** Carrying one of your tamed chickens no longer fills the vanilla chicken stress meter, so none of the full-stress events can happen (the chicken drops, turns hostile, a zombie horde or murder chickens spawn, nearby zombies enrage). When you put it down it is calm: no distressed clucking every few seconds and no map marker. Wild chickens stress as usual. `ThrallChickensCalm=false` turns it off.
