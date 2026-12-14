@@ -640,6 +640,9 @@ public static partial class Thralls
         var scout = new EAIScout();
         scout.Init(z);
         ai.tasks.AddTask(5, scout);
+        var giveWay = new EAIGiveWay();   // 1.18.0: step aside for players (ThrallsGiveWay.cs)
+        giveWay.Init(z);
+        ai.tasks.AddTask(4, giveWay);
 
         var attack = ai.GetTasks<EAIApproachAndAttackTarget>();
         // any living thing: the target patch decides who it may go for (players only in PvP, thralls only in a duel)
