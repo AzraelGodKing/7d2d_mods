@@ -153,14 +153,19 @@ public static class RpConfig
         string cost = CostMode == RpCostMode.Kits ? "Cost: " + kits + "."
             : CostMode == RpCostMode.Materials ? "Cost: materials, same as a repair hammer."
             : "Cost: materials first (same as a repair hammer), then " + kits + " for the rest.";
-        string file = LogFile ? $" Log file {RpLog.FilePath} ({LogFileMaxKB} KB, {LogFileKeep} old kept)." : " Log file off.";
+        string file = LogFile ? $" Log files in {RpLog.Dir} (repairs.log, problems.log; rotate at {LogFileMaxKB} KB, {LogFileKeep} old kept)." : " Log files off.";
         return cost + $" Cooldown {CooldownSeconds:0.#}s. Power {(RequirePower ? "required" : "not required")}." + file;
     }
 }
 
-// Writes to the game log and to the mod's own log file, Mods/AzraelRepairPad/logs/RepairPad.log.
-// The file rotates by size: when it passes LogFileMaxKB it becomes RepairPad.1.log, the old .1 becomes .2 and so
-// on, and anything past LogFileKeep is deleted.
+// The mod's own log files, in Mods/AzraelRepairPad/logs:
+//   repairs.log  - pad runs that repaired something (fully or partly)
+//   problems.log - pad runs that repaired nothing (and why), refused steps (no power, outside a claim, ...),
+//                  warnings and errors, plus the settings at every load
+// Each file rotates by size on its own: past LogFileMaxKB, repairs.log becomes repairs.1.log, the old .1
+// becomes .2 and so on, and anything past LogFileKeep is deleted. Warnings and errors also go to the game log.
+public enum RpLogFile { Repairs, Problems }
+
 public static class RpLog
 {
     static readonly object gate = new object();
@@ -170,55 +175,80 @@ public static class RpLog
     public static void Reset() => broken = false;
 
     public static string Dir => Path.Combine(RpConfig.ModPath, "logs");
-    public static string FilePath => Path.Combine(Dir, "RepairPad.log");
+    static string Name(RpLogFile f) => f == RpLogFile.Repairs ? "repairs" : "problems";
+    public static string PathOf(RpLogFile f) => Path.Combine(Dir, Name(f) + ".log");
+    static string Old(RpLogFile f, int n) => Path.Combine(Dir, $"{Name(f)}.{n}.log");
 
-    public static void Out(string msg) { Log.Out(AzraelRepairPad.Tag + " " + msg); File("INFO  " + msg); }
-    public static void Warn(string msg) { Log.Warning(AzraelRepairPad.Tag + " " + msg); File("WARN  " + msg); }
-    public static void Error(string msg) { Log.Error(AzraelRepairPad.Tag + " " + msg); File("ERROR " + msg); }
+    public static void Out(string msg) { Log.Out(AzraelRepairPad.Tag + " " + msg); Write(RpLogFile.Problems, "INFO  " + msg); }
+    public static void Warn(string msg) { Log.Warning(AzraelRepairPad.Tag + " " + msg); Write(RpLogFile.Problems, "WARN  " + msg); }
+    public static void Error(string msg) { Log.Error(AzraelRepairPad.Tag + " " + msg); Write(RpLogFile.Problems, "ERROR " + msg); }
 
-    // A pad run: always in the file, in the game log only with LogRuns=on.
-    public static void Run(string msg)
-    {
-        if (RpConfig.LogRuns) Log.Out(AzraelRepairPad.Tag + " " + msg);
-        File("RUN   " + msg);
-    }
-
-    public static void File(string msg)
+    // Writes one entry (it may span several lines) with a timestamp.
+    public static void Write(RpLogFile f, string entry)
     {
         if (!RpConfig.LogFile || broken || string.IsNullOrEmpty(RpConfig.ModPath)) return;
         lock (gate)
         {
+            string path = PathOf(f);
             try
             {
                 Directory.CreateDirectory(Dir);
-                var info = new FileInfo(FilePath);
-                if (info.Exists && info.Length >= (long)RpConfig.LogFileMaxKB * 1024) Rotate();
-                System.IO.File.AppendAllText(FilePath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {msg}{Environment.NewLine}");
+                var info = new FileInfo(path);
+                if (info.Exists && info.Length >= (long)RpConfig.LogFileMaxKB * 1024) Rotate(f);
+                File.AppendAllText(path, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {entry}{Environment.NewLine}");
             }
             catch (Exception e)
             {
                 broken = true; // don't retry (and warn) on every line
-                Log.Warning($"{AzraelRepairPad.Tag} Can't write {FilePath}, log file off until restart: {e.Message}");
+                Log.Warning($"{AzraelRepairPad.Tag} Can't write {path}, log files off until restart or 'rpad reload': {e.Message}");
             }
         }
     }
 
-    static string Old(int n) => Path.Combine(Dir, $"RepairPad.{n}.log");
-
-    static void Rotate()
+    static void Rotate(RpLogFile f)
     {
         int keep = RpConfig.LogFileKeep;
         // Drop anything past the keep count (also cleans up after LogFileKeep was lowered).
         for (int n = Math.Max(keep, 1); n < keep + 50; n++)
-            if (System.IO.File.Exists(Old(n))) System.IO.File.Delete(Old(n));
+            if (File.Exists(Old(f, n))) File.Delete(Old(f, n));
         if (keep <= 0)
         {
-            System.IO.File.Delete(FilePath);
+            File.Delete(PathOf(f));
             return;
         }
         for (int n = keep - 1; n >= 1; n--)
-            if (System.IO.File.Exists(Old(n))) System.IO.File.Move(Old(n), Old(n + 1));
-        System.IO.File.Move(FilePath, Old(1));
+            if (File.Exists(Old(f, n))) File.Move(Old(f, n), Old(f, n + 1));
+        File.Move(PathOf(f), Old(f, 1));
+    }
+}
+
+// Everything one pad run did, written as one entry when it ends: to repairs.log if it repaired anything,
+// otherwise to problems.log. With LogRuns=on each line also goes to the game log as it happens.
+public sealed class RpRun
+{
+    readonly List<string> lines = new List<string>();
+    readonly string header;
+    public bool Done { get; private set; }
+
+    public RpRun(string header)
+    {
+        this.header = header;
+        if (RpConfig.LogRuns) Log.Out($"{AzraelRepairPad.Tag} {header}");
+    }
+
+    public void Add(string line)
+    {
+        lines.Add(line);
+        if (RpConfig.LogRuns) Log.Out($"{AzraelRepairPad.Tag}   {line}");
+    }
+
+    public void Finish(bool repairedSomething)
+    {
+        if (Done) return;
+        Done = true;
+        var sb = new StringBuilder((repairedSomething ? "REPAIR " : "FAILED ") + header);
+        foreach (string l in lines) sb.Append(Environment.NewLine).Append("    ").Append(l);
+        RpLog.Write(repairedSomething ? RpLogFile.Repairs : RpLogFile.Problems, sb.ToString());
     }
 }
 
@@ -301,7 +331,7 @@ public static class RepairPad
     {
         if (running.Contains(padPos))
         {
-            Tell(player, "This pad is already repairing.");
+            Refuse(player, padPos, "This pad is already repairing.");
             return;
         }
         if (lastRun.TryGetValue(padPos, out float last))
@@ -309,32 +339,52 @@ public static class RepairPad
             float wait = RpConfig.CooldownSeconds - (Time.time - last);
             if (wait > 0f)
             {
-                Tell(player, $"The pad is recharging, try again in {Mathf.CeilToInt(wait)}s.");
+                Refuse(player, padPos, $"The pad is recharging, try again in {Mathf.CeilToInt(wait)}s.");
                 return;
             }
         }
         if (RpConfig.RequirePower)
         {
-            var te = world.GetTileEntity(padPos) as TileEntityPowered;
-            if (te == null || !te.IsPowered)
+            TileEntity raw = world.GetTileEntity(padPos);
+            var te = raw as TileEntityPowered;
+            if (te == null)
             {
-                Tell(player, "The pad has no power.");
+                RpLog.Warn($"Pad {padPos} has no power tile entity (found {raw?.GetType().Name ?? "none"}); RequirePower can't be checked. Replace the pad, or set RequirePower=off.");
+                Refuse(player, padPos, "The pad has no power.");
+                return;
+            }
+            if (!te.IsPowered)
+            {
+                Refuse(player, padPos, "The pad has no power.");
                 return;
             }
         }
 
         PersistentPlayerData ppd = GameManager.Instance.persistentPlayers?.GetPlayerDataFromEntityID(player.entityId);
-        int half = 0;
-        List<Vector3i> claims = ppd == null ? null : FindClaims(world, padPos, ppd, out half);
-        if (claims == null || claims.Count == 0)
+        if (ppd == null)
         {
-            Tell(player, "The pad only works inside your land claim or an ally's.");
+            RpLog.Warn($"No persistent player data for {player.EntityName} (entity {player.entityId}); can't check their land claims.");
+            Refuse(player, padPos, "The pad only works inside your land claim or an ally's.");
+            return;
+        }
+        List<Vector3i> claims = FindClaims(world, padPos, ppd, out int half);
+        if (claims.Count == 0)
+        {
+            Refuse(player, padPos, "The pad only works inside your land claim or an ally's.");
             return;
         }
 
-        RpLog.Run($"{player.EntityName} ({ppd.PrimaryId?.CombinedString ?? "?"}) stepped on pad {padPos}: {claims.Count} claim(s) [{string.Join(" ", claims)}].");
+        var run = new RpRun($"Pad {padPos} | {player.EntityName} ({ppd.PrimaryId?.CombinedString ?? "?"}) | " +
+                            $"{claims.Count} claim(s) [{string.Join(" ", claims)}] | claim size {half * 2 + 1}");
         running.Add(padPos);
-        GameManager.Instance.StartCoroutine(Guard(padPos, Repair(world, player.entityId, padPos, claims, half)));
+        GameManager.Instance.StartCoroutine(Guard(padPos, run, Repair(world, player.entityId, padPos, claims, half, run)));
+    }
+
+    // A step on the pad that didn't start a repair: tell the player, and put it in problems.log.
+    static void Refuse(EntityPlayer player, Vector3i padPos, string msg)
+    {
+        RpLog.Write(RpLogFile.Problems, $"REFUSED Pad {padPos} | {player?.EntityName ?? "?"} | {msg}");
+        Tell(player, msg);
     }
 
     // The claims the pad works on: every active land claim (owned by this player or an ally) whose area holds the
@@ -392,7 +442,7 @@ public static class RepairPad
     }
 
     // Runs a repair and always clears the "running" flag, even if something throws.
-    static IEnumerator Guard(Vector3i padPos, IEnumerator inner)
+    static IEnumerator Guard(Vector3i padPos, RpRun run, IEnumerator inner)
     {
         while (true)
         {
@@ -400,11 +450,17 @@ public static class RepairPad
             try { more = inner.MoveNext(); }
             catch (Exception e)
             {
-                RpLog.Error($"Repair at {padPos} failed: {e}");
+                RpLog.Error($"Repair at pad {padPos} crashed: {e}");
+                run.Add("ERROR the repair stopped with an exception (details in the ERROR entry): " + e.Message);
                 more = false;
             }
             if (!more) break;
             yield return inner.Current;
+        }
+        if (!run.Done)
+        {
+            run.Add("Ended without a result.");
+            run.Finish(false);
         }
         running.Remove(padPos);
         lastRun[padPos] = Time.time;
@@ -424,7 +480,7 @@ public static class RepairPad
         public bool Changed;
     }
 
-    static IEnumerator Repair(World world, int playerId, Vector3i padPos, List<Vector3i> claims, int half)
+    static IEnumerator Repair(World world, int playerId, Vector3i padPos, List<Vector3i> claims, int half, RpRun run)
     {
         int chestT = ChestType;
         string where = claims.Count == 1 ? "this claim" : $"these {claims.Count} land claims";
@@ -449,6 +505,7 @@ public static class RepairPad
             if (!(world.GetChunkSync(cx, cz) is Chunk chunk))
             {
                 skippedChunks++;
+                run.Add($"WARN chunk {cx},{cz} (blocks {cx * 16},{cz * 16}) is not loaded, skipped.");
                 continue;
             }
             Vector3i origin = chunk.worldPosIMin;
@@ -463,6 +520,7 @@ public static class RepairPad
                 if (block.RepairItems == null && block.RepairItemsMeshDamage == null)
                 {
                     cantRepair++; // a hammer can't fix it either
+                    if (cantRepair <= 10) run.Add($"no repair cost: {block.GetBlockName()} at {wx},{origin.y + y},{wz} ({bv.damage}/{block.MaxDamage} damage)");
                     return;
                 }
                 damaged.Add(new Damaged
@@ -482,10 +540,10 @@ public static class RepairPad
         }
 
         EntityPlayer player = world.GetEntity(playerId) as EntityPlayer;
+        if (player == null) run.Add("WARN the player left before the scan finished; repairing anyway.");
 
-        RpLog.Run($"Pad {padPos} scanned {claims.Count} claim(s) [{string.Join(" ", claims)}], " +
-                    $"{chunkKeys.Count - skippedChunks}/{chunkKeys.Count} chunks loaded: {damaged.Count} damaged, " +
-                    $"{cantRepair} damaged with no repair cost, {chests.Count} supply chest(s).");
+        run.Add($"Scan: {chunkKeys.Count - skippedChunks}/{chunkKeys.Count} chunks loaded, {damaged.Count} damaged, " +
+                $"{cantRepair} damaged with no repair cost, {chests.Count} supply chest(s).");
 
         if (damaged.Count == 0)
         {
@@ -494,7 +552,8 @@ public static class RepairPad
                 msg += $" {cantRepair} damaged block{(cantRepair == 1 ? " has" : "s have")} no repair cost, so neither the pad nor a hammer can fix {(cantRepair == 1 ? "it" : "them")}.";
             if (skippedChunks > 0)
                 msg += $" {skippedChunks} part{(skippedChunks == 1 ? "" : "s")} of the claim {(skippedChunks == 1 ? "was" : "were")} not loaded; walk closer and try again.";
-            Tell(player, msg);
+            Tell(player, msg, run);
+            run.Finish(false);
             yield break;
         }
 
@@ -503,12 +562,21 @@ public static class RepairPad
         int openChests = 0;
         foreach (Vector3i pos in chests)
         {
-            if (!(world.GetTileEntity(pos) is TileEntityComposite te)) continue;
+            if (!(world.GetTileEntity(pos) is TileEntityComposite te))
+            {
+                run.Add($"WARN supply chest at {pos} has no container tile entity, skipped.");
+                continue;
+            }
             TEFeatureStorage storage = te.GetFeature<TEFeatureStorage>();
-            if (storage == null) continue;
+            if (storage == null)
+            {
+                run.Add($"WARN supply chest at {pos} has no storage, skipped.");
+                continue;
+            }
             if (LockManager.Instance != null && LockManager.Instance.IsLockedServer(te))
             {
                 openChests++;
+                run.Add($"supply chest at {pos} is open, skipped.");
                 continue;
             }
             supplies.Add(new Supply { Te = te, Storage = storage });
@@ -517,7 +585,8 @@ public static class RepairPad
         {
             Tell(player, chests.Count == 0
                 ? $"{damaged.Count} blocks need repair, but there is no Repair Supply Chest in {where}."
-                : $"{damaged.Count} blocks need repair, but every Repair Supply Chest is open. Close them and step on the pad again.");
+                : $"{damaged.Count} blocks need repair, but every Repair Supply Chest is open. Close them and step on the pad again.", run);
+            run.Finish(false);
             yield break;
         }
 
@@ -534,7 +603,9 @@ public static class RepairPad
                 RpLog.Warn($"KitItem '{RpConfig.KitItem}' is not an item. Check settings.txt.");
                 if (!useMaterials)
                 {
-                    Tell(player, "The pad is set up wrong (unknown repair kit item). Tell an admin.");
+                    Tell(player, "The pad is set up wrong (unknown repair kit item). Tell an admin.", run);
+                    run.Add("ERROR KitItem is not an item and CostMode=kits, nothing can be paid for.");
+                    run.Finish(false);
                     yield break;
                 }
                 useKits = false;
@@ -542,7 +613,8 @@ public static class RepairPad
         }
         hpBank.TryGetValue(padPos, out int bank);
 
-        int repaired = 0, partial = 0, hpRestored = 0, kitsUsed = 0, sinceYield = 0;
+        int repaired = 0, partial = 0, hpRestored = 0, kitsUsed = 0, sinceYield = 0, changed = 0, failed = 0;
+        var badItems = new HashSet<string>();
         var used = new Dictionary<string, int>();
         var unpaid = new List<Damaged>();
 
@@ -555,19 +627,29 @@ public static class RepairPad
                 yield return null;
             }
             BlockValue bv = world.GetBlock(d.Pos);
-            if (bv.type != d.Type || bv.damage <= 0) continue; // changed since the scan
+            if (bv.type != d.Type || bv.damage <= 0) { changed++; continue; } // changed since the scan
             if (!useMaterials) { unpaid.Add(d); continue; }
-            List<RpCost> cost = MaterialCost(bv, out int amount);
+            List<RpCost> cost = MaterialCost(bv, out int amount, out string badItem);
+            if (badItem != null && badItems.Add(badItem))
+                run.Add($"WARN {bv.Block.GetBlockName()} lists repair item '{badItem}', which is not an item; materials can't pay for it.");
             if (cost == null || !cost.TrueForAll(c => Count(supplies, c.Item) >= c.Count)) { unpaid.Add(d); continue; }
-            foreach (RpCost c in cost)
+            try
             {
-                Take(supplies, c.Item, c.Count);
-                used.TryGetValue(c.Name, out int had);
-                used[c.Name] = had + c.Count;
+                foreach (RpCost c in cost)
+                {
+                    Take(supplies, c.Item, c.Count, run);
+                    used.TryGetValue(c.Name, out int had);
+                    used[c.Name] = had + c.Count;
+                }
+                bv.Block.DamageBlock(world, new BlockValueRef(d.Pos), bv, -amount, -1);
+                hpRestored += amount;
+                repaired++;
             }
-            bv.Block.DamageBlock(world, new BlockValueRef(d.Pos), bv, -amount, -1);
-            hpRestored += amount;
-            repaired++;
+            catch (Exception e)
+            {
+                if (++failed <= 10) run.Add($"ERROR repairing {bv.Block?.GetBlockName()} at {d.Pos}: {e.Message}");
+                if (failed == 1) RpLog.Error($"Pad {padPos}: repairing {bv.Block?.GetBlockName()} at {d.Pos} threw: {e}");
+            }
         }
 
         // 3b. Repair kits: a pool of hit points for the blocks materials couldn't pay for.
@@ -581,26 +663,40 @@ public static class RepairPad
                     yield return null;
                 }
                 BlockValue bv = world.GetBlock(d.Pos);
-                if (bv.type != d.Type || bv.damage <= 0) continue;
+                if (bv.type != d.Type || bv.damage <= 0) { changed++; continue; }
                 int need = bv.damage;
                 while (bank < need)
                 {
-                    if (!Take(supplies, kit, 1)) break;
+                    if (!Take(supplies, kit, 1, run)) break;
                     bank += RpConfig.HpPerKit;
                     kitsUsed++;
                 }
                 int heal = Math.Min(need, bank);
                 if (heal <= 0) break; // out of kits
                 bank -= heal;
-                bv.Block.DamageBlock(world, new BlockValueRef(d.Pos), bv, -heal, -1);
-                hpRestored += heal;
-                if (heal < need) partial++; else repaired++;
+                try
+                {
+                    bv.Block.DamageBlock(world, new BlockValueRef(d.Pos), bv, -heal, -1);
+                    hpRestored += heal;
+                    if (heal < need) partial++; else repaired++;
+                }
+                catch (Exception e)
+                {
+                    if (++failed <= 10) run.Add($"ERROR repairing {bv.Block?.GetBlockName()} at {d.Pos} with kits: {e.Message}");
+                    if (failed == 1) RpLog.Error($"Pad {padPos}: kit repair of {bv.Block?.GetBlockName()} at {d.Pos} threw: {e}");
+                }
             }
             hpBank[padPos] = bank;
         }
 
         foreach (Supply s in supplies)
-            if (s.Changed) s.Te.SetModified();
+        {
+            if (!s.Changed) continue;
+            try { s.Te.SetModified(); }
+            catch (Exception e) { run.Add($"ERROR saving supply chest at {s.Te.ToWorldPos()}: {e.Message}"); }
+        }
+        if (changed > 0) run.Add($"{changed} block(s) changed or were repaired by someone else since the scan, skipped.");
+        if (failed > 10) run.Add($"... and {failed - 10} more block(s) failed to repair.");
 
         // 3c. What is still damaged, and what it would take to finish.
         int left = 0, hpLeft = 0;
@@ -611,7 +707,7 @@ public static class RepairPad
             if (bv.type != d.Type || bv.damage <= 0) continue;
             left++;
             hpLeft += bv.damage;
-            List<RpCost> cost = MaterialCost(bv, out _);
+            List<RpCost> cost = MaterialCost(bv, out _, out _);
             if (cost == null) continue;
             foreach (RpCost c in cost)
             {
@@ -658,12 +754,15 @@ public static class RepairPad
             sb.Append(parts.Count == 0 ? "nothing the pad can use." : string.Join(parts.Count == 2 && missing.Count > 0 ? ", or " : ", ", parts) + ".");
         }
         if (openChests > 0) sb.Append($" Skipped {openChests} open chest{(openChests == 1 ? "" : "s")}.");
-        Tell(player, sb.ToString());
+        if (player == null) run.Add("WARN the player left before the result; nobody was told.");
+        Tell(player, sb.ToString(), run);
 
-        RpLog.Run($"Pad {padPos} ({claims.Count} claim(s)) for {player?.EntityName ?? playerId.ToString()}: " +
-                    $"{repaired} repaired, {partial} partly, {left} left, {hpRestored} HP, " +
-                    $"items {string.Join(", ", used.Select(kv => kv.Key + " x" + kv.Value))}, {kitsUsed} kits, " +
-                    $"{supplies.Count} chest(s), {openChests} open.");
+        run.Add($"Result: {repaired} repaired, {partial} partly, {left} left, {failed} failed, {hpRestored} HP restored, " +
+                $"used [{string.Join(", ", used.Select(kv => kv.Key + " x" + kv.Value))}], {kitsUsed} kit(s), " +
+                $"{RpConfig.CostMode} mode, {supplies.Count} chest(s) used, {openChests} open.");
+        if (missing.Count > 0 || kitsMissing > 0)
+            run.Add($"Missing: {string.Join(", ", missing)}{(kitsMissing > 0 ? (missing.Count > 0 ? ", or " : "") + kitsMissing + " " + RpConfig.KitItem : "")}");
+        run.Finish(repaired + partial > 0);
     }
 
     struct RpCost
@@ -675,8 +774,9 @@ public static class RepairPad
 
     // What a repair hammer would charge to fully repair this block (vanilla TEFeatureAreaRepair.repairBlock).
     // Null if the block has no repair items or one of them isn't a real item.
-    static List<RpCost> MaterialCost(BlockValue bv, out int amount)
+    static List<RpCost> MaterialCost(BlockValue bv, out int amount, out string badItem)
     {
+        badItem = null;
         Block block = bv.Block;
         amount = bv.damage;
         float fraction = (float)bv.damage / block.MaxDamage;
@@ -692,7 +792,11 @@ public static class RepairPad
         foreach (Block.SItemNameCount ic in items)
         {
             ItemValue iv = ItemClass.GetItem(ic.ItemName);
-            if (iv == null || iv.ItemClass == null) return null;
+            if (iv == null || iv.ItemClass == null)
+            {
+                badItem = ic.ItemName;
+                return null;
+            }
             cost.Add(new RpCost { Item = iv, Count = Math.Max((int)(ic.Count * fraction * block.ResourceScale), 1), Name = ic.ItemName });
         }
         return cost;
@@ -705,9 +809,10 @@ public static class RepairPad
         return n;
     }
 
-    static bool Take(List<Supply> supplies, ItemValue item, int count)
+    static bool Take(List<Supply> supplies, ItemValue item, int count, RpRun run)
     {
         if (Count(supplies, item) < count) return false;
+        int want = count;
         foreach (Supply s in supplies)
         {
             if (count <= 0) break;
@@ -716,13 +821,15 @@ public static class RepairPad
             count -= s.Storage.RemoveItems(item, Math.Min(have, count));
             s.Changed = true;
         }
+        if (count > 0)
+            run.Add($"WARN chests counted enough {item.ItemClass?.GetItemName()} but only {want - count} of {want} could be taken.");
         return true;
     }
 
-    public static void Tell(EntityPlayer player, string msg)
+    public static void Tell(EntityPlayer player, string msg, RpRun run = null)
     {
+        run?.Add("Told player: " + msg);
         if (player == null) return;
-        RpLog.File($"Told {player.EntityName}: {msg}");
         try
         {
             GameManager.Instance.ChatMessageServer(null, EChatType.Whisper, -1, "[60d080][Repair Pad][-] " + msg,
@@ -735,6 +842,8 @@ public static class RepairPad
 [HarmonyPatch(typeof(EntityPlayer), nameof(EntityPlayer.OnUpdateEntity))]
 public static class RpPlayerUpdatePatch
 {
+    static readonly HashSet<string> seen = new HashSet<string>();
+
     public static void Postfix(EntityPlayer __instance)
     {
         try
@@ -748,7 +857,11 @@ public static class RpPlayerUpdatePatch
             }
             RepairPad.CheckPlayer(__instance);
         }
-        catch (Exception e) { RpLog.Warn($"player check: {e.Message}"); }
+        catch (Exception e)
+        {
+            // This runs every tick for every player: log each distinct error once, not every frame.
+            if (seen.Add(e.GetType().Name + e.Message)) RpLog.Error($"Player check failed (shown once per kind of error): {e}");
+        }
     }
 }
 

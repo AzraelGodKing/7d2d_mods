@@ -24,14 +24,15 @@ RepairsPerFrame=100
 # Write a server log line for every pad run (on/off).
 LogRuns=on
 
-# The mod's own log file: Mods/AzraelRepairPad/logs/RepairPad.log (on/off). It records every pad run
-# (who stepped on it, which claims were scanned, what was repaired and used, what was missing), every chat
-# message the pad sent, and warnings. It is written even when LogRuns is off.
+# The mod's own log files, in Mods/AzraelRepairPad/logs (on/off). Written even when LogRuns is off.
+#   repairs.log  = every pad run that repaired something: who, which claims, what was repaired, used and missing
+#   problems.log = every pad run that repaired nothing and why, every refused step (no power, outside a claim,
+#                  recharging...), warnings and errors, and the settings each time the mod loads
 LogFile=on
 
-# When the log file reaches this size in KB it rotates: RepairPad.log becomes RepairPad.1.log, the old .1
-# becomes .2, and so on.
+# When a log file reaches this size in KB it rotates: repairs.log becomes repairs.1.log, the old .1 becomes
+# .2, and so on. Each file rotates on its own.
 LogFileMaxKB=1024
 
-# How many rotated files to keep (RepairPad.1.log ... RepairPad.5.log). 0 keeps none.
+# How many rotated files to keep per log (repairs.1.log ... repairs.5.log). 0 keeps none.
 LogFileKeep=5
