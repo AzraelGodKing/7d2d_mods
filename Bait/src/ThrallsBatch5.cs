@@ -4,11 +4,10 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 
-// Bait 1.17.0: the ideas picked on 2026-12-05 (S19, S22, S23, S24, S27, S28, S31, S39, S43, S44, S49, S50, S77, S78,
-// S79, S80, S82, S83). All server side.
+// Bait 1.17.0, server side.
 public static partial class Thralls
 {
-    // ------------------------------------------------------------------ S19 retreat
+    // ------------------------------------------------------------------ retreat
     // /thrall retreat: every thrall out with you drops its fight and runs to you, untouchable for a moment.
     static readonly Dictionary<int, float> retreatUntil = new Dictionary<int, float>();   // thrall entity id -> no targets until
     static readonly Dictionary<int, float> retreatShield = new Dictionary<int, float>();  // thrall entity id -> no damage until
@@ -41,7 +40,7 @@ public static partial class Thralls
         Tell(me, n + " thrall" + (n == 1 ? "" : "s") + " fall back to you.");
     }
 
-    // ------------------------------------------------------------------ S22 party assist
+    // ------------------------------------------------------------------ party assist
     // /thrall assist on|off: your thralls also go for what is hitting a party member near you.
     static bool AssistOn(string key) { return PGet(key, "assist") == "1"; }
 
@@ -85,7 +84,7 @@ public static partial class Thralls
     // Defensive thralls normally only take what is near them or their owner; an assist target counts too.
     public static bool AssistTarget(int thrallId, int targetId) { int f; return assistFoe.TryGetValue(thrallId, out f) && f == targetId; }
 
-    // ------------------------------------------------------------------ S23 sentry alerts
+    // ------------------------------------------------------------------ sentry alerts
     // A toast when a thrall out with you spots a screamer, a radiated (or tougher) one, or something coming at your back.
     static readonly Dictionary<int, float> sentrySeen = new Dictionary<int, float>();   // hostile entity id -> forget after
     static bool SentryOn(string key) { return PGet(key, "sentry") != "0"; }
@@ -139,7 +138,7 @@ public static partial class Thralls
         }
     }
 
-    // ------------------------------------------------------------------ S24 stuck rescue
+    // ------------------------------------------------------------------ stuck rescue
     // A follower that hasn't moved for 20 s while it's well behind you is put at your side.
     class StuckWatch { public Vector3 Pos; public float Since; }
     static readonly Dictionary<int, StuckWatch> stuck = new Dictionary<int, StuckWatch>();
@@ -167,7 +166,7 @@ public static partial class Thralls
         foreach (int id in new List<int>(stuck.Keys)) if (!Live.ContainsKey(id)) stuck.Remove(id);
     }
 
-    // ------------------------------------------------------------------ S50 AFK guard
+    // ------------------------------------------------------------------ AFK guard
     // After AfkGuardSeconds without moving, followers go defensive and hold around you until you move.
     class Afk { public Vector3 Pos; public float Rot, Since; public bool On; }
     static readonly Dictionary<int, Afk> afk = new Dictionary<int, Afk>();
@@ -206,7 +205,7 @@ public static partial class Thralls
         if (n > 0) Notify(p.entityId, on ? "You've been still a while: your thralls guard you (defensive, holding)." : "Your thralls follow you again.");
     }
 
-    // ------------------------------------------------------------------ S79 stay inside the claim
+    // ------------------------------------------------------------------ stay inside the claim
     // While you're in your own land claim, thralls don't chase things more than ClaimLeash blocks past its edge.
     class LeashInfo { public float Until; public List<Vector3i> Blocks; public float Half; }
     static readonly Dictionary<int, LeashInfo> leash = new Dictionary<int, LeashInfo>();   // owner entity id -> their claims while inside one (Blocks null = not inside)
@@ -237,7 +236,6 @@ public static partial class Thralls
         return true;
     }
 
-    // S78: a wild creature that is going for bait or eating it
     public static bool Baited(int entityId)
     {
         if (entityId < 0 || IsThrall(entityId) || W == null) return false;
@@ -245,7 +243,7 @@ public static partial class Thralls
         return e != null && !(e is EntityPlayer) && BaitCheck.ActiveBait(e) != null;
     }
 
-    // ------------------------------------------------------------------ S27 swap
+    // ------------------------------------------------------------------ swap
     static void SwapCommand(int me, string key, string[] a, List<ThrallRecord> list)
     {
         var x = Pick(a.Length > 2 ? a[2].ToLowerInvariant() : null, list);
@@ -262,7 +260,7 @@ public static partial class Thralls
         Tell(me, "Stowed " + Label(o) + ", calling " + Label(i) + ".");
     }
 
-    // ------------------------------------------------------------------ S28 random names
+    // ------------------------------------------------------------------ random names
     static readonly string[] ZombieNames = { "Rotty", "Gnash", "Mumbles", "Stitch", "Grub", "Lurch", "Moaner", "Bones", "Shamble", "Patches", "Groaner", "Flinch",
         "Crusty", "Gristle", "Mange", "Wheezy", "Sloth", "Drool", "Chompers", "Ghoulie", "Bruiser", "Twitch", "Rasp", "Scabby", "Morty", "Clank", "Biter", "Limpy" };
     static readonly string[] AnimalNames = { "Rex", "Fang", "Shadow", "Ash", "Ember", "Bandit", "Scout", "Ranger", "Blaze", "Storm", "Rusty", "Maple", "Thorn",
@@ -277,7 +275,7 @@ public static partial class Thralls
         return free[UnityEngine.Random.Range(0, free.Count)];
     }
 
-    // ------------------------------------------------------------------ S31 prestige
+    // ------------------------------------------------------------------ prestige
     // At PrestigeLevel a thrall can start over at level 1 for a star (up to 5): each star is +PrestigeDamagePct damage
     // and +PrestigeToughPct toughness for good. Its perks stay.
     static string StarText(ThrallRecord r) { return r.Stars > 0 ? " " + new string('*', Math.Min(5, r.Stars)) : ""; }
@@ -316,7 +314,7 @@ public static partial class Thralls
         return true;
     }
 
-    // ------------------------------------------------------------------ S49 day and night modes
+    // ------------------------------------------------------------------ day and night modes
     // /thrall daynight <n|all> <day mode> <night mode> | off: the thrall switches mode on its own at dawn and dusk.
     static int ModeOf(string w)
     {
@@ -359,7 +357,7 @@ public static partial class Thralls
             }
     }
 
-    // ------------------------------------------------------------------ S39 kill bounty, S44 blood moon report, S80 corpse cleanup
+    // ------------------------------------------------------------------ kill bounty, blood moon report, corpse cleanup
     class BmStat { public int Kills, Downs; }
     static readonly Dictionary<string, Dictionary<string, BmStat>> bmStats = new Dictionary<string, Dictionary<string, BmStat>>();   // owner key -> record id -> stats
     static bool bmWas;
@@ -449,7 +447,7 @@ public static partial class Thralls
         bmWas = now;
     }
 
-    // ------------------------------------------------------------------ S43 taming events
+    // ------------------------------------------------------------------ taming events
     // /thrall event <hours> half|double | stop: half = half the meals to tame, double = double kill XP. Admins only.
     static long eventUntil; static string eventKind = "";
     
@@ -482,7 +480,7 @@ public static partial class Thralls
         foreach (var p in W.GetPlayers()) if (p != null) Notify(p.entityId, msg);
     }
 
-    // ------------------------------------------------------------------ S77 real tiers for PROJECT Z
+    // ------------------------------------------------------------------ real tiers for PROJECT Z
     // Elites (elite tag) and bosses (boss in a tag or the class name) count as their own tiers: an elite tames and
     // levels like a radiated one, a boss like a charged one, and both need extra meals (EliteMeals, BossMeals).
     static readonly Dictionary<string, int> tagTier = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -510,7 +508,7 @@ public static partial class Thralls
     }
     static string TierWord(string cls) { int t = TagTier(cls); return t == 2 ? "boss" : t == 1 ? "elite" : ""; }
 
-    // ------------------------------------------------------------------ S82 on-demand backups
+    // ------------------------------------------------------------------ on-demand backups
     // /thrall admin backup [name] | backup list | backup restore <name> [yes]
     static void BackupCommand(int me, string[] a)
     {
@@ -569,7 +567,7 @@ public static partial class Thralls
         catch (Exception e) { Log.Warning("[Bait] backup failed: " + e.Message); return null; }
     }
 
-    // ------------------------------------------------------------------ S83 mod clash check
+    // ------------------------------------------------------------------ mod clash check
     // On start: other mods that patch the same game methods as Bait, and buffs and items Bait needs that are missing
     // (or were changed). Printed to the log; admins see it once when they join.
     static readonly List<string> clashes = new List<string>();
@@ -675,7 +673,7 @@ public static partial class Thralls
             }
     }
 
-    // ------------------------------------------------------------------ U32 rare creature alert (data for Bait UI)
+    // ------------------------------------------------------------------ rare creature alert (data for Bait UI)
     // RA|eid:class:x:y:z,... radiated, charged, infernal, elite or boss creatures within 30 m that you could tame.
     static readonly Dictionary<int, string> uiRare = new Dictionary<int, string>();
     static float nextRare;

@@ -1,12 +1,8 @@
 <configs>
 	<!--
-		Storage Backpack (AzraelStorageBackpack). The server finds both blocks by name.
-		azrStorageBackpack: an empty backpack. azrStorageBackpackPacked: a backpack with things in it. The server
-		  swaps a placed backpack between the two when the last player closes it, and places a Packed item as Packed.
-		Neither block has a Destroy drop, on purpose: the game then puts the block itself into the inventory of the
-		  player who breaks it with melee. Break a full one and you get a Packed backpack; the server keeps its
-		  contents for you and puts them back when you place it. Broken any other way (zombie, explosion, gun),
-		  the server drops a Packed backpack that carries an id to its contents, for whoever places it.
+		The server finds both blocks by name.
+		Neither has a Destroy drop, on purpose: the game then puts the block itself into the melee-breaker's
+		inventory. Any other break drops a Packed backpack that carries an id to its contents.
 	-->
 	<append xpath="/blocks">
 		<block name="azrStorageBackpack">

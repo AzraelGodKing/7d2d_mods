@@ -11,23 +11,7 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// POI Registry: works out which player owns which POI from land claims. Server only, private.
-//
-// How it decides (all from data the server already keeps):
-// - Claims: PersistentPlayerList.m_lpBlockMap (claim block position -> owner). A claim counts when the owner's
-//   protection is still valid (World.IsLandProtectionValidForPlayer, so the offline expiry works like vanilla) and
-//   the block is not a non-primary one (TEFeatureLandClaim.IsPrimary, only known while its chunk is loaded). Its area is the block position plus or
-//   minus (LandClaimSize - 1) / 2 on X and Z, the same square RepairPad and CraftFromChests use.
-// - POIs: DynamicPrefabDecorator's prefab instances, each with a bounding box.
-// - A POI is claimed when a claim square overlaps its box by at least MinOverlapBlocks (x * z). The owner is the
-//   player with a claim block inside the box, else the biggest overlap. Allies of the owner are co-owners. Anyone
-//   else who overlaps makes the POI contested.
-// The result is written to poi-owners.json and, if PostUrl is set, pushed to the web page.
-//
-// When it recalculates: only when something changed. Every IntervalSeconds it takes a fingerprint of the claim
-// list (one pass over the claim map, no allocation, no world lookups) and recalculates only if that differs, a
-// player joined or left, or a heartbeat is due (which also catches claims that expired with time). Nothing is
-// patched, so a game update can't break a Harmony patch here.
+// POI Registry: claim-map ownership. Nothing is patched, so a game update can't break a Harmony patch here.
 public class AzraelPoiRegistry : IModApi
 {
     public const string Tag = "[PoiRegistry]";

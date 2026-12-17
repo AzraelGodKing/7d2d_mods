@@ -7,10 +7,7 @@ using System.Reflection;
 using System.Text;
 using UnityEngine;
 
-// Own taming for Zombie and Animal Bait. Feed a wild zombie or animal enough bait and it becomes your thrall:
-// it follows you (or stays inside a tether, for a daycare), fights hostile things and never touches a player.
-// Thralls live in a roster file (not in the world save, see ThrallsKeep.cs for how it is kept safe), are spawned back when
-// they should be out, and give the owner perk buffs. Wild zombies also carry levels. All server side.
+// Thralls live in a roster file, not in the world save (see ThrallsKeep.cs).
 
 public class ThrallRecord
 {

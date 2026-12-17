@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-// The roster window: tabs for the thrall list (Thralls), whole-roster commands (Groups), the HUD options (Display),
-// hotkeys (Keys) and pages and stats (Tools), with a command bar under every tab.
-// Referenced from XUi as controller="AzraelBaitRoster, AzraelBaitUI". There is one window per page size (8, 12, 16 rows);
-// the controller counts its rows.
+// Roster window. Referenced from XUi as controller="AzraelBaitRoster, AzraelBaitUI".
+// There is one window per page size (8, 12, 16 rows); the controller counts its rows.
 public class XUiC_AzraelBaitRoster : XUiController
 {
     int Rows = 8;
@@ -62,11 +60,11 @@ public class XUiC_AzraelBaitRoster : XUiController
             {
                 var t = At(row); if (t == null) return;
                 if (Time.time - dragEndAt < 0.25f) return;   // the release of a row drag is not a click
-                // U16: Ctrl+click picks several rows
+                // Ctrl+click picks several rows.
                 if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) { if (!B5.Multi.Remove(t.Idx)) B5.Multi.Add(t.Idx); seen = -1; return; }
                 BaitData.SelectedIdx = BaitData.SelectedIdx == t.Idx ? -1 : t.Idx; seen = -1;
             });
-            // a button on a picked row acts on every picked row (U16)
+            // a button on a picked row acts on every picked row
             Hook("r" + i + "call", () => { var t = At(row); if (t != null) foreach (var x in Targets(t)) BaitData.Cmd(t.Active ? "/thrall stow " + x.Idx : "/thrall call " + x.Idx); });
             Hook("r" + i + "stay", () => { var t = At(row); if (t != null) foreach (var x in Targets(t)) BaitData.Cmd((t.Stay ? "/thrall follow " : "/thrall stay ") + x.Idx); });
             Hook("r" + i + "mode", () => { var t = At(row); if (t != null) foreach (var x in Targets(t)) BaitData.Cmd("/thrall mode " + x.Idx + " " + BaitData.ModeWord((t.Mode + 1) % 4)); });
@@ -229,7 +227,7 @@ public class XUiC_AzraelBaitRoster : XUiController
         };
     }
 
-    // U16: the picked rows when this row is one of them, else just this row
+    // The picked rows when this row is one of them, else just this row.
     static List<UiThrall> Targets(UiThrall t)
     {
         if (B5.Multi.Count > 1 && B5.Multi.Contains(t.Idx)) return B5.Picked();
@@ -238,7 +236,7 @@ public class XUiC_AzraelBaitRoster : XUiController
 
     void HookB5(string id, Action a) { Hook(id, () => { if (BaitData.ServerHasTransfer) a(); else BaitData.SetStatus("That needs Bait " + BaitData.TransferNeed + " or newer on the server."); }); }
 
-    // U15: drag a row up or down and let go: the thrall moves to the row it was dropped on (/thrall move)
+    // Drag a row up or down and let go: the thrall moves to the row it was dropped on (/thrall move).
     string delArmed; float delAt;
     int dragRow = -1;
     float dragDy, dragEndAt = -10f;
@@ -377,7 +375,7 @@ public class XUiC_AzraelBaitRoster : XUiController
              + (t.SecondChance ? "   second chance" : "") + "   (Page > for everything else)";
     }
 
-    // The row's text, with the columns picked on the Display tab (U38).
+    // The row's text, with the columns picked on the Display tab.
     static string RowText(UiThrall t)
     {
         var c = UiSettings.Cols;
@@ -594,7 +592,7 @@ public class XUiC_AzraelBaitRoster : XUiController
     }
 }
 
-// The command bar (U37): /thrall commands typed in the roster window, with a hint of what fits as you type.
+// The command bar: /thrall commands typed in the roster window, with a hint of what fits as you type.
 public static class CommandBar
 {
     static readonly string[] Verbs = { "list", "hp", "call", "stow", "stay", "follow", "mode", "heal", "revive", "autorevive", "autoheal", "here", "where", "team",
