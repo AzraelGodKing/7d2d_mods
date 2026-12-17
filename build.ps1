@@ -43,7 +43,7 @@ $mods = @(
     @{ Dir = 'PoiRegistry';        Name = 'AzraelPoiRegistry';        Project = 'src/AzraelPoiRegistry.csproj' },
     @{ Dir = 'Craftables';         Name = 'AzraelCraftables' },
     # CraftableSigns/ and StainedGlass/ are deprecated (merged into Craftables) and not built: installing them next to
-    # AzraelCraftables would define the same blocks twice. Their folders stay in the repo for now.
+    # AzraelCraftables would define the same blocks twice. Stub mod.json + ModInfo.xml stay for the website redirect.
     @{ Dir = 'NoDingSound';        Name = 'AzraelNoDingSound' },
     # ZZ_ prefix: must load after the "Project Z 3.4.2" folder it patches
     @{ Dir = 'StressDysenteryFix'; Name = 'ZZ_AzraelStressDysenteryFix' },
