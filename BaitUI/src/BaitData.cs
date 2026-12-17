@@ -20,7 +20,13 @@ public class AzraelBaitUIMod : IModApi
         if (GameManager.IsDedicatedServer) return;
         BaitXui.Mod = _modInstance;
         UiSettings.Load();
-        new Harmony("azrael.baitui").PatchAll(typeof(AzraelBaitUIMod).Assembly);
+        var harmony = new Harmony("azrael.baitui");
+        foreach (Type t in typeof(AzraelBaitUIMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[BaitUI] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         var go = new GameObject("AzraelBaitUI");
         UnityEngine.Object.DontDestroyOnLoad(go);
         go.AddComponent<BaitHud>();

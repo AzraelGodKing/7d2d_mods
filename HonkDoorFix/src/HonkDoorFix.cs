@@ -1,5 +1,6 @@
 using System;
 using GameEvent.SequenceActions;
+using HarmonyLib;
 using UnityEngine;
 
 // ActionBaseBlockAction.OnPerformAction scans startPoint + [minOffset..maxOffset] and skips y < 0,
@@ -10,7 +11,13 @@ public class HonkDoorFixCodeMod : IModApi
 {
     public void InitMod(Mod _modInstance)
     {
-        new HarmonyLib.Harmony("azrael.honkdoorfixcode").PatchAll(typeof(HonkDoorFixCodeMod).Assembly);
+        var harmony = new Harmony("azrael.honkdoorfixcode");
+        foreach (Type t in typeof(HonkDoorFixCodeMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[HonkDoorFix] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out("[HonkDoorFix] Loaded: block-scan game events no longer read above the world height limit.");
     }
 }

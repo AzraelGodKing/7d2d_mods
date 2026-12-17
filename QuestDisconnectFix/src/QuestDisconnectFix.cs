@@ -9,7 +9,12 @@ public class AzraelQuestDisconnectFix : IModApi
     public void InitMod(Mod _modInstance)
     {
         var harmony = new Harmony("azrael.questdisconnectfix");
-        harmony.PatchAll(typeof(AzraelQuestDisconnectFix).Assembly);
+        foreach (Type t in typeof(AzraelQuestDisconnectFix).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error(Tag + " BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out($"{Tag} Loaded. Patched QuestEventManager.QuestUnlockPOI, QuestEventManager.HandlePlayerDisconnect, and the drone party handlers.");
     }
 }

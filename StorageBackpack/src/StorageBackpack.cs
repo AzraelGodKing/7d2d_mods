@@ -29,7 +29,12 @@ public class AzraelStorageBackpack : IModApi
     public void InitMod(Mod _modInstance)
     {
         var harmony = new Harmony("azrael.storagebackpack");
-        harmony.PatchAll(typeof(AzraelStorageBackpack).Assembly);
+        foreach (Type t in typeof(AzraelStorageBackpack).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error(Tag + " BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Patch_PoiReset.Apply(harmony);
         ModEvents.GameStartDone.RegisterHandler(OnGameStart);
         ModEvents.PlayerSpawnedInWorld.RegisterHandler(OnPlayerSpawned);
