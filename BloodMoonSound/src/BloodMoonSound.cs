@@ -14,7 +14,7 @@ public class AzraelBloodMoonSoundMod : IModApi
         if (GameManager.IsDedicatedServer)
         {
             Log.Out("[BloodMoonSound] Dedicated server: no sound here (it plays on players' PCs). Starting Discord posts.");
-            // AZR-361: InitMod can run more than once; keep a single Discord notifier.
+            // InitMod can run more than once; keep a single Discord notifier.
             if (BmdNotifier.Instance != null)
             {
                 UnityEngine.Object.Destroy(BmdNotifier.Instance.gameObject);
@@ -25,7 +25,7 @@ public class AzraelBloodMoonSoundMod : IModApi
             BmdNotifier.Instance = srv.AddComponent<BmdNotifier>();
             return;
         }
-        // AZR-361: destroy any leftover player so dawn/dusk never fire from two Update loops.
+        // Destroy any leftover player so dawn/dusk never fire from two Update loops.
         if (BmsPlayer.Instance != null)
         {
             UnityEngine.Object.Destroy(BmsPlayer.Instance.gameObject);
@@ -368,7 +368,7 @@ public class BmsPlayer : MonoBehaviour
     float timer;
     bool? lastBloodMoon;
     int lastDay = -1, lastHour = -1, lastHordeKey = -1, lastWarnDay = -1;
-    // AZR-361: once per dawn/dusk event day (same idea as lastWarnDay for the warning clip).
+    // Once per dawn/dusk event day (same idea as lastWarnDay for the warning clip).
     int lastMorningDay = -1, lastNightDay = -1;
     int loggedWarnHour = -1;
     float lastHordeEdgeAt = -999f; // realtime when this PC saw the blood moon begin
@@ -627,7 +627,7 @@ public class BmsPlayer : MonoBehaviour
         }
 
         // Morning and night follow this world's dawn and dusk, which move with day length.
-        // AZR-361: latch per event day so a time rewind (or a second BmsPlayer) cannot overlap the same bell.
+        // Latch per event day so a time rewind (or a second BmsPlayer) cannot overlap the same bell.
         if (lastDay >= 0 && (BmsSettings.Morning || SurvivedDueNow) && Crossed(lastDay, lastHour, day, hour, duskDawn.dawnHour))
         {
             int eventDay = CrossingEventDay(lastDay, lastHour, day, hour, duskDawn.dawnHour);

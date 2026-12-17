@@ -1,11 +1,5 @@
 <configs>
-	<!--
-		Repair Pad (AzraelRepairPad). The server finds both blocks by name.
-		azrRepairPad: a powered pressure plate. Step on it and the server repairs every damaged block in the land
-		  claim it sits in (yours or an ally's), paying from Repair Supply Chests in that claim.
-		azrRepairPadChest: a steel crate the pad pulls supplies from. No other storage is ever touched.
-		Both use vanilla models, so the server sends these to players and nobody installs anything.
-	-->
+	<!-- The server finds both blocks by name. -->
 	<append xpath="/blocks">
 		<block name="azrRepairPad">
 			<property name="CreativeMode" value="Player"/>

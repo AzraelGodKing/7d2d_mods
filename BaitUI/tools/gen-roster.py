@@ -1,7 +1,6 @@
 # Writes BaitUI/mod/Config/XUi_InGame/windows.xml: every Bait UI window. The rows and buttons are repetitive,
 # so they are generated here rather than kept by hand.
 # Run from anywhere:  python BaitUI/tools/gen-roster.py
-#
 # Bait UI 1.9.0 layout: the roster window has tabs (Thralls, Groups, Display, Keys, Tools) instead of seven rows of
 # buttons under the list, and a command bar at the bottom. Per-thrall buttons that were on every row (rename, release,
 # auto boxes, move up/down) live on the thrall page now. The admin window has tabs too (settings, feed rates,
@@ -94,7 +93,7 @@ def roster(name, rows, step, fs_text, fs_btn):
         s += f'\t\t\t<rect name="row{i}" pos="0,{y}" width="{W}" height="{step}" depth="2" visible="{{r{i}vis}}">\n'
         s += f'\t\t\t\t<sprite depth="1" sprite="menu_empty" color="{{r{i}col}}" type="sliced" width="{W - 12}" height="{h}" pos="6,0" />\n'
         s += f'\t\t\t\t<button name="r{i}sel" depth="2" pos="6,0" width="516" height="{h}" sprite="menu_empty" defaultcolor="[darkGrey]" hoversprite="ui_game_select_row" hovercolor="[mediumGrey]" type="sliced" hoverscale="1.0" on_drag="true" />\n'
-        ih = min(30, h - 10)   # creature icon (U14) and favourite star (U35)
+        ih = min(30, h - 10)   # creature icon and favourite star
         s += f'\t\t\t\t<sprite depth="3" name="r{i}icon" pos="12,-{(h - ih) // 2}" width="{ih}" height="{ih}" sprite="{{r{i}icon}}" color="{{r{i}iconcol}}" visible="{{r{i}iconvis}}" />\n'
         s += f'\t\t\t\t<label depth="3" pos="{18 + ih},-2" width="{504 - ih - 30}" height="{h - 2}" font_size="{fs_text}" text="{{r{i}text}}" color="{{textcol}}" />\n'
         s += f'\t\t\t\t<sprite depth="3" name="r{i}star" pos="496,-{(h - 20) // 2}" width="20" height="20" sprite="ui_game_symbol_star" color="255,210,60,255" visible="{{r{i}fav}}" />\n'
@@ -242,7 +241,7 @@ def name_window():
 
 
 def setup():
-    # New thrall setup (U42): name, mode, auto-heal, auto-revive in one go.
+    # New thrall setup: name, mode, auto-heal, auto-revive in one go.
     w, h = 720, 250
     s = head("windowAzraelBaitSetup", "AzraelBaitSetup", w, h, 17)
     s += lbl(12, -10, w - 24, 34, "{sutitle}", 26)
@@ -276,7 +275,7 @@ def transfer():
 
 
 def help_window():
-    # U20: what every button and command does, a page per topic.
+    # Help: what every button and command does, a page per topic.
     w, h = 980, 470
     s = head("windowAzraelBaitHelp", "AzraelBaitHelp", w, h, 16)
     s += lbl(12, -8, w - 24, 34, "{htitle}", 26)
@@ -292,7 +291,7 @@ def help_window():
 
 
 def compare():
-    # U34: two thralls side by side.
+    # Compare: two thralls side by side.
     w, h = 900, 440
     s = head("windowAzraelBaitCompare", "AzraelBaitCompare", w, h, 16)
     s += lbl(12, -8, w - 24, 34, "{ctitle}", 26)
