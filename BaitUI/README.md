@@ -109,7 +109,7 @@ The buttons send the normal `/thrall` chat commands (they are hidden from other 
 
 
 **1.8.0:** Needs Bait 1.10.0 on the server for the parts marked (1.10.0); with an older server those buttons stay blank.
-- **Thrall page** (1.10.0): select a row and click `Thrall page` (or it opens the first one). It shows level, kills to the next level, deaths, when it was tamed, where it is, HP, mode, the auto toggles, its perks and slots, and what it evolves into. Its buttons: the four perks and `Reset perks`, `Guard here`, `Add patrol point`, `Start/Stop patrol`, `Clear points`, `Scout`, `Evolve`, and your `Blood moon` mode. `Prev`/`Next` step through your thralls.
+- **Thrall page** (1.10.0): select a row and click `Thrall page` (or it opens the first one). It shows level, kills to the next level, deaths, when it was tamed, where it is, HP, mode, the auto toggles, its perks and slots, and what it evolves into. Its buttons: the four perks and `Reset perks`, `Guard here`, `Add patrol point`, `Start/Stop patrol`, `Clear route`, `Scout`, `Evolve`, and your `Blood moon` mode. `Prev`/`Next` step through your thralls.
 - **Search box** at the bottom left of the roster: type part of a name, the creature name or a number. It works with Show and Sort.
 - **Tooltips** on every roster button. Heal, revive, auto-revive, auto-heal and Bring all here show what they cost on this server.
 - **Map markers:** your thralls show on the map and compass (green), and their daycare, guard post or patrol spot too (blue, 1.10.0). `Map: on/off`.

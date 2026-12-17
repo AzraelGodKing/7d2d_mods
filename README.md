@@ -204,8 +204,9 @@ Change the costs and blocks in each craftable's own folder, `Config/Craftables/<
 
 ### Deprecated: Craftable Canvas Signs, Craftable Stained Glass
 
-Both were merged into Azrael Craftables 1.0.0. Their folders (`CraftableSigns/`, `StainedGlass/`)
-stay in the repo for now, but they are no longer built, released or offered on the website.
+Both were merged into Azrael Craftables 1.0.0. They are no longer built, released or offered as
+downloads. Stub `mod.json` and `ModInfo.xml` files stay in `CraftableSigns/` and `StainedGlass/`
+so the website can redirect the old pages here.
 
 ---
 ## Boss Aura Calm
