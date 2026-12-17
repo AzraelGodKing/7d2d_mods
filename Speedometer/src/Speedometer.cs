@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using HarmonyLib;
 using UnityEngine;
 
 public class AzraelSpeedometerMod : IModApi
@@ -12,7 +13,15 @@ public class AzraelSpeedometerMod : IModApi
                 $"Keys: show/hide={SpeedoSettings.KeyName(SpeedoSettings.KeyHide)}, units={SpeedoSettings.KeyName(SpeedoSettings.KeyUnit)}. " +
                 "Type 'speedo' in the console (F1) for options.");
         if (!GameManager.IsDedicatedServer)
-            new HarmonyLib.Harmony("azrael.speedometer").PatchAll(typeof(AzraelSpeedometerMod).Assembly);
+        {
+            var harmony = new Harmony("azrael.speedometer");
+            foreach (Type t in typeof(AzraelSpeedometerMod).Assembly.GetTypes())
+            {
+                if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+                try { harmony.CreateClassProcessor(t).Patch(); }
+                catch (Exception e) { Log.Error("[Speedometer] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+            }
+        }
     }
 }
 

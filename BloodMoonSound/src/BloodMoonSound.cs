@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -34,7 +35,13 @@ public class AzraelBloodMoonSoundMod : IModApi
         UnityEngine.Object.DontDestroyOnLoad(go);
         BmsPlayer.Instance = go.AddComponent<BmsPlayer>();
         go.AddComponent<BmsHud>();
-        new HarmonyLib.Harmony("azrael.bloodmoonsound").PatchAll(typeof(AzraelBloodMoonSoundMod).Assembly);
+        var harmony = new Harmony("azrael.bloodmoonsound");
+        foreach (Type t in typeof(AzraelBloodMoonSoundMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[BloodMoonSound] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
     }
 }
 
