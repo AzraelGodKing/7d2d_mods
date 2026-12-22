@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AzraelBigMagicBox" />
+	<DisplayName value="Big Magic Box" />
+	<Description value="Server-side. A craftable storage box that sorts: drop loot in and close it, and a second later every item goes into the crate nearby that already holds that item. Works inside your land claim or an ally's. Range is up to you: the admin sets the default and the cap, and players can set their own range per box (write Range 15 on its label) or for all their boxes (/bmb range 15). A drop-in replacement for tehAon's Sorting Box: placed boxes keep their items. Players do not install this mod." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>

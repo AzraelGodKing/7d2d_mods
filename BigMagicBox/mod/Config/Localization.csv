@@ -1,0 +1,3 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,english
+sortingBox,blocks,Block,,,"[DECEA3]Storage:[-] Big Magic Box"
+bigMagicBoxDesc,blocks,Block,,,"Put loot in and close it: a second later every item flies into the crate nearby that already holds that item. Anything with no home stays in here.\nWorks inside your land claim or an ally's. Never fills a crate padlocked against you, or one labelled NoSort.\nWrite Range 15 on this box's label to set how far it reaches, or type /bmb range 15 in chat for all your boxes."

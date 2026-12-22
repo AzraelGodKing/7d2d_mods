@@ -1,0 +1,16 @@
+{
+  "slug": "big-magic-box",
+  "name": "Big Magic Box",
+  "game": "7-days-to-die",
+  "description": "A storage box that sorts. Drop loot in, close it, and every item flies into the nearby crate that already holds it. Inside your land claim or an ally's. Admins set the range and its cap; players can pick their own range per box or for all their boxes. Swaps in for tehAon's Sorting Box with placed boxes kept. Server only - players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "big-magic-box-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

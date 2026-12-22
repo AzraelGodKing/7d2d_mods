@@ -30,6 +30,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
 | [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.1 |
 | [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.1 |
+| [Big Magic Box](#big-magic-box) | Code (Harmony) + XML | Server only | 1.0.0 |
 
 Ideas not built yet are kept in [docs/ideas.md](docs/ideas.md).
 
@@ -950,6 +951,92 @@ game's own land claim repair (each block's repair items scaled by how damaged it
 - 1.0.0: first version.
 
 ---
+
+## Big Magic Box
+
+**Server only.** Players install nothing and can leave EasyAntiCheat on. Named by Kats.
+
+A storage box that sorts. Drop a haul in and close it: a second later every item goes into the crate nearby
+that already holds that item, all crates at once. Anything with no home stays in the box, so it doubles as
+your "undecided" pile, and you get a private chat message saying how it went.
+
+How to use it:
+1. Put down a land claim. The box only works inside your claim or an ally's.
+2. Craft a **Big Magic Box** in your backpack (known from the start): 5 forged steel, 20 forged iron,
+   15 mechanical parts, 5 electrical parts. It holds 80 slots (8 x 10).
+3. Give every item a home: put one of it in the crate where it should live. The box never starts new piles,
+   it only tops up crates that already hold that item.
+4. Dump loot in the box and close it.
+
+**Range is up to you.** It's counted from the box in every direction, up and down too. First match wins,
+and nothing goes past the server's `MaxRange`:
+
+| Where the range comes from | How |
+|---|---|
+| That one box | Write `Range 15` (or `Range: 15`, `Range 15m`) anywhere on the box's label |
+| All your boxes | Type `/bmb range 15` in chat (`/bmb range off` goes back to the default) |
+| A perk or buff (overhauls) | The `sorterRange` cvar on the player who closes the box |
+| The block | `MagicSorterRange` in blocks.xml (25) |
+| The server | `DefaultRange` in `settings.txt` (25) |
+
+Whose crates it fills, seen from the player who closed the box. A crate is filled only when all of these hold:
+- it is in that player's land claim or an ally's, whoever placed the crate. Where your claim overlaps a
+  stranger's, nothing there is filled. At a trader only when Trader Protection is "Claimable";
+- its padlock lets that player in. Your own padlocked crates (your private stash) are filled first, then
+  the nearest ones. Locked slots are left alone, in the box and in the crate;
+- its label doesn't have `NoSort` or `Admin` on it (whole word, any case);
+- it was placed by a player (never POI loot, never another magic box), and nobody has it open. An open crate
+  is filled as soon as it's closed, for up to 5 minutes.
+
+Opening the box stops it. A box the server force-closes (the player lagged out) doesn't sort, so the
+player's late copy of the box can't duplicate items.
+
+**Switching from tehAon's Sorting Box:** the block keeps that mod's `sortingBox` name, its
+`sortingBoxStorage` loot list and its `sorterRange` / `sorterSlots` / `sorterDelay` cvars, so boxes already
+placed keep their items and start sorting with this mod. Stop the server, **delete the old `SortingBox`
+folder**, put `AzraelBigMagicBox` in, start it. (Both at once would define the block twice.) Overhaul XML
+that adds `SorterBlock="true"` to its own blocks works too. Settings move to our `settings.txt`.
+
+`settings.txt` (server):
+
+| Setting | Default | |
+|---|---|---|
+| `DefaultRange` | 25 | metres, when nobody picked a range |
+| `MaxRange` | 100 | the most anyone gets, from any source. No built-in cap; only crates in loaded chunks are found |
+| `PlayerRange` | on | let players set ranges with box labels and `/bmb range` |
+| `AllyClaims` / `PartyCountsAsAlly` | on / off | allies' (and party members') claims count like your own |
+| `IgnoreLabels` | NoSort,Admin | crates labelled with one of these words are never filled |
+| `NotifyMode` | chat | `chat` (private message), `tooltip`, `both`, `off` |
+| `SettleSeconds` / `BusyWaitSeconds` | 1 / 300 | wait after a close; how long to wait for a crate that's open |
+| `DefaultDelay` | 0 | seconds between two crates, 0 = all at once |
+| `PlaySounds`, `SoundDistance`, `SoundVolume`, `SoundSpacing` | off, 16, 1, 0.5 | each crate plays its open/close sound as it's filled |
+| `RangeCvar` / `SlotsCvar` / `DelayCvar` | sorterRange / sorterSlots / sorterDelay | player cvars that override the block |
+| `AllowShrink` | off | let a box shrink when its owner's slots cvar drops (overflow drops in a bag) |
+| `Debug` | off | log every sort |
+
+| Command | What it does |
+|---|---|
+| `/bmb` (chat) | How it works, and your current range |
+| `/bmb range <metres>` / `/bmb range off` (chat) | Your range for every box you close |
+| `bmb` (server console) | Show the settings |
+| `bmb reload` (server console) | Re-read `settings.txt` |
+
+Player ranges are saved in `<save>/AzraelBigMagicBox/ranges.txt`.
+
+Good to know:
+- A server-side mod can't send new art, so it uses the game's rolling tool chest, tinted purple.
+- 90 slots per box at most (the loot window's limit). The owner's `sorterSlots` cvar grows a box in place.
+- Vehicles and drones aren't sorted into.
+
+How it works: the mod hooks the server side of the game's container lock (`TEFeatureStorage.OnUnlockedServer`
+for a close, `OnLockResponseServer` for an open, `LockManager.UnlockRequestServer` to spot forced closes).
+A close queues a run; after `SettleSeconds` it walks the storage tile entities in range and moves matching
+stacks, sending each changed container to players once.
+
+Idea credit: tehAon's Sorting Box (MIT). Big Magic Box is our own code and XML.
+
+**Changelog**
+- 1.0.0: first version.
 
 ## Rules for new mods
 
