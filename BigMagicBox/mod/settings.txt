@@ -1,0 +1,64 @@
+# Big Magic Box. The server reads this at startup and when you run:  bmb reload
+# Players do not install this mod.
+
+# ---- Range (metres, counted from the box in every direction, up and down too) ----
+# DefaultRange = how far a box reaches when nobody picked a range.
+# MaxRange     = the most anyone can get, from any source (label, /bmb range, cvar, block). No built-in cap:
+#                set it as high as you like, but only crates in loaded chunks are found and big numbers mean
+#                more crates to check on every close.
+DefaultRange=25
+MaxRange=100
+
+# Let players pick their own range (on/off):
+#   - per box: write "Range 15" (or "Range: 15", "Range 15m") anywhere on the box's label
+#   - for all their boxes: type  /bmb range 15  in chat  (/bmb range off to go back to the default)
+# A box's label wins over the player's /bmb range. Both are capped at MaxRange.
+PlayerRange=on
+
+# ---- Who gets filled ----
+# A box only sorts inside the land claim of the player who closes it (or an ally's), and only fills crates in
+# such a claim. A crate padlocked against that player is never filled.
+# AllyClaims        = allies' land claims count like your own (on/off)
+# PartyCountsAsAlly = party members' land claims count too (needs AllyClaims)
+AllyClaims=on
+PartyCountsAsAlly=off
+
+# A writable crate whose label holds one of these words (whole word, any case) is never filled.
+# Comma separated. Empty = no exceptions.
+IgnoreLabels=NoSort,Admin
+
+# ---- Messages ----
+# How the player who closed the box hears how it went:
+#   chat    = a private message only they see
+#   tooltip = the toolbelt message
+#   both / off
+NotifyMode=chat
+
+# ---- Timing ----
+# Seconds to wait after a box or crate closes before sorting into it (at least 0.5).
+SettleSeconds=1
+# A crate that is open (or just closed) when its turn comes is filled as soon as it is free, for up to this
+# many seconds. 0 = skip it.
+BusyWaitSeconds=300
+# Seconds between two crates being filled. 0 = all at once.
+DefaultDelay=0
+
+# ---- Sounds ----
+# on = each crate plays its own open/close sound as it is filled, nearest first, SoundSpacing seconds apart.
+PlaySounds=off
+SoundDistance=16
+SoundVolume=1
+SoundSpacing=0.5
+
+# ---- Overhaul hooks ----
+# Player cvars that override the block's numbers when above 0 (set them from a perk, book or buff).
+# The same names as tehAon's Sorting Box, so an overhaul that set them keeps working.
+# Range and delay come from the player who closes the box, slots from the box's owner.
+RangeCvar=sorterRange
+SlotsCvar=sorterSlots
+DelayCvar=sorterDelay
+# Let a box shrink when its owner's slots cvar drops. Anything that no longer fits drops in a bag beside it.
+AllowShrink=off
+
+# Log every sort to the server log (on/off). For testing.
+Debug=off

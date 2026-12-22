@@ -50,6 +50,7 @@ on:
           - turret-claim-guard
           - drag-spread
           - repair-pad
+          - big-magic-box
           - k9-death-sound
           - biome-cough-sound
       create_github_release:
