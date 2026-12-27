@@ -375,12 +375,12 @@ public static partial class Thralls
                 var p = W.GetEntity(c.PlayerId) as EntityPlayer;
                 if (rec == null || rec.Active) { carried.RemoveAt(i); CalmCarry(p, false); continue; }
                 if (p == null) continue;
-                int cid = EntityClass.FromString(c.ClassName);
+                int[] cids = PlacedClassIds(c.ClassName);
                 EntityAlive found = null;
                 foreach (var en in W.Entities.list)
                 {
                     var ea = en as EntityAlive;
-                    if (ea == null || ea.entityId <= c.MaxId || ea.entityClass != cid || ea.IsDead() || Live.ContainsKey(ea.entityId)) continue;
+                    if (ea == null || ea.entityId <= c.MaxId || Array.IndexOf(cids, ea.entityClass) < 0 || ea.IsDead() || Live.ContainsKey(ea.entityId)) continue;
                     if ((ea.position - p.position).magnitude > 10f) continue;
                     found = ea; break;
                 }
@@ -392,7 +392,8 @@ public static partial class Thralls
                 dirty = true;
                 // A tamed chicken is always swapped for a fresh one: the player's game marks the chicken it just put down as
                 // distressed (it clucks in distress every few seconds and gets a map marker) and only the swap clears that.
-                if (LookWrong(found, rec) || CalmChicken(c.ClassName))
+                // 1.18.2: also when it came back as another class (a tame rabbit): the thrall is respawned as its own class.
+                if (LookWrong(found, rec) || CalmChicken(c.ClassName) || found.entityClass != cids[0])
                 {
                     // the placed creature came out in another outfit colour: swap it for one with the thrall's own look
                     var at = found.position;
@@ -449,7 +450,45 @@ public static partial class Thralls
 
     public static bool CalmChicken(string className)
     {
-        return BaitConfig.ThrallChickensCalm && !string.IsNullOrEmpty(className) && className.IndexOf("chicken", StringComparison.OrdinalIgnoreCase) >= 0;
+        // 1.18.2: rabbits too (Azrael Tame Rabbits makes them grabbable; its rabbit stress buff reads the same azrCalmCarry flag)
+        return BaitConfig.ThrallChickensCalm && !string.IsNullOrEmpty(className)
+            && (className.IndexOf("chicken", StringComparison.OrdinalIgnoreCase) >= 0 || className.IndexOf("rabbit", StringComparison.OrdinalIgnoreCase) >= 0);
+    }
+
+    // 1.18.2: what a carried creature turns into when it is put down. Usually its own class, but a held item can spawn
+    // another one (Azrael Tame Rabbits puts a grabbed animalRabbit down as animalRabbitTame). Read from the pickup item's
+    // PickedUpEntityName / PickedUpAltEntityName so a carried thrall is still found and swapped back when it is placed.
+    static readonly Dictionary<string, int[]> placedIds = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase);
+
+    static int[] PlacedClassIds(string className)
+    {
+        int[] ids;
+        if (placedIds.TryGetValue(className, out ids)) return ids;
+        var list = new List<int>();
+        try
+        {
+            int cid = EntityClass.FromString(className);
+            list.Add(cid);
+            EntityClass ec;
+            if (EntityClass.list.TryGetValue(cid, out ec) && ec != null && !string.IsNullOrEmpty(ec.PickupItem))
+            {
+                var ic = ItemClass.GetItemClass(ec.PickupItem);
+                if (ic != null && ic.Properties != null)
+                {
+                    foreach (var key in new[] { "PickedUpEntityName", "PickedUpAltEntityName" })
+                    {
+                        string v;
+                        if (!ic.Properties.Values.TryGetValue(key, out v) || string.IsNullOrEmpty(v)) continue;
+                        int id = EntityClass.FromString(v);
+                        if (EntityClass.list.ContainsKey(id) && !list.Contains(id)) list.Add(id);
+                    }
+                }
+            }
+        }
+        catch (Exception ex) { Dbg("placed ids: " + ex.Message); }
+        ids = list.ToArray();
+        placedIds[className] = ids;
+        return ids;
     }
 
     static void CalmCarry(EntityPlayer p, bool on)
