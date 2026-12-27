@@ -161,6 +161,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "big-magic-box",
+    "modDir": "BigMagicBox",
+    "zipName": "AzraelBigMagicBox",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "k9-death-sound",
     "modDir": "K9DeathSound",
     "zipName": "AzraelK9DeathSound",

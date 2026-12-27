@@ -1,0 +1,11 @@
+<configs>
+	<!-- Known from the start, crafted in the backpack. -->
+	<append xpath="/recipes">
+		<recipe name="sortingBox" count="1" tags="packMuleCrafting">
+			<ingredient name="resourceForgedSteel" count="5"/>
+			<ingredient name="resourceForgedIron" count="20"/>
+			<ingredient name="resourceMechanicalParts" count="15"/>
+			<ingredient name="resourceElectricParts" count="5"/>
+		</recipe>
+	</append>
+</configs>
