@@ -34,6 +34,11 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.18.1
+
+- **Tamed Bitch bosses stop screaming.** PROJECT Z's Bitch mini-boss carries a hidden buff that plays her scream every 8 seconds for as long as she lives. Once she is your thrall that buff is taken off (and refused if she gets it again on a respawn), so she is quiet. Wild Bitches still scream.
+- It covers any creature buff that does nothing but replay a sound on a timer, so other mods' looping-noise buffs on thralls go quiet too. One-off sounds and normal attack, hurt and idle noises are unchanged. `ThrallsQuietSounds=false` turns it off.
+
 ## New in 1.18.0
 
 - **Thralls stay out of your way.** Followers no longer walk right up to you: each one goes to its own spot behind you, fanned out to the sides, so they don't crowd you or each other (`FollowBehind=false` goes back to walking straight to you).

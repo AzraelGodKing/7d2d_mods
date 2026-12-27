@@ -73,6 +73,7 @@ public static class BaitConfig
     public static float TransferRange = 20f;    // both players have to be this close to each other to offer and to accept
     public static int TransferOfferSeconds = 60; // how long an offer waits for /thrall accept
     public static bool ThrallsStripAuras = true;   // thralls lose aura buffs that put effects on everything near them (PROJECT Z elite radiation, boss auras)
+    public static bool ThrallsQuietSounds = true;  // 1.18.1: thralls lose buffs that only replay a sound on a timer (PROJECT Z Bitch's scream every 8 s)
     public static bool GiveWay = true;          // 1.18.0: thralls not fighting step aside when a player comes close or walks/aims their way
     public static float GiveWayRadius = 2.5f;   // ...closer than this to any player
     public static float GiveWayAhead = 6f;      // ...or this close in front of a player who is walking or aiming at them
