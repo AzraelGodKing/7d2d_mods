@@ -42,6 +42,7 @@ on:
           - slot-lock-fix
           - craftables
           - no-ding-sound
+          - tame-rabbits
           - stress-dysentery-fix
           - boss-aura-calm
           - backpack-plus

@@ -1,0 +1,14 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,english
+animalRabbitTame,entityclasses,Entity,,,Tame Rabbit
+azrWildRabbit,items,Item,,,Rabbit
+azrWildRabbitDesc,items,Item,,,"You caught a rabbit!\n\nPut it down and it stays tame: it hops around where you left it and no longer runs from you.\nPlace it in a Rabbit Hutch to make leather and animal fat. Two rabbits in a hutch may make another rabbit!"
+azrDomesticRabbit,items,Item,,,Domestic Rabbit
+azrDomesticRabbitDesc,items,Item,,,Place it in a Rabbit Hutch to make leather and animal fat. Can be scrapped for raw meat.
+azrRabbitHutch,blocks,Block,,,Rabbit Hutch
+azrRabbitHutchDesc,blocks,Block,,,"Slowly makes Leather, Animal Fat and Rabbits when the Nesting Box is installed.\nCatch Rabbits and place them in the slots.\nFuel with Chicken Feed.\nWorks best outdoors or with 6 air blocks above it.\nRepair with Forged Iron."
+xuiAzrRabbitHutch,UI,XUI,,,Rabbit Hutch
+xuiAzrRabbits,UI,XUI,,,Rabbits
+azrBuffRabbitStressName,buffs,Buff,,,Your rabbit is distressed.
+azrBuffRabbitStressDesc,buffs,Buff,,,"The level of stress on the held rabbit. Moving builds it up, running faster, sneaking slowly. Standing still calms it down."
+azrBuffRabbitStressTooltip,buffs,Buff,,,Your rabbit is distressed
+overlayChickenGrab,PlayerMoveController.cs,Label,,,Press [action:local:Activate][action:permanent:Activate] to Grab

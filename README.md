@@ -12,6 +12,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
+| [Tame Rabbits](#tame-rabbits) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
 | [Boss Aura Calm](#boss-aura-calm) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
@@ -1081,6 +1082,39 @@ Rules:
 |---|---|
 | `butcher` | Show the setup and what one chicken gives |
 | `butcher reload` | Re-read `settings.txt`, takes effect right away |
+
+**Changelog**
+- 1.0.0: first version.
+
+---
+
+## Tame Rabbits
+
+**Server only.** XML only: the server sends it to players, so they install nothing and can leave EasyAntiCheat on.
+Works with or without PROJECT Z.
+
+- **Grab rabbits.** Walk up to a wild rabbit bare-handed and press E, the same as a chicken. Wild rabbits still
+  run from players, so sneak up on them.
+- **Tame once put down.** Switch slots (or put it in a hutch) to put the rabbit down. That rabbit is a **Tame Rabbit**:
+  it stays where you left it and hops around nearby, and it no longer runs from players. It still runs from
+  zombies, bandits, predators and when hurt, and it can be killed and harvested like any rabbit. Grab it again any time.
+- **Carry stress.** Carrying a rabbit builds stress like a chicken: moving builds it, running triples it, sneaking
+  and standing still calm it. At full stress the game's chicken stress event fires (Sandbox option
+  "Chicken Full Stress Event"). On Random a rabbit is dropped, brings a zombie horde (game stage 15+) or enrages
+  nearby zombies; the angry chicken and murder chickens events are turned off for rabbits.
+- **Bait thralls don't stress.** A rabbit that is one of your Bait thralls never builds stress (needs Bait 1.18.2 or newer).
+- **Rabbit Hutch.** Works like the chicken coop and takes the coop's Lamp, Run and Nesting Box. Put rabbits in, fuel with
+  Chicken Feed. Makes Leather and Animal Fat every in-game day, and a Domestic Rabbit every 3 days with 2 rabbits in.
+  Recipe: the coop's (200 polymers, 100 wood, 50 nails, 10 forged iron, 8 duct tape) plus 10 leather. Unlocks with the
+  coop in the Workstations crafting skill.
+- Domestic Rabbits go back into a hutch or scrap into raw meat.
+
+Looks: the game has no model for a rabbit held in your hands, and a new model would mean every player installs the
+mod. It uses the game's own posed rabbit (the one the rabbit sleeper block shows), so it may sit oddly in the hands.
+The hutch uses the chicken coop's model and a tinted coop icon. The "Grab the Chicken" prompt now reads just "Grab",
+since it shows for rabbits too.
+
+To change what the hutch makes, edit `OutputTypes` and `Outputs` in `Config/blocks.xml`.
 
 **Changelog**
 - 1.0.0: first version.
