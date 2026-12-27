@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using HarmonyLib;
 using UnityEngine;
 
 // It reuses the vanilla Combine Station's tile entity and screen (TEFeatureCombine / "combine" window group);
@@ -16,7 +17,13 @@ public class AzraelUpgradeBenchMod : IModApi
             return;
         }
         ModUpgrades.Load(System.IO.Path.Combine(_modInstance.Path, "upgrades.txt"));
-        new HarmonyLib.Harmony("azrael.upgradebench").PatchAll(typeof(AzraelUpgradeBenchMod).Assembly);
+        var harmony = new Harmony("azrael.upgradebench");
+        foreach (Type t in typeof(AzraelUpgradeBenchMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[UpgradeBench] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out("[UpgradeBench] Loaded.");
     }
 }

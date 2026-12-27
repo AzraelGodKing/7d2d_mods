@@ -1,9 +1,7 @@
 using System;
 using UnityEngine;
 
-// Player side, on screen: the blood moon countdown line (U01), the warning banner (U02),
-// the red edge pulse at horde start (U03) and the settings window (U12). Drawn with Unity's
-// immediate-mode GUI, so it needs no XUi files and works next to any UI mod.
+// Immediate-mode GUI: no XUi files, so it works next to any UI mod and a dedicated server has nothing to send.
 public class BmsHud : MonoBehaviour
 {
     public static BmsHud Instance;

@@ -3,23 +3,9 @@ using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 
-// Drag Spread: click-and-drag a held stack across inventory slots (client side).
-//
-// How it plays: pick up a stack so it is on the cursor. Hold a mouse button on a slot and sweep over more
-// slots, then let go.
-//   Left button  = split the stack evenly over the slots you swept. Any odd items go one each to the
-//                  first slots, so the whole stack is placed (unless the slots run out of room).
-//   Right button = put 1 item in each slot you swept. The rest stays on the cursor.
-// Empty slots are filled and stacks of the same item are topped up. Slots the drag will fill get a white border.
-// A click without a drag (press and release on one slot) is left to the game, so vanilla clicks are unchanged.
-//
-// How it works: every slot is an XUiC_ItemStack and the game runs XUiC_ItemStack.Update on each visible slot
-// every frame. A prefix on it watches the mouse: a press on a slot while holding a stack starts a drag, every
-// slot the mouse passes over with the button still down is recorded, and on release the stack is shared out by setting each
-// slot's ItemStack. That setter fires the slot's SlotChangedEvent, which is the same path a normal click uses
-// to write into the backpack, toolbelt or container (and the game syncs containers to the server from there).
-// Vanilla only places a held stack when the press and release happen on the same slot, so a real drag (two or
-// more slots) never triggers the vanilla click as well.
+// Harmony prefix on XUiC_ItemStack.Update. NGUI stops updating hover while a button is held, so the drag
+// follows UICamera.mouse0.current. Setting ItemStack fires SlotChangedEvent (the same path as a click).
+// Vanilla only places a held stack on press-and-release of one slot, so a real drag never also clicks.
 public class AzraelDragSpread : IModApi
 {
     public const string Tag = "[DragSpread]";

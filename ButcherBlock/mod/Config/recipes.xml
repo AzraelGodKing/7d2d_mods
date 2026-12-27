@@ -1,0 +1,11 @@
+<configs>
+	<!-- Expensive on purpose: it skips the knife work and still gets your harvesting perk bonus. -->
+	<append xpath="/recipes">
+		<recipe name="azrButcherBlock" count="1" craft_time="240" craft_area="workbench">
+			<ingredient name="resourceForgedSteel" count="1500"/>
+			<ingredient name="resourceMechanicalParts" count="200"/>
+			<ingredient name="resourceWood" count="500"/>
+			<ingredient name="meleeWpnBladeT1HuntingKnife" count="1"/>
+		</recipe>
+	</append>
+</configs>

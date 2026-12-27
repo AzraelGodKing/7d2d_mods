@@ -124,7 +124,7 @@ Stop guarding|Bewachen beenden|Dejar de vigilar|Arrêter la garde|Parar de vigia
 Add patrol point|Streifenpunkt hinzu|Añadir punto|Ajouter un point|Adicionar ponto
 Start patrol|Streife starten|Empezar patrulla|Lancer la patrouille|Iniciar patrulha
 Stop patrol|Streife beenden|Parar patrulla|Arrêter la patrouille|Parar patrulha
-Clear points|Punkte löschen|Borrar puntos|Effacer les points|Limpar pontos
+Clear route|Route löschen|Borrar ruta|Effacer l'itinéraire|Limpar rota
 Scout|Erkunden|Explorar|Éclaireur|Explorar
 Evolve|Entwickeln|Evolucionar|Évoluer|Evoluir
 Scream|Schreien|Gritar|Crier|Gritar
@@ -157,7 +157,7 @@ Bring all|Alle holen|Traer todos|Tout amener|Trazer todos
 Bring|Holen|Traer|Amener|Trazer
 Owned|Besitz|Propios|Possédés|Possuídos
 Active|Aktiv|Activos|Actifs|Ativos
-Tamed only|Nur gezähmte|Solo domados|Apprivoisés|Só domados
+Only ones I have|Nur meine|Solo las mías|Seulement les miens|Só os meus
 Reset|Zurücksetzen|Reiniciar|Réinitialiser|Zerar
 Cap|Limit|Límite|Limite|Limite
 ";

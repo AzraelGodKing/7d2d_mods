@@ -1,0 +1,38 @@
+<configs>
+	<!--
+		Carry stress for a held rabbit. The game works the meter out on the player's own machine (the stressTimer
+		cvar) for whatever buff the held item names, so this is the chicken's buffChickenStress with rabbit text.
+
+		Bait thralls: when the rabbit you grab is one of your Bait thralls, Bait (1.18.2 and newer) sets
+		azrCalmCarry=1 on you, and this keeps the meter at 0, so a tamed rabbit never stresses. Without Bait the
+		cvar is never set and this group does nothing.
+	-->
+	<append xpath="/buffs">
+		<buff name="azrBuffRabbitStress" name_key="azrBuffRabbitStressName" description_key="azrBuffRabbitStressDesc" icon="ui_game_symbol_tracking_rabbit" icon_color="255,255,255">
+			<stack_type value="ignore"/>
+			<update_rate value="0.1"/>
+			<display_value_key value="buffChickenStressNameShort"/>
+			<display_value value="%stressAmount"/>
+			<display_value_format value="Percent"/>
+
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="azrBuffRabbitStressTooltip"/>
+			</effect_group>
+
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="azrBuffRabbitStress">
+					<requirement name="!HoldingItemHasTags" tags="azrRabbit"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="%stressAmount"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="stressTimer"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="RemoveCVar" cvar="azrCalmCarry"/>
+			</effect_group>
+
+			<effect_group>
+				<requirement name="CVarCompare" cvar="azrCalmCarry" operation="GT" value="0"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="stressTimer" operation="set" value="0"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="%stressAmount" operation="set" value="0"/>
+			</effect_group>
+		</buff>
+	</append>
+</configs>

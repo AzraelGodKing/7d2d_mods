@@ -1,0 +1,62 @@
+<configs>
+	<!--
+	  Big Magic Box. The block is called "sortingBox" on purpose: that is the name tehAon's Sorting Box uses, so a
+	  server can swap that mod for this one and every box already placed keeps working with its items.
+	  Same three composite features in the same order (storage, padlock, label), so saved boxes read back as is.
+
+	  Any storage block with MagicSorter (or the old SorterBlock) = true sorts. MagicSorterRange / Slots / Delay
+	  (or SorterRange / Slots / Delay) are the block's own numbers. Plain properties only: a client that installed
+	  nothing has to understand this block.
+	-->
+	<append xpath="/blocks">
+		<block name="sortingBox">
+			<property name="CreativeMode" value="Player"/>
+			<property name="Class" value="CompositeTileEntity"/>
+			<property class="CompositeFeatures">
+				<property class="TEFeatureStorage">
+					<property name="LootList" value="sortingBoxStorage"/>
+				</property>
+				<property class="TEFeatureLockable"/>
+				<property class="TEFeatureSignable">
+					<property name="LineCount" value="3"/>
+					<property name="LineWidth" value="0.55"/>
+					<property name="LineSpacing" value="1"/>
+					<property name="FontSize" value="90"/>
+				</property>
+			</property>
+
+			<property name="MagicSorter" value="true"/>
+			<property name="MagicSorterRange" value="25"/>
+			<property name="MagicSorterSlots" value="80"/>
+			<property name="MagicSorterDelay" value="0"/>
+
+			<property name="DescriptionKey" value="bigMagicBoxDesc"/>
+			<property name="Shape" value="ModelEntity"/>
+			<property name="Model" value="@:Entities/LootContainers/rollingToolChestClosedPrefab.prefab"/>
+			<property name="TintColor" value="7A4FB0"/>
+			<property name="CustomIcon" value="cntRollingToolBoxClosedWhite"/>
+			<property name="CustomIconTint" value="7A4FB0"/>
+			<property name="Place" value="TowardsPlacerInverted"/>
+			<property name="AllowedRotations" value="Basic90"/>
+			<property name="Path" value="solid"/>
+			<property name="WaterFlow" value="permitted"/>
+			<property name="Material" value="MwoodReinforced"/>
+			<property name="MaxDamage" value="500"/>
+			<property name="FuelValue" value="300"/>
+			<property name="SoundPlace" value="cratewood_place"/>
+			<property name="SoundPickup" value="cratewood_grab"/>
+			<property class="RepairItems">
+				<property name="resourceWood" value="10"/>
+			</property>
+			<drop event="Destroy" name="resourceWood" count="1,3"/>
+			<drop event="Fall" name="terrDestroyedWoodDebris" count="1" prob="0.75" stick_chance="1"/>
+			<!-- Craft only: no trader sells it and traders don't buy it back. -->
+			<property name="EconomicValue" value="300"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="Group" value="Basics,Building,advBuilding"/>
+			<property name="FilterTags" value="MC_playerBlocks,SC_decor"/>
+			<property name="SortOrder1" value="B107"/>
+			<property name="SortOrder2" value="0000"/>
+		</block>
+	</append>
+</configs>

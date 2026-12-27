@@ -73,7 +73,13 @@ public static class BaitConfig
     public static float TransferRange = 20f;    // both players have to be this close to each other to offer and to accept
     public static int TransferOfferSeconds = 60; // how long an offer waits for /thrall accept
     public static bool ThrallsStripAuras = true;   // thralls lose aura buffs that put effects on everything near them (PROJECT Z elite radiation, boss auras)
-    public static bool ThrallChickensCalm = true;   // 1.17.4: carrying a tamed chicken never builds chicken stress (no freak-out events), and it is put down calm
+    public static bool ThrallsQuietSounds = true;  // 1.18.1: thralls lose buffs that only replay a sound on a timer (PROJECT Z Bitch's scream every 8 s)
+    public static bool GiveWay = true;          // 1.18.0: thralls not fighting step aside when a player comes close or walks/aims their way
+    public static float GiveWayRadius = 2.5f;   // ...closer than this to any player
+    public static float GiveWayAhead = 6f;      // ...or this close in front of a player who is walking or aiming at them
+    public static float GiveWayAngle = 30f;     // ...within this many degrees either side of where the player is heading
+    public static bool FollowBehind = true;     // 1.18.0: followers walk to their own spot behind and beside you, not onto you
+    public static bool ThrallChickensCalm = true;   // 1.17.4: carrying a tamed chicken never builds chicken stress (no freak-out events), and it is put down calm; 1.18.2: rabbits too
     public static bool ThrallsKeepLook = true;   // 1.17.1: thralls respawn in the outfit colour they were tamed in (false: a new random colour each spawn, like before)
     public static bool ThrallsSpareBlocks = true;   // true: thralls never damage blocks (swings, spit and other shots, explosions such as a Demolisher's)
     public static bool BleedCanKillThralls = false; // false: bleeding (and other blood loss) stops at 1 HP on a thrall; only a real hit can finish it
@@ -270,7 +276,7 @@ public static class BaitConfig
     static Dictionary<string, int> DefaultAnimalFeeds()
     {
         var d = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        const string s = "animalChicken:1,animalRabbit:1,animalSnake:2,animalPig:2,animalStag:2,animalDoe:2,animalBoar:3,animalCoyote:3,"
+        const string s = "animalChicken:1,animalRabbit:1,animalRabbitTame:1,animalSnake:2,animalPig:2,animalStag:2,animalDoe:2,animalBoar:3,animalCoyote:3,"
                        + "animalBearSmall:4,animalWolf:4,animalZombieDog:4,animalZombieVulture:4,animalMountainLion:5,animalZombieBoar:5,"
                        + "animalBear:6,animalZombieVultureRadiated:6,animalDireWolf:8,animalZombieBear:8";
         ReadFeedList(d, s);

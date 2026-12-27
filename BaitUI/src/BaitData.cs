@@ -5,10 +5,8 @@ using System.IO;
 using HarmonyLib;
 using UnityEngine;
 
-// Azrael's Bait UI: the optional client side of Zombie and Animal Bait. A roster window (Home key), name tags with HP
-// bars over your thralls, a small party list, a "fed x/y" tag over creatures you are taming, and an admin window.
-// It only talks to the Bait mod on the server through the normal /thrall chat commands; the server mod sends
-// the data back as hidden whispers that this mod swallows before they reach the chat window.
+// Talks to the server through /thrall commands; the server replies as hidden whispers that this
+// mod swallows before they reach the chat window.
 
 public class AzraelBaitUIMod : IModApi
 {
@@ -20,7 +18,13 @@ public class AzraelBaitUIMod : IModApi
         if (GameManager.IsDedicatedServer) return;
         BaitXui.Mod = _modInstance;
         UiSettings.Load();
-        new Harmony("azrael.baitui").PatchAll(typeof(AzraelBaitUIMod).Assembly);
+        var harmony = new Harmony("azrael.baitui");
+        foreach (Type t in typeof(AzraelBaitUIMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[BaitUI] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         var go = new GameObject("AzraelBaitUI");
         UnityEngine.Object.DontDestroyOnLoad(go);
         go.AddComponent<BaitHud>();

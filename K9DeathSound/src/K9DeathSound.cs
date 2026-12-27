@@ -26,7 +26,13 @@ public class AzraelK9DeathSoundMod : IModApi
         var go = new GameObject("AzraelK9DeathSound");
         UnityEngine.Object.DontDestroyOnLoad(go);
         K9Player.Instance = go.AddComponent<K9Player>();
-        new Harmony("azrael.k9deathsound").PatchAll(typeof(AzraelK9DeathSoundMod).Assembly);
+        var harmony = new Harmony("azrael.k9deathsound");
+        foreach (Type t in typeof(AzraelK9DeathSoundMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[K9DeathSound] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out("[K9DeathSound] Loaded.");
     }
 }

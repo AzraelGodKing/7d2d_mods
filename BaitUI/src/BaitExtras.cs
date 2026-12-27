@@ -4,9 +4,7 @@ using System.Globalization;
 using System.IO;
 using UnityEngine;
 
-// Bait UI 1.9.0: the session summary, tracking, the tame banner, the new thrall setup popup, the bestiary and the bait crafting shortcut.
-
-// What happened since you joined (U57). Written to AzraelBaitUI-sessions.txt (in the game's user data folder) when you leave.
+// Written to AzraelBaitUI-sessions.txt (in the game's user data folder) when you leave.
 public static class Session
 {
     public static int Kills, LevelUps, Deaths, Tamed;
@@ -71,10 +69,10 @@ public static class Session
 
 public static class Extras
 {
-    public static int TrackIdx = -1;   // the thrall with a compass marker at any distance (U52)
-    public static string Banner;       // U48
+    public static int TrackIdx = -1;   // the thrall with a compass marker at any distance
+    public static string Banner;
     public static float BannerAt = -100f;
-    public static int SetupIdx = -1;   // a thrall waiting for the setup popup (U42)
+    public static int SetupIdx = -1;   // a thrall waiting for the setup popup
     static float craftUntil;
 
     public static void ToggleTrack(UiThrall t)
@@ -87,7 +85,7 @@ public static class Extras
     {
         if (UiSettings.TameBanner)
         {
-            B5.Toast(L.T("Tamed") + ": " + B5.Badge(B5.TierOf(n)) + n.Pretty + (n.Alpha ? " (Alpha!)" : "") + (n.Level > 0 ? "   Lv " + n.Level : ""), new Color(1f, 0.84f, 0.3f));   // U27: where and how long the toast shows is a setting
+            B5.Toast(L.T("Tamed") + ": " + B5.Badge(B5.TierOf(n)) + n.Pretty + (n.Alpha ? " (Alpha!)" : "") + (n.Level > 0 ? "   Lv " + n.Level : ""), new Color(1f, 0.84f, 0.3f));   // where and how long the toast shows is a setting
             try { Audio.Manager.PlayInsidePlayerHead("ui_skill_purchase"); } catch { }
         }
         if (UiSettings.SetupPopup) SetupIdx = n.Idx;
@@ -113,7 +111,6 @@ public static class Extras
         }
     }
 
-    // U58: crafting, filtered to the bait recipes.
     public static void OpenBaitCrafting(XUi xui)
     {
         var p = BaitData.Me;
@@ -154,7 +151,6 @@ public static class Extras
         catch { return 0; }
     }
 
-    // U39: the roster and thrall page windows scale with the Window size setting.
     public static void ApplyScale(XUiView v)
     {
         try { if (v != null && v.UiTransform != null) v.UiTransform.localScale = Vector3.one * Mathf.Clamp(UiSettings.WinScale, 0.6f, 1.4f); }
@@ -195,7 +191,7 @@ public static class Extras
     }
 }
 
-// U42: a new thrall's name, mode and auto boxes in one go. Referenced as controller="AzraelBaitSetup, AzraelBaitUI".
+// New thrall setup. Referenced as controller="AzraelBaitSetup, AzraelBaitUI".
 public class XUiC_AzraelBaitSetup : XUiController
 {
     int mode;
@@ -269,7 +265,7 @@ public class XUiC_AzraelBaitSetup : XUiController
     }
 }
 
-// U43: every creature you can tame, the meals it needs, and how many you have. Referenced as controller="AzraelBaitBestiary, AzraelBaitUI".
+// Bestiary. Referenced as controller="AzraelBaitBestiary, AzraelBaitUI".
 public class XUiC_AzraelBaitBestiary : XUiController
 {
     const int Rows = 12;
@@ -371,7 +367,7 @@ public class XUiC_AzraelBaitBestiary : XUiController
     }
 }
 
-// U57: the session summary window. Referenced as controller="AzraelBaitSummary, AzraelBaitUI".
+// Session summary. Referenced as controller="AzraelBaitSummary, AzraelBaitUI".
 public class XUiC_AzraelBaitSummary : XUiController
 {
     float next;

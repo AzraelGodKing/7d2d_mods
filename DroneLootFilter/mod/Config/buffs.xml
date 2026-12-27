@@ -1,0 +1,13 @@
+<configs>
+	<!--
+		Never given to anyone. It only tells players who installed this mod on their own game (for the Drone window
+		and storage light) that the server runs Drone Loot Filter, so they don't ask a server that would show the
+		request in everyone's chat. The server sends it to every player with the rest of its config, which is harmless.
+	-->
+	<append xpath="/buffs">
+		<buff name="azraelDroneLootFilterMarker" hidden="true">
+			<stack_type value="ignore" />
+			<duration value="1" />
+		</buff>
+	</append>
+</configs>

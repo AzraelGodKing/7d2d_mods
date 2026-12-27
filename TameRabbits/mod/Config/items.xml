@@ -1,0 +1,80 @@
+<configs>
+	<!--
+		The rabbit in your hands. Built the same way as the game's wildChicken: it uses the game's carried-animal
+		code (stress meter, put down on switching slots, goes into a hutch as a catalyst).
+
+		Model: the game has no "rabbit in hands" model, and a new model would make players install the mod.
+		This uses the game's own posed rabbit (the one the rabbit sleeper block shows), so the server stays the
+		only install. Its fit in the hands is untested.
+
+		Full stress uses the game's chicken stress events (Sandbox option "Chicken Full Stress Event"). Angry
+		chicken and murder chickens would make no sense for a rabbit, so their game stage is set out of reach:
+		on "Random" a stressed rabbit gets dropped, or brings a zombie horde, or enrages nearby zombies.
+	-->
+	<append xpath="/items">
+		<item name="azrWildRabbit">
+			<property name="Class" value="ItemClassWildChicken"/>
+			<property name="CreativeMode" value="None"/>
+			<property name="HoldType" value="88"/>
+			<property name="Tags" value="azrRabbit"/>
+			<property name="Meshfile" value="@:Entities/Animals/Rabbit/sleeperPose/idleSleeperRabbit.fbx"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="CustomIcon" value="wildChicken"/>
+			<property name="CustomIconTint" value="c8a27a"/>
+			<property name="Material" value="MfoodRawMeat"/>
+			<property name="Stacknumber" value="1"/>
+			<property name="Weight" value="11"/>
+			<property name="EconomicValue" value="0"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="Group" value="Resources"/>
+			<property name="DegradationBreaksAfter" value="false"/>
+			<property name="SoundPickup" value="leather_grab"/>
+			<property name="SoundPlace" value="leather_place"/>
+			<property name="RestrictedMove" value="true,CollectorCatalysts,ToolBelt"/>
+			<property name="Candrop" value="false"/>
+			<property name="FreakoutTime" value="5000"/>
+			<property name="SneakModifier" value="-0.1"/>
+			<property name="RunModifier" value="3"/>
+			<property name="DecayModifier" value=".5"/>
+			<property name="NoScrapping" value="true"/>
+			<property name="PickupStressCVar" value="stressTimer"/>
+			<property name="PickedUpEntityName" value="animalRabbitTame"/>
+			<property name="PickedUpAltEntityName" value="animalRabbit"/>
+			<property name="PickupSound" value="leather_grab"/>
+			<property name="DropSound" value="leather_place"/>
+			<property name="DropSoundMaxStress" value="rabbitpain"/>
+			<property name="StressSound" value="rabbitpain"/>
+			<property name="MaxStressSound" value="rabbitpain"/>
+			<property name="DropEntityBuff" value="buffChickenStressChicken"/>
+			<property name="PickupPlayerBuff" value="azrBuffRabbitStress"/>
+			<property name="ZombieHordeGS" value="15"/>
+			<property name="AngryChickenGS" value="100000"/>
+			<property name="MurderChickensGS" value="100000"/>
+			<property name="FullStressDropStress" value="40000"/>
+			<effect_group>
+				<passive_effect name="ModSlots" operation="base_set" value="0"/>
+				<triggered_effect trigger="onSelfHoldingItemCreated" action="AddBuff" buff="azrBuffRabbitStress"/>
+			</effect_group>
+		</item>
+
+		<!-- What the hutch turns a rabbit into, and what it breeds. Like the domesticated chicken: put it in a hutch,
+		     or scrap it for raw meat. -->
+		<item name="azrDomesticRabbit">
+			<property name="CreativeMode" value="Player"/>
+			<property name="HoldType" value="88"/>
+			<property name="Tags" value="azrDomesticRabbit"/>
+			<property name="Meshfile" value="@:Entities/Animals/Rabbit/sleeperPose/idleSleeperRabbit.fbx"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="CustomIcon" value="domesticatedChicken"/>
+			<property name="CustomIconTint" value="c8a27a"/>
+			<property name="Material" value="MfoodRawMeat"/>
+			<property name="Stacknumber" value="1"/>
+			<property name="Weight" value="11"/>
+			<property name="EconomicValue" value="150"/>
+			<property name="Group" value="Resources"/>
+			<property name="DegradationBreaksAfter" value="false"/>
+			<property name="SoundPickup" value="leather_grab"/>
+			<property name="SoundPlace" value="leather_place"/>
+		</item>
+	</append>
+</configs>

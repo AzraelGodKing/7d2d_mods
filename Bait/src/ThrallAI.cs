@@ -5,7 +5,8 @@ using UnityEngine;
 // Follow-the-owner task injected into a thrall's AI list (custom tasks can't be named in XML).
 public class EAIFollowMaster : EAIBase
 {
-    Vector3 lastGoal;
+    Vector3 lastGoal, spot;
+    bool planned;
     float nextRepath;
 
     public EAIFollowMaster() { MutexBits = 3; }
@@ -24,22 +25,25 @@ public class EAIFollowMaster : EAIBase
         return Thralls.Live.TryGetValue(theEntity.entityId, out lt) && lt.Hold;
     }
 
+    static float Flat(Vector3 d) { d.y = 0f; return d.magnitude; }
+
     public override bool CanExecute()
     {
         var o = Owner();
         if (o == null || Held()) return false;
         if (theEntity.GetAttackTarget() != null) return false;
-        return (o.position - theEntity.position).magnitude > Thralls.FollowDistanceFor(theEntity.entityId);
+        return (o.position - theEntity.position).magnitude > Thralls.FollowStartDistance(theEntity);
     }
 
     public override bool Continue()
     {
         var o = Owner();
         if (o == null || Held() || theEntity.GetAttackTarget() != null) return false;
+        if (planned && BaitConfig.FollowBehind && Flat(spot - theEntity.position) < 1.2f) return false;   // at its spot behind the owner
         return (o.position - theEntity.position).magnitude > Thralls.FollowDistanceFor(theEntity.entityId) * 0.6f;
     }
 
-    public override void Start() { nextRepath = 0f; }
+    public override void Start() { nextRepath = 0f; planned = false; }
 
     public override void Update()
     {
@@ -52,18 +56,21 @@ public class EAIFollowMaster : EAIBase
             theEntity.SetPosition(Thralls.BehindOwner(o));
             return;
         }
-        if (Time.time >= nextRepath || (lastGoal - o.position).sqrMagnitude > 9f)
+        if (!planned || Time.time >= nextRepath || (lastGoal - o.position).sqrMagnitude > 9f)
         {
+            planned = true;
             lastGoal = o.position;
             nextRepath = Time.time + 1.5f;
+            // 1.18.0: walk to its own spot behind the owner instead of onto the owner (FollowBehind)
+            spot = Thralls.FollowSpot(theEntity, o, Thralls.FollowDistanceFor(theEntity.entityId));
             // sneak follow: while the owner crouches it walks instead of running
             var op = o as EntityPlayer;
             bool sneak = BaitConfig.SneakFollow && op != null && op.IsCrouching;
-            theEntity.FindPath(o.position, sneak ? theEntity.GetMoveSpeed() : theEntity.GetMoveSpeedPanic(), false, this);
+            theEntity.FindPath(spot, sneak ? theEntity.GetMoveSpeed() : theEntity.GetMoveSpeedPanic(), false, this);
         }
     }
 
-    public override void Reset() { theEntity.navigator?.clearPath(); }
+    public override void Reset() { theEntity.navigator?.clearPath(); planned = false; }
 }
 
 // Daycare task: stay inside a circle around a fixed point. Wanders to random spots inside it, walks back when

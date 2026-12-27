@@ -1,0 +1,8 @@
+<configs>
+	<!-- Client part only, see windows.xml. -->
+	<append xpath="/xui">
+		<window_group name="azraelDroneFilter" defaultselected="close">
+			<window name="windowAzraelDroneFilter" />
+		</window_group>
+	</append>
+</configs>

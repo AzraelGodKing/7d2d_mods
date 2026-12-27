@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using HarmonyLib;
 using SandboxOptions;
 
 public class AzraelSpawnTunerMod : IModApi
@@ -10,7 +11,13 @@ public class AzraelSpawnTunerMod : IModApi
     {
         StSettings.ModPath = _modInstance.Path;
         StSettings.Load();
-        new HarmonyLib.Harmony("azrael.spawntuner").PatchAll(typeof(AzraelSpawnTunerMod).Assembly);
+        var harmony = new Harmony("azrael.spawntuner");
+        foreach (Type t in typeof(AzraelSpawnTunerMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[SpawnTuner] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out($"[SpawnTuner] Loaded. {StSettings.Summary()}");
     }
 }

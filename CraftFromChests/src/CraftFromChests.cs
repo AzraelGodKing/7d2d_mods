@@ -16,7 +16,13 @@ public class AzraelCraftFromChestsMod : IModApi
             return;
         }
         Chests.LoadSettings(Path.Combine(_modInstance.Path, "settings.txt"));
-        new Harmony("azrael.craftfromchests").PatchAll(typeof(AzraelCraftFromChestsMod).Assembly);
+        var harmony = new Harmony("azrael.craftfromchests");
+        foreach (Type t in typeof(AzraelCraftFromChestsMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[CraftFromChests] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out("[CraftFromChests] Loaded.");
     }
 }

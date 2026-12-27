@@ -38,13 +38,16 @@ $mods = @(
     @{ Dir = 'TurretClaimGuard';   Name = 'AzraelTurretClaimGuard';   Project = 'src/AzraelTurretClaimGuard.csproj' },
     @{ Dir = 'DragSpread';         Name = 'AzraelDragSpread';         Project = 'src/AzraelDragSpread.csproj' },
     @{ Dir = 'RepairPad';          Name = 'AzraelRepairPad';          Project = 'src/AzraelRepairPad.csproj' },
+    @{ Dir = 'BigMagicBox';        Name = 'AzraelBigMagicBox';        Project = 'src/AzraelBigMagicBox.csproj' },
+    @{ Dir = 'ButcherBlock';       Name = 'AzraelButcherBlock';       Project = 'src/AzraelButcherBlock.csproj' },
     @{ Dir = 'BiomeCough';         Name = 'AzraelBiomeCough';         Project = 'src/AzraelBiomeCough.csproj'; Exclude = @('*.ogg', '*.wav', '*.mp3') },
     # Private: built for your own server, never released (not in the release matrix; mod.json says private, so the website skips it)
     @{ Dir = 'PoiRegistry';        Name = 'AzraelPoiRegistry';        Project = 'src/AzraelPoiRegistry.csproj' },
     @{ Dir = 'Craftables';         Name = 'AzraelCraftables' },
     # CraftableSigns/ and StainedGlass/ are deprecated (merged into Craftables) and not built: installing them next to
-    # AzraelCraftables would define the same blocks twice. Their folders stay in the repo for now.
+    # AzraelCraftables would define the same blocks twice. Stub mod.json + ModInfo.xml stay for the website redirect.
     @{ Dir = 'NoDingSound';        Name = 'AzraelNoDingSound' },
+    @{ Dir = 'TameRabbits';        Name = 'AzraelTameRabbits' },
     # ZZ_ prefix: must load after the "Project Z 3.4.2" folder it patches
     @{ Dir = 'StressDysenteryFix'; Name = 'ZZ_AzraelStressDysenteryFix' },
     # ZZ_ prefix: must load after the "Project Z 3.4.2" / "ProjectZ" folder it patches

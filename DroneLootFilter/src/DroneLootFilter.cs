@@ -15,6 +15,9 @@ public class AzraelDroneLootFilterMod : IModApi
     static Harmony harmony;
     static bool patched;
 
+    // From <Version> in the csproj, so there is no second copy to keep in step.
+    public static string Version { get { return typeof(AzraelDroneLootFilterMod).Assembly.GetName().Version.ToString(3); } }
+
     public void InitMod(Mod mod)
     {
         DroneFilter.LoadCfg(mod.Path);
@@ -23,13 +26,20 @@ public class AzraelDroneLootFilterMod : IModApi
         ModEvents.GameStartDone.RegisterHandler(OnStart);
         ModEvents.GameShutdown.RegisterHandler(DroneFilter.Save);
         ModEvents.ChatMessage.RegisterHandler(DroneFilter.OnChat);
+        ModEvents.GameUpdate.RegisterHandler(DroneStorage.Tick);
+        ModEvents.PlayerDisconnected.RegisterHandler(DroneStorage.OnDisconnect);
+        // The same mod on a player's own game adds the storage light, the label over the drone and the Drone window.
+        if (!GameManager.IsDedicatedServer) DroneClient.Init(mod);
     }
 
     static void OnStart(ref ModEvents.SGameStartDoneData d)
     {
+        // A player who installed the mod only for the UI joins someone else's server: the filter itself runs there.
+        if (!DroneStorage.IsServer) return;
         TryPatch();
         ReportIfMissing();
         DroneFilter.Load();
+        DroneStorage.LoadPrefs();
     }
 
     // Drone Automation version this was written and checked against.
@@ -84,6 +94,11 @@ public class AzraelDroneLootFilterMod : IModApi
                     var m = AccessTools.Method(typeof(LockManager), "IsLockedServer");
                     Need(m != null && m.ReturnType == typeof(bool) && m.GetParameters().Length >= 1 && m.GetParameters()[0].ParameterType == typeof(ILockTarget), "IsLockedServer(ILockTarget, ...) : bool");
                     harmony.Patch(m, prefix: new HarmonyMethod(me.GetMethod("LockPre")));
+                });
+                Hook(problems, "TEFeatureLockable.IsUserAllowed", () => {
+                    var m = AccessTools.Method(typeof(TEFeatureLockable), "IsUserAllowed");
+                    Need(m != null && m.ReturnType == typeof(bool), "IsUserAllowed(...) : bool");
+                    harmony.Patch(m, prefix: new HarmonyMethod(me.GetMethod("AllowedPre")));
                 });
             }
             if (compat == null) problems.Add("class StorageCompat not found (bags and containers holding only ignored items will be re-opened)");
@@ -163,6 +178,19 @@ public static class DroneFilterPatches
 
     public static void TickEnd() { DroneFilter.CurrentOwner = null; }
 
+    // SkipLocked: while Drone Automation works for an owner, a locked container counts as off limits even when the
+    // owner may open it.
+    public static bool AllowedPre(TEFeatureLockable __instance, ref bool __result)
+    {
+        if (!DroneFilter.SkipLocked || DroneFilter.CurrentOwner == null || __instance == null) return true;
+        try
+        {
+            if (__instance.IsLocked()) { __result = false; return false; }
+        }
+        catch (Exception e) { DroneFilter.Fail("IsUserAllowed", e); }
+        return true;
+    }
+
     public static bool AbsorbPre(ItemStack _moving, ref bool __result, ref string __state)
     {
         __state = null;
@@ -236,6 +264,8 @@ public static class DroneFilter
     }
 
     public static string Prefix = "/dai";
+    public const string UiPrefix = "/daiui";   // hidden commands from the client part; not affected by Prefix
+    public static bool SkipLocked = true;
     public static string CurrentOwner;
     static readonly List<string> defaults = new List<string>();
     static readonly Dictionary<string, List<string>> rules = new Dictionary<string, List<string>>();
@@ -279,6 +309,10 @@ public static class DroneFilter
                 string k = line.Substring(0, i).Trim(), v = line.Substring(i + 1).Trim();
                 if (k == "Prefix" && v.StartsWith("/")) Prefix = v;
                 else if (k == "DefaultIgnore") foreach (var s in v.Split(',')) if (s.Trim().Length > 0) defaults.Add(s.Trim());
+                else if (k == "SkipLocked") SkipLocked = !v.Equals("false", StringComparison.OrdinalIgnoreCase);
+                else if (k == "StorageAlerts") DroneStorage.ParseLevels(v);
+                else if (k == "StorageAlertSound") DroneStorage.FullSound = v;
+                else if (k == "StorageCheckSeconds") { float f; if (float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f)) DroneStorage.CheckSeconds = f; }
             }
         }
         catch (Exception e) { Log.Warning("[DroneLootFilter] cfg: " + e.Message); }
@@ -331,6 +365,11 @@ public static class DroneFilter
         }
         catch { return null; }
     }
+
+    public static List<string> ListFor(string who) { List<string> l; return who != null && rules.TryGetValue(who, out l) ? l : new List<string>(); }
+    public static List<string> RecentFor(string who) { List<string> l; return who != null && recent.TryGetValue(who, out l) ? l : new List<string>(); }
+    public static List<string> Defaults { get { return defaults; } }
+    public static string LocalizedName(string name) { return Localized(name); }
 
     static string Localized(string name)
     {
@@ -409,8 +448,12 @@ public static class DroneFilter
     }
 
     // ---- chat
-    static void Tell(int id, string msg)
+    // Set while a command from the Drone window runs: replies go back to the window instead of the chat.
+    static bool fromUi;
+
+    public static void Tell(int id, string msg)
     {
+        if (fromUi) { DroneStorage.Reply(id, msg); return; }
         try
         {
             GameManager.Instance.ChatMessageServer(null, EChatType.Whisper, -1, "[a8d8ff][Drone filter][-] " + msg,
@@ -427,6 +470,11 @@ public static class DroneFilter
             string msg = data.Message.Trim();
             if (msg.Length == 0 || msg[0] != '/') return ModEvents.EModEventResult.Continue;
             var parts = msg.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (string.Equals(parts[0], UiPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                RunUi(data.SenderEntityId, parts);
+                return ModEvents.EModEventResult.StopHandlersAndVanilla;
+            }
             if (!string.Equals(parts[0], Prefix, StringComparison.OrdinalIgnoreCase)) return ModEvents.EModEventResult.Continue;
             Run(data.SenderEntityId, parts);
             return ModEvents.EModEventResult.StopHandlersAndVanilla;
@@ -434,7 +482,24 @@ public static class DroneFilter
         catch (Exception e) { Log.Warning("[DroneLootFilter] command failed: " + e); return ModEvents.EModEventResult.Continue; }
     }
 
-    static string KeyOf(int entityId)
+    // "/daiui hello <version>" when the client part joins; "/daiui cmd <normal /dai arguments>" from the window.
+    static void RunUi(int id, string[] parts)
+    {
+        string sub = parts.Length > 1 ? parts[1].ToLowerInvariant() : "";
+        if (sub == "hello") { DroneStorage.Hello(id, parts.Length > 2 ? parts[2] : null); return; }
+        if (sub == "cmd" && parts.Length > 2)
+        {
+            var rest = new string[parts.Length - 1];
+            rest[0] = Prefix;
+            Array.Copy(parts, 2, rest, 1, parts.Length - 2);
+            fromUi = true;
+            try { Run(id, rest); }
+            finally { fromUi = false; }
+            DroneStorage.PushTo(id);
+        }
+    }
+
+    public static string KeyOf(int entityId)
     {
         var pd = GameManager.Instance.GetPersistentPlayerList().GetPlayerDataFromEntityID(entityId);
         return pd != null && pd.PrimaryId != null ? pd.PrimaryId.CombinedString : null;
@@ -451,7 +516,7 @@ public static class DroneFilter
     {
         string who = KeyOf(id);
         if (who == null) return;
-        if (Health != null) Tell(id, "[ff6060]WARNING:[-] " + Health + " Tell the server admin.");
+        if (Health != null && !fromUi) Tell(id, "[ff6060]WARNING:[-] " + Health + " Tell the server admin.");
         string sub = parts.Length > 1 ? parts[1].ToLowerInvariant() : "help";
         string rest = parts.Length > 2 ? string.Join(" ", parts, 2, parts.Length - 2) : null;
         string p = Prefix;
@@ -487,7 +552,8 @@ public static class DroneFilter
             case "ignore":
             {
                 if (rest == null) { Tell(id, "Usage: " + p + " add <item name, * wildcard allowed> or " + p + " add held"); break; }
-                string pat = rest;
+                string pat = rest.Replace("|", "").Replace(";", "").Replace("=", "").Trim();
+                if (pat.Length == 0) { Tell(id, "Usage: " + p + " add <item name>"); break; }
                 if (rest.Equals("held", StringComparison.OrdinalIgnoreCase))
                 {
                     var pl = GameManager.Instance.World.GetEntity(id) as EntityPlayer;
@@ -520,6 +586,35 @@ public static class DroneFilter
                 Tell(id, "Ignore list cleared.");
                 break;
             }
+            case "storage":
+            case "full":
+            {
+                var mine = DroneStorage.DronesOf(id);
+                if (mine.Count == 0) { Tell(id, "None of your drones is out right now."); break; }
+                var sb = new StringBuilder();
+                foreach (var d in mine) { if (sb.Length > 0) sb.Append('\n'); sb.Append(DroneStorage.Describe(d, mine.Count)); }
+                sb.Append(DroneStorage.AlertsOn(who) ? "\nAlerts: on (" + p + " alerts off to stop them)." : "\nAlerts: off (" + p + " alerts on to get them again).");
+                Tell(id, sb.ToString());
+                break;
+            }
+            case "alerts":
+            case "alert":
+            {
+                bool on = rest == null ? !DroneStorage.AlertsOn(who) : !(rest.Equals("off", StringComparison.OrdinalIgnoreCase) || rest == "0");
+                DroneStorage.SetAlerts(who, on);
+                string lv = string.Join(", ", DroneStorage.Levels.Select(x => x >= 100 ? "full" : x + "%").ToArray());
+                Tell(id, on ? "Storage alerts on: you get a message when your drone is " + lv + "." : "Storage alerts off.");
+                break;
+            }
+            case "ui":
+            {
+                if (!DroneStorage.HasUi(id)) { Tell(id, "The Drone window, storage light and label need Drone Loot Filter installed on your own game too (EAC off)."); break; }
+                var a = rest == null ? new string[0] : rest.ToLowerInvariant().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                if (a.Length == 0) { DroneStorage.Hidden(id, "open"); break; }
+                if ((a[0] == "light" || a[0] == "label") && a.Length > 1) { DroneStorage.Hidden(id, "set|" + a[0] + "|" + (a[1] == "off" || a[1] == "0" ? "0" : "1")); break; }
+                Tell(id, "Usage: " + p + " ui (opens the Drone window), " + p + " ui light on|off, " + p + " ui label on|off");
+                break;
+            }
             case "find":
             {
                 if (rest == null) { Tell(id, "Usage: " + p + " find <part of a name>"); break; }
@@ -537,7 +632,8 @@ public static class DroneFilter
             }
             default:
                 Tell(id, "Drone loot filter:\n " + p + " last / skip <n>  - ignore something the drone just took\n " + p + " add <item|pattern*|held>  - ignore an item\n " +
-                         p + " remove <n|name> / list / clear / find <text>");
+                         p + " remove <n|name> / list / clear / find <text>\n " + p + " storage  - how full your drone is\n " + p + " alerts on|off  - storage alerts\n " +
+                         p + " ui  - the Drone window (needs the mod on your own game too)");
                 break;
         }
     }

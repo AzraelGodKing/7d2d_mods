@@ -5,9 +5,7 @@ using System.IO;
 using System.Text;
 using UnityEngine;
 
-// Batch 3 (1.12.0): backpack guard, bodyguard rush, sneak follow, screamer call, PvP thralls, duels, second chance,
-// the whistle, short commands and aliases, catch-up levels, retiring, owner XP and quest credit, weekly Alphas,
-// the feeder and kennel blocks, taming resistance, presets, the admin log, name rules and stats. All server side.
+// Batch 3 (1.12.0), server side.
 public static partial class Thralls
 {
     // ------------------------------------------------------------------ per-player values (AzraelBaitPlayers.tsv, next to bm=)
@@ -30,7 +28,7 @@ public static partial class Thralls
     }
     static void CountStat(string key, string name, int add) { PSet(key, "st." + name, (PI(PGet(key, "st." + name)) + add).ToString()); }
 
-    // ------------------------------------------------------------------ S51 backpack guard
+    // ------------------------------------------------------------------ backpack guard
     class PackGuard { public Vector3 Pos; public float Until; }
     static readonly Dictionary<string, PackGuard> packGuards = new Dictionary<string, PackGuard>();
     static readonly HashSet<string> deadSeen = new HashSet<string>();
@@ -81,7 +79,7 @@ public static partial class Thralls
         }
     }
 
-    // ------------------------------------------------------------------ S52 bodyguard rush
+    // ------------------------------------------------------------------ bodyguard rush
     static readonly Dictionary<int, float> rushUntil = new Dictionary<int, float>();
     static readonly Dictionary<int, float> rushReady = new Dictionary<int, float>();
     static readonly List<Entity> b3Tmp = new List<Entity>();
@@ -149,7 +147,7 @@ public static partial class Thralls
         }
     }
 
-    // ------------------------------------------------------------------ S53 sneak follow
+    // ------------------------------------------------------------------ sneak follow
     public static bool Sneaking(LiveThrall lt)
     {
         if (!BaitConfig.SneakFollow || lt == null || W == null) return false;
@@ -166,7 +164,7 @@ public static partial class Thralls
         return t == null || (t.entityId != lt.OwnerEntityId && t != self);
     }
 
-    // ------------------------------------------------------------------ S54 screamer call
+    // ------------------------------------------------------------------ screamer call
     static readonly Dictionary<int, float> lastScream = new Dictionary<int, float>();
 
     static void ScreamCommand(int me, string arg, List<ThrallRecord> list)
@@ -196,7 +194,7 @@ public static partial class Thralls
         Tell(me, Label(r) + " screams. " + (n == 0 ? "Nothing answered." : n + " wild zombie" + (n == 1 ? " is" : "s are") + " on the way."));
     }
 
-    // ------------------------------------------------------------------ S55 PvP thralls
+    // ------------------------------------------------------------------ PvP thralls
     static bool PvpOn(string key) { return PGet(key, "pvp") == "1"; }
 
     static bool SameSide(EntityPlayer a, EntityPlayer b)
@@ -257,7 +255,7 @@ public static partial class Thralls
         }
     }
 
-    // ------------------------------------------------------------------ S56 duels
+    // ------------------------------------------------------------------ duels
     class Duel { public int A, B, OwnerA, OwnerB; public string RecA, RecB; public float Until; }
     class Challenge { public string FromKey, RecId; public int FromId; public float Until; }
     static readonly Dictionary<int, Duel> duelOf = new Dictionary<int, Duel>();
@@ -373,7 +371,7 @@ public static partial class Thralls
         Notify(d.OwnerA, text); Notify(d.OwnerB, text);
     }
 
-    // ------------------------------------------------------------------ S58 second chance
+    // ------------------------------------------------------------------ second chance
     static void SecondChanceCommand(int me, EntityPlayer owner, string arg, List<ThrallRecord> list)
     {
         if (BaitConfig.ReviveSeconds > 0) { Tell(me, "Thralls already come back on this server, so a second chance isn't needed."); return; }
@@ -386,7 +384,7 @@ public static partial class Thralls
         Tell(me, Label(t[0]) + " has a second chance: it comes back once from its next death.");
     }
 
-    // ------------------------------------------------------------------ S59 whistle
+    // ------------------------------------------------------------------ whistle
     public const string WhistleBuff = "azraelThrallWhistle";
     static void WhistleTick(World world)
     {
@@ -400,7 +398,7 @@ public static partial class Thralls
         }
     }
 
-    // ------------------------------------------------------------------ S60 short commands: /t, /t last, aliases
+    // ------------------------------------------------------------------ short commands: /t, /t last, aliases
     static readonly Dictionary<string, string> lastCmd = new Dictionary<string, string>();
     static int chatDepth;
     static readonly string[] KnownVerbs = { "list", "hp", "call", "stow", "tether", "untether", "release", "kill", "name", "stay", "follow", "mode", "heal",
@@ -461,7 +459,7 @@ public static partial class Thralls
         lastCmd[key] = a.Length > 1 ? string.Join(" ", a, 1, a.Length - 1) : "list";
     }
 
-    // ------------------------------------------------------------------ S61 catch-up, S63 owner XP, S64 quest credit
+    // ------------------------------------------------------------------ catch-up, owner XP, quest credit
     static int CatchUpCredit(ThrallRecord rec)
     {
         if (!BaitConfig.CatchUpXp) return DoubleXpEvent ? 2 : 1;
@@ -481,7 +479,7 @@ public static partial class Thralls
             try { GameManager.Instance.AwardKill(owner, victim); } catch (Exception e) { Dbg("quest credit: " + e.Message); }
     }
 
-    // ------------------------------------------------------------------ S62 retire
+    // ------------------------------------------------------------------ retire
     static void RetireCommand(int me, EntityPlayer owner, string key, string arg, string arg2, List<ThrallRecord> list)
     {
         var t = Pick(arg, list);
@@ -499,7 +497,7 @@ public static partial class Thralls
         WebhookRetired(key, r);
     }
 
-    // ------------------------------------------------------------------ S65 Alpha creatures
+    // ------------------------------------------------------------------ Alpha creatures
     static readonly Dictionary<int, string> alphas = new Dictionary<int, string>();
     static readonly string[] AlphaNames = { "Grimfang", "Old Scar", "Ashjaw", "Red Maw", "Bonecrusher", "Widowmaker", "Gutripper", "Nightfang", "Ironhide", "Hollow King", "Rotclaw", "the Butcher" };
 
@@ -548,7 +546,7 @@ public static partial class Thralls
         WebhookAlphaTamed(rec, name);
     }
 
-    // ------------------------------------------------------------------ S67 taming resistance
+    // ------------------------------------------------------------------ taming resistance
     static bool Resists(EntityAlive z, string cls, Feed f)
     {
         if (BaitConfig.TamingResistPct <= 0f || TierOf(cls) < 2 || UnityEngine.Random.value * 100f >= BaitConfig.TamingResistPct) return false;
@@ -557,7 +555,7 @@ public static partial class Thralls
         return true;
     }
 
-    // ------------------------------------------------------------------ S66 feeder and S68 kennel blocks
+    // ------------------------------------------------------------------ feeder and kennel blocks
     public const string FeederBlock = "azraelBaitFeeder";
     public const string KennelBlock = "azraelThrallKennel";
     class Station { public string Kind, Owner; }
@@ -785,10 +783,10 @@ public static partial class Thralls
         }
     }
 
-    // ------------------------------------------------------------------ S69 quiet thralls
+    // ------------------------------------------------------------------ quiet thralls
     public static bool Quiet(Entity instigator) { return BaitConfig.QuietThralls && instigator != null && Live.ContainsKey(instigator.entityId); }
 
-    // ------------------------------------------------------------------ S73 admin audit log
+    // ------------------------------------------------------------------ admin audit log
     static readonly List<string> audit = new List<string>();
     static string AuditPath { get { return Path.Combine(GameIO.GetSaveGameDir(), "AzraelBaitAudit.log"); } }
 
@@ -823,7 +821,7 @@ public static partial class Thralls
         for (int i = Math.Max(0, audit.Count - n); i < audit.Count; i++) Tell(me, audit[i]);
     }
 
-    // ------------------------------------------------------------------ S74 name rules
+    // ------------------------------------------------------------------ name rules
     static string NameProblem(string nm)
     {
         if (nm.Length > Math.Max(1, BaitConfig.NameMaxLength)) return "Names can be at most " + BaitConfig.NameMaxLength + " letters here.";
@@ -842,7 +840,7 @@ public static partial class Thralls
         Tell(me, sub == "add" ? a[4] + " is now banned in thrall names." : a[4] + " is allowed again.");
     }
 
-    // ------------------------------------------------------------------ S75 stats
+    // ------------------------------------------------------------------ stats
     static void StatsCommand(int me, string key, string arg)
     {
         if (arg == "server")
@@ -873,7 +871,7 @@ public static partial class Thralls
                  + ", duels won " + PI(PGet(key, "st.duels")) + ". Thrall power " + PowerOf(key) + ".   (/thrall stats server)");
     }
 
-    // ------------------------------------------------------------------ U59 admin player browser (Bait UI)
+    // ------------------------------------------------------------------ admin player browser (Bait UI)
     static void AdminUiCommand(int me, string[] a)
     {
         var recs = new List<string>();

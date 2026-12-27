@@ -3,15 +3,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-// Bait UI 1.9.0 HUD extras: damage numbers, target lines, the tame banner, the downed panel, roaming Alpha tags,
-// per-thrall hotkeys and the go-to ping.
 public partial class BaitHud
 {
     class DmgNum { public Vector3 At; public int Amount; public float Time; }
     readonly List<DmgNum> dmgNums = new List<DmgNum>();
     readonly Dictionary<int, float> lastHp = new Dictionary<int, float>();   // what our thralls fight -> its HP last frame
 
-    // U44: a number floats up over what your thralls hit (from the HP drop of each thrall's current target).
+    // Damage numbers come from the HP drop of each thrall's current target.
     void TrackDamage(EntityPlayerLocal p)
     {
         if (!UiSettings.DamageNumbers || BaitData.Targets.Count == 0) { lastHp.Clear(); return; }
@@ -33,7 +31,6 @@ public partial class BaitHud
     void DrawExtras(Camera cam, EntityPlayerLocal p)
     {
         float s = Sc;
-        // U45: a faint line from each thrall to what it fights
         if (UiSettings.TargetLines)
         {
             foreach (var kv in BaitData.Targets)
@@ -47,7 +44,6 @@ public partial class BaitHud
                 Line(new Vector2(sa.x, Screen.height - sa.y), new Vector2(sb.x, Screen.height - sb.y), 2f, new Color(1f, 0.35f, 0.25f, 0.45f));
             }
         }
-        // U44: damage numbers drift up and fade over a second
         if (UiSettings.DamageNumbers && dmgNums.Count > 0)
         {
             dmgNums.RemoveAll(d => Time.time - d.Time > 1.2f);
@@ -59,20 +55,18 @@ public partial class BaitHud
                 Shadow(new Rect(sp.x - 40 * s, Screen.height - sp.y - 10 * s, 80 * s, 20 * s), d.Amount.ToString(), label, new Color(1f, 0.9f, 0.3f, 1.2f - age));
             }
         }
-        // S67: roaming Alphas the server told us about
+        // Roaming Alphas the server told us about.
         foreach (var kv in BaitData.Alphas)
         {
             var e = BaitData.Live(kv.Key);
             if (e == null || e.IsDead()) continue;
             Plate(cam, p, e, "Alpha " + kv.Value, HpFrac(e), new Color(1f, 0.55f, 0.1f), "tame with Feast bait", 60f, Gold);
         }
-        // U53: where the go-to ping landed
         if (Time.time - pingAt < 2f)
         {
             Vector3 sp = cam.WorldToScreenPoint(pingPos - Origin.position + Vector3.up * 0.3f);
             if (sp.z > 0.1f) Shadow(new Rect(sp.x - 60 * s, Screen.height - sp.y - 10 * s, 120 * s, 20 * s), "v  go here  v", label, new Color(0.5f, 0.9f, 1f, 2f - (Time.time - pingAt)));
         }
-        // U48: the tame banner
         float age2 = Time.time - Extras.BannerAt;
         if (Extras.Banner != null && age2 < 4f)
         {
@@ -102,7 +96,7 @@ public partial class BaitHud
         GUI.color = old;
     }
 
-    // U46: downed thralls in the bottom-left corner, with a Revive button each while a window (and the cursor) is up.
+    // Revive buttons only while a window (and the cursor) is up.
     readonly List<KeyValuePair<Rect, int>> reviveButtons = new List<KeyValuePair<Rect, int>>();
 
     void DrawDownedPanel(bool edit)
@@ -140,7 +134,7 @@ public partial class BaitHud
             if (kv.Key.Contains(ev.mousePosition)) { BaitData.Cmd("/thrall revive " + kv.Value); ev.Use(); return; }
     }
 
-    // U54: hold the modifier and press 1-9 to call or stow roster number 1 to 9.
+    // Hold the modifier and press 1-9 to call or stow roster number 1 to 9.
     void ThrallKeys()
     {
         bool held;
@@ -162,7 +156,7 @@ public partial class BaitHud
         }
     }
 
-    // U53: aim at a spot and press the go-to key; the thrall picked in the roster (or every one with you) walks there.
+    // Aim at a spot and press the go-to key; the thrall picked in the roster (or every one with you) walks there.
     void GotoKey(EntityPlayerLocal p)
     {
         var k = UiSettings.GotoKey;

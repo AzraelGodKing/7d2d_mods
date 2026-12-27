@@ -30,7 +30,13 @@ public class AzraelBiomeCoughMod : IModApi
         UnityEngine.Object.DontDestroyOnLoad(go);
         CoughPlayer.Instance = go.AddComponent<CoughPlayer>();
         go.AddComponent<CoughMenu>();
-        new Harmony("azrael.biomecough").PatchAll(typeof(AzraelBiomeCoughMod).Assembly);
+        var harmony = new Harmony("azrael.biomecough");
+        foreach (Type t in typeof(AzraelBiomeCoughMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[BiomeCough] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out("[BiomeCough] " + Version + " loaded. Mode " + CoughSettings.Mode + ". Type /" + CoughSettings.ChatCommand + " in chat to change it.");
     }
 }

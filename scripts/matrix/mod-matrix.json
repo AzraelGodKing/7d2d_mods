@@ -112,6 +112,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "tame-rabbits",
+    "modDir": "TameRabbits",
+    "zipName": "AzraelTameRabbits",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "stress-dysentery-fix",
     "modDir": "StressDysenteryFix",
     "zipName": "ZZ_AzraelStressDysenteryFix",
@@ -157,6 +164,20 @@
     "modKey": "repair-pad",
     "modDir": "RepairPad",
     "zipName": "AzraelRepairPad",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
+    "modKey": "big-magic-box",
+    "modDir": "BigMagicBox",
+    "zipName": "AzraelBigMagicBox",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
+    "modKey": "butcher-block",
+    "modDir": "ButcherBlock",
+    "zipName": "AzraelButcherBlock",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },

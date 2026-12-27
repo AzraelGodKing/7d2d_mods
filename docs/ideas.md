@@ -33,13 +33,6 @@ Keep Backpacks 1.3.0 (KB1-KB3), Blood Moon Sound 1.3.0 (BM1-BM5) and the README 
 - **DLF2** Groups: `/dai add group:ammo` (and food, meds, resources) using the game's item groups.
 - **DLF3** Share with party: `/dai share` lets party members use one list.
 
-## Slot Lock Fix (client)
-
-- **SLF1** Finish the open bugs from the 1.0.0 test: locking hit every slot in a container, and the
-  backpack showed no padlocks because the server's 17-column backpack UI (AGF BackpackPlus) has no lock
-  button. Needs the client log from the logging build, and the lock button added to that backpack UI (or
-  to the AGF BackpackPlus 3.4 temp fix).
-
 ## Gyro Safe (both)
 
 - **GS1** Any vehicle: a setting listing which vehicles are safe (gyro by default; optionally the 4x4,

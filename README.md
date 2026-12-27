@@ -12,15 +12,16 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
+| [Tame Rabbits](#tame-rabbits) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
 | [Boss Aura Calm](#boss-aura-calm) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Butcher Knuckles and Mining Driver](#butcher-knuckles-and-mining-driver) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
-| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.17.4 |
+| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.18.2 |
 | [Gyro Safe](#gyro-safe) | Code (Harmony) | Server and players who fly | 1.0.0 |
-| [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server only | 1.2.0 |
+| [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server (optional client UI) | 1.3.0 |
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.0 |
 | [Spawn Tuner](#spawn-tuner) | Code (Harmony) | Server only | 1.1.0 |
 | [Slot Lock Fix](#slot-lock-fix) | Code (Harmony) | Players only | 1.0.0 |
@@ -29,7 +30,9 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Turret Claim Guard](#turret-claim-guard) | Code (Harmony) | Server only | 1.0.0 |
 | [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
 | [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.1 |
+| [Butcher Block](#butcher-block) | Code (Harmony) + XML | Server only | 1.0.0 |
 | [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.1 |
+| [Big Magic Box](#big-magic-box) | Code (Harmony) + XML | Server only | 1.0.0 |
 
 Ideas not built yet are kept in [docs/ideas.md](docs/ideas.md).
 
@@ -204,8 +207,9 @@ Change the costs and blocks in each craftable's own folder, `Config/Craftables/<
 
 ### Deprecated: Craftable Canvas Signs, Craftable Stained Glass
 
-Both were merged into Azrael Craftables 1.0.0. Their folders (`CraftableSigns/`, `StainedGlass/`)
-stay in the repo for now, but they are no longer built, released or offered on the website.
+Both were merged into Azrael Craftables 1.0.0. They are no longer built, released or offered as
+downloads. Stub `mod.json` and `ModInfo.xml` files stay in `CraftableSigns/` and `StainedGlass/`
+so the website can redirect the old pages here.
 
 ---
 ## Boss Aura Calm
@@ -582,6 +586,8 @@ Gyrocopters no longer damage blocks or terrain they hit. Install on the players 
 
 Companion for tehAon's Drone Automation. Each player chooses items their Auto-Loot drone leaves alone (bags, containers and loose items) with `/dai`. See [DroneLootFilter/README.md](DroneLootFilter/README.md).
 
+- **1.3.0:** storage alerts. Owners get a toast when their drone's storage reaches 75% and 90%, and a toast with a sound plus a chat line when it is full (`StorageAlerts`, `StorageAlertSound`). `/dai storage` shows how full it is, `/dai alerts on|off` turns the alerts off per player. **Optional client UI in the same mod:** players who also install it on their own game (EAC off) get a storage light next to the toolbelt, a `32/48` label with a bar over the drone, and a Drone window (End key or `/dai ui`) with Storage, Ignore list, Recently taken and Settings tabs. Players without it get the toasts only. `SkipLocked` now really works (the hook was missing from the source).
+
 ## Zombie and Animal Bait
 
 **Server only; players install nothing.** A craftable throwable that pulls zombies and animals to a spot.
@@ -593,6 +599,9 @@ Companion for tehAon's Drone Automation. Each player chooses items their Auto-Lo
 - **Limits:** turret bullets are credited to the turret's owner, so a stray bullet from the thrower's own turret can still hit a baited creature in its line of fire (the turret just won't aim at it). Hits from other players are not blocked (their client sends that damage to the server).
 - Tune the radius, time and eat ticks in `Config/items.xml`.
 - Taming, thralls and every `/thrall` command: see [Bait/README.md](Bait/README.md).
+- **1.18.2:** tamed rabbits don't stress when carried (with Tame Rabbits, `ThrallChickensCalm` now covers rabbits too), and a carried rabbit thrall put down as a Tame Rabbit is swapped back into your thrall instead of being lost.
+- **1.18.1:** tamed PROJECT Z Bitch mini-bosses no longer scream every 8 seconds (wild ones still do). Thralls lose any buff that only replays a sound on a timer (`ThrallsQuietSounds`).
+- **1.18.0:** thralls stay out of your way. Followers walk to their own spot behind and beside you instead of onto you (`FollowBehind`), and a thrall that isn't fighting steps aside when any player comes within 2.5 m of it or walks or aims its way from up to 6 m (`GiveWay`, `GiveWayRadius`, `GiveWayAhead`, `GiveWayAngle`).
 - **1.17.4:** tamed chickens never get chicken stress while you carry them, so no full-stress events (dropped or angry chicken, zombie horde, murder chickens, enraged zombies), and they are put down calm. Wild chickens are unchanged. `ThrallChickensCalm=false` turns it off.
 - **1.17.3:** level-up toasts no longer fall minutes behind: level-ups are gathered for a few seconds and shown as one toast per player with the current level (`LevelToastSeconds`). Players running Bait UI get no level-up toast, since its roster already shows levels (`LevelToastsWithUi=true` brings it back).
 - **1.17.2:** works on 7 Days to Die V3.5 and still on V3.4 (V3.5 changed the game's add-buff method; Bait now finds it at runtime, so 1.17.1 and older break on V3.5 but 1.17.2 runs on both). Also: thralls get the kill on bosses, mini-bosses and elites they fought, whoever lands the last hit (`BossAssistSeconds`), and those kills are worth more toward the next level (`BossKillXp` 8, `MiniBossKillXp` 4, `EliteKillXp` 2). PROJECT Z's ordinary zombies with boss-named tags (`bossMajor`, ...) no longer count as bosses.
@@ -945,6 +954,171 @@ game's own land claim repair (each block's repair items scaled by how damaged it
 **Changelog**
 - 1.1.1: fixed "Nothing in this claim needs repairing" when a base has two land claim blocks on top of each other or overlapping. The pad used only the nearest claim block, so damage in the part only the other claim covers was missed. It now repairs every overlapping claim (yours or an ally's) and takes supplies from chests in any of them. When nothing is repaired it also says if damaged blocks have no repair cost or part of the claim isn't loaded, and the server log line lists the claims it scanned. New rotating log files in the mod's `logs` folder: `repairs.log` for runs that repaired something, `problems.log` for runs that didn't, refused steps, warnings and errors (`LogFile`, `LogFileMaxKB`, `LogFileKeep`). Much more error logging: unloaded chunks, broken supply chests, blocks with no repair cost or an unknown repair item, blocks that fail to repair, chests that give less than they counted, and players who leave mid-run.
 - 1.1.0: repair kits are now used as well. `CostMode=both` (new default) spends materials first, then kits on what is left. When supplies run short the chat message lists what is missing.
+- 1.0.0: first version.
+
+---
+
+## Big Magic Box
+
+**Server only.** Players install nothing and can leave EasyAntiCheat on. Named by Kats.
+
+A storage box that sorts. Drop a haul in and close it: a second later every item goes into the crate nearby
+that already holds that item, all crates at once. Anything with no home stays in the box, so it doubles as
+your "undecided" pile, and you get a private chat message saying how it went.
+
+How to use it:
+1. Put down a land claim. The box only works inside your claim or an ally's.
+2. Craft a **Big Magic Box** in your backpack (known from the start): 5 forged steel, 20 forged iron,
+   15 mechanical parts, 5 electrical parts. It holds 80 slots (8 x 10).
+3. Give every item a home: put one of it in the crate where it should live. The box never starts new piles,
+   it only tops up crates that already hold that item.
+4. Dump loot in the box and close it.
+
+**Range is up to you.** It's counted from the box in every direction, up and down too. First match wins,
+and nothing goes past the server's `MaxRange`:
+
+| Where the range comes from | How |
+|---|---|
+| That one box | Write `Range 15` (or `Range: 15`, `Range 15m`) anywhere on the box's label |
+| All your boxes | Type `/bmb range 15` in chat (`/bmb range off` goes back to the default) |
+| A perk or buff (overhauls) | The `sorterRange` cvar on the player who closes the box |
+| The block | `MagicSorterRange` in blocks.xml (25) |
+| The server | `DefaultRange` in `settings.txt` (25) |
+
+Whose crates it fills, seen from the player who closed the box. A crate is filled only when all of these hold:
+- it is in that player's land claim or an ally's, whoever placed the crate. Where your claim overlaps a
+  stranger's, nothing there is filled. At a trader only when Trader Protection is "Claimable";
+- its padlock lets that player in. Your own padlocked crates (your private stash) are filled first, then
+  the nearest ones. Locked slots are left alone, in the box and in the crate;
+- its label doesn't have `NoSort` or `Admin` on it (whole word, any case);
+- it was placed by a player (never POI loot, never another magic box), and nobody has it open. An open crate
+  is filled as soon as it's closed, for up to 5 minutes.
+
+Opening the box stops it. A box the server force-closes (the player lagged out) doesn't sort, so the
+player's late copy of the box can't duplicate items.
+
+**Switching from tehAon's Sorting Box:** the block keeps that mod's `sortingBox` name, its
+`sortingBoxStorage` loot list and its `sorterRange` / `sorterSlots` / `sorterDelay` cvars, so boxes already
+placed keep their items and start sorting with this mod. Stop the server, **delete the old `SortingBox`
+folder**, put `AzraelBigMagicBox` in, start it. (Both at once would define the block twice.) Overhaul XML
+that adds `SorterBlock="true"` to its own blocks works too. Settings move to our `settings.txt`.
+
+`settings.txt` (server):
+
+| Setting | Default | |
+|---|---|---|
+| `DefaultRange` | 25 | metres, when nobody picked a range |
+| `MaxRange` | 100 | the most anyone gets, from any source. No built-in cap; only crates in loaded chunks are found |
+| `PlayerRange` | on | let players set ranges with box labels and `/bmb range` |
+| `AllyClaims` / `PartyCountsAsAlly` | on / off | allies' (and party members') claims count like your own |
+| `IgnoreLabels` | NoSort,Admin | crates labelled with one of these words are never filled |
+| `NotifyMode` | chat | `chat` (private message), `tooltip`, `both`, `off` |
+| `SettleSeconds` / `BusyWaitSeconds` | 1 / 300 | wait after a close; how long to wait for a crate that's open |
+| `DefaultDelay` | 0 | seconds between two crates, 0 = all at once |
+| `PlaySounds`, `SoundDistance`, `SoundVolume`, `SoundSpacing` | off, 16, 1, 0.5 | each crate plays its open/close sound as it's filled |
+| `RangeCvar` / `SlotsCvar` / `DelayCvar` | sorterRange / sorterSlots / sorterDelay | player cvars that override the block |
+| `AllowShrink` | off | let a box shrink when its owner's slots cvar drops (overflow drops in a bag) |
+| `Debug` | off | log every sort |
+
+| Command | What it does |
+|---|---|
+| `/bmb` (chat) | How it works, and your current range |
+| `/bmb range <metres>` / `/bmb range off` (chat) | Your range for every box you close |
+| `bmb` (server console) | Show the settings |
+| `bmb reload` (server console) | Re-read `settings.txt` |
+
+Player ranges are saved in `<save>/AzraelBigMagicBox/ranges.txt`.
+
+Good to know:
+- A server-side mod can't send new art, so it uses the game's rolling tool chest, tinted purple.
+- 90 slots per box at most (the loot window's limit). The owner's `sorterSlots` cvar grows a box in place.
+- Vehicles and drones aren't sorted into.
+
+How it works: the mod hooks the server side of the game's container lock (`TEFeatureStorage.OnUnlockedServer`
+for a close, `OnLockResponseServer` for an open, `LockManager.UnlockRequestServer` to spot forced closes).
+A close queues a run; after `SettleSeconds` it walks the storage tile entities in range and moves matching
+stacks, sending each changed container to players once.
+
+Idea credit: tehAon's Sorting Box (MIT). Big Magic Box is our own code and XML.
+
+**Changelog**
+- 1.0.0: first version.
+
+---
+
+## Butcher Block
+
+**Server only.** Players install nothing and can leave EasyAntiCheat on.
+
+A block that butchers the chickens your chicken coops raise. Put the coop chickens (**Domesticated Chicken**)
+into a **Butcher Block**, close it, and the server turns them into raw meat, feathers and bone, one every
+2 seconds. You get the same amount as cutting up a chicken with a hunting knife (vanilla: 10 raw meat,
+23 feathers, 5 bone), plus your harvesting bonus: The Huntsman perk, buffs and armor (Huntsman 5 doubles it).
+The item in your hands never counts.
+
+| Block | Recipe | Notes |
+|---|---|---|
+| Butcher Block | Workbench: 1500 forged steel, 200 mechanical parts, 500 wood, 1 hunting knife | 54 slots (9 x 6), lockable, writable. No power needed. |
+
+Rules:
+- The chickens and the output share the box. If the next chicken's meat, feathers and bone won't fit, it stops
+  and tells you how many are left.
+- Opening the box pauses it, and closing it starts again. The bonus used is that of the player who closed it.
+- Only player-placed Butcher Blocks work. Slots you lock in the box are never touched.
+- The yield is read from the animal's `butcherHarvest` drops in `entityclasses.xml`, so an overhaul's numbers
+  are used. PROJECT Z 3.4.2 doesn't change chickens or coops.
+
+`settings.txt`:
+
+| Setting | Values | Default |
+|---|---|---|
+| `Animals` | what it butchers, as `item:entity` pairs separated by commas | `domesticatedChicken:animalChicken` |
+| `SecondsPerAnimal` | seconds per chicken; `0` does the whole box at once | `2` |
+| `UsePerks` | add the closing player's harvesting bonus (`on`/`off`) | `on` |
+| `YieldMultiplier` | extra multiplier for server balance | `1` |
+| `UseWorldHarvestSetting` | also apply the world's harvest output setting (`on`/`off`) | `on` |
+| `Notify` | tooltip to the player when it starts and finishes (`on`/`off`) | `on` |
+| `LogRuns` | a server log line per finished batch (`on`/`off`) | `on` |
+
+| Server console | What it does |
+|---|---|
+| `butcher` | Show the setup and what one chicken gives |
+| `butcher reload` | Re-read `settings.txt`, takes effect right away |
+
+**Changelog**
+- 1.0.0: first version.
+
+---
+
+## Tame Rabbits
+
+**Server only.** XML only: the server sends it to players, so they install nothing and can leave EasyAntiCheat on.
+Works with or without PROJECT Z.
+
+- **Grab rabbits.** Walk up to a wild rabbit bare-handed and press E, the same as a chicken. Wild rabbits still
+  run from players, so sneak up on them.
+- **Tame once put down.** Switch slots (or put it in a hutch) to put the rabbit down. That rabbit is a **Tame Rabbit**:
+  it stays where you left it and hops around nearby, and it no longer runs from players. It still runs from
+  zombies, bandits, predators and when hurt, and it can be killed and harvested like any rabbit. Grab it again any time.
+- **Carry stress.** Carrying a rabbit builds stress like a chicken: moving builds it, running triples it, sneaking
+  and standing still calm it. At full stress the game's chicken stress event fires (Sandbox option
+  "Chicken Full Stress Event"). On Random a rabbit is dropped, brings a zombie horde (game stage 15+) or enrages
+  nearby zombies; the angry chicken and murder chickens events are turned off for rabbits.
+- **Bait thralls don't stress.** A rabbit that is one of your Bait thralls never builds stress (needs Bait 1.18.2 or newer).
+- **Rabbit Hutch.** Works like the chicken coop and takes the coop's Lamp, Run and Nesting Box. Put rabbits in, fuel with
+  Chicken Feed. Makes Leather and Animal Fat every in-game day, and a Domestic Rabbit every 3 days with 2 rabbits in.
+  Recipe: the coop's (200 polymers, 100 wood, 50 nails, 10 forged iron, 8 duct tape) plus 10 leather. Unlocks with the
+  coop in the Workstations crafting skill.
+- Domestic Rabbits go back into a hutch or scrap into raw meat.
+
+Looks: the game has no model for a rabbit held in your hands, and a new model would mean every player installs the
+mod. It uses the game's own posed rabbit (the one the rabbit sleeper block shows), so it may sit oddly in the hands.
+The hutch uses the chicken coop's model and a tinted coop icon. The "Grab the Chicken" prompt now reads just "Grab",
+since it shows for rabbits too.
+
+To change what the hutch makes, edit `OutputTypes` and `Outputs` in `Config/blocks.xml`.
+
+**Changelog**
 - 1.0.0: first version.
 
 ---

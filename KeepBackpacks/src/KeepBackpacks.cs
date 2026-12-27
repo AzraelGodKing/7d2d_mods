@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using HarmonyLib;
 
 // settings.txt is the source of truth for how long each bag stays. Those numbers are written
 // into Config/entityclasses.xml before the game loads configs, so the server sends the same
@@ -19,7 +20,13 @@ public class AzraelKeepBackpacks : IModApi
         KbConfig.WriteXml();
         ModEvents.GameStartDone.RegisterHandler(OnGameStart);
         ModEvents.ChatMessage.RegisterHandler(KbChat.OnChat);
-        new HarmonyLib.Harmony("azrael.keepbackpacks").PatchAll(typeof(AzraelKeepBackpacks).Assembly);
+        var harmony = new Harmony("azrael.keepbackpacks");
+        foreach (Type t in typeof(AzraelKeepBackpacks).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error(Tag + " BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out($"{Tag} Loaded. Times come from settings.txt. Players do not install this mod.");
     }
 

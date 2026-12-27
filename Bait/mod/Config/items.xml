@@ -1,9 +1,7 @@
 <configs>
 	<!--
-		Thrown like a rock, lands, then pulls in zombies and animals within the radius. Whatever reaches it
-		stands there eating until the eat ticks run out, and the bait is used up. Tune the three numbers below.
-		DistractionRadius = blocks. DistractionLifetime = seconds it keeps calling after it lands.
-		DistractionEatTicks = how much eating it takes to use it up (about 20 ticks per second).
+		Tune DistractionRadius (blocks), DistractionLifetime (seconds it keeps calling after it lands),
+		DistractionEatTicks (eating it takes to use it up, about 20 ticks per second).
 	-->
 	<append xpath="/items">
 		<item name="azraelBait">

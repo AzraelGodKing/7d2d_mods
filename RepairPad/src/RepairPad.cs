@@ -7,10 +7,6 @@ using System.Text;
 using HarmonyLib;
 using UnityEngine;
 
-// Repair Pad: a powered pressure plate that repairs every damaged block in the land claim it sits in, paid for
-// from Repair Supply Chests in that same claim. Server only: the blocks reuse vanilla models and the server
-// sends the XML to players.
-//
 // How it works in V3.4:
 // - Stepping on it: the server already moves every player, so a postfix on EntityPlayer.OnUpdateEntity checks
 //   the block under each player's feet and fires once when they step onto a pad (not every frame they stand on it).

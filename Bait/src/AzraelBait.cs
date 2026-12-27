@@ -3,12 +3,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 
-// Zombie and Animal Bait: protection for baited creatures.
-// While a zombie or animal is going for (or eating) a thrown bait it must only be hurt by the player who
-// threw that bait. Turrets stop picking it as a target, and damage from anything else (traps, fire, other
-// monsters, other defences) is cancelled. Damage the thrower deals still goes through, and so do
-// internal/suicide damage (despawn, hunger and the like), so nothing gets stuck alive.
-
 public class AzraelBaitMod : IModApi
 {
     public void InitMod(Mod _modInstance)

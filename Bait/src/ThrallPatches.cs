@@ -220,6 +220,7 @@ public static class ThrallHarmfulBuffPatch
             var bc = BuffManager.GetBuff(_name);
             if (bc == null) return true;
             if (BaitConfig.ThrallsStripAuras && IsAura(bc)) { __result = EntityBuffs.BuffStatus.FailedImmune; return false; }
+            if (BaitConfig.ThrallsQuietSounds && IsSoundLoop(bc)) { __result = EntityBuffs.BuffStatus.FailedImmune; return false; }
             int instigator = _fromElectrical ? -1 : _instigatorId;   // electrical buffs carry the block's id here instead
             if (BaitConfig.ThrallsImmuneToDebuffs && IsDebuff(e, bc, _fromElectrical ? -2 : instigator))
             {
@@ -306,14 +307,60 @@ public static class ThrallHarmfulBuffPatch
         return r;
     }
 
+    // Sound loops (ThrallsQuietSounds): a creature's own buff that does nothing but play a sound over and over. PROJECT Z's
+    // Bitch mini-boss carries buffBitchScream, which screams every 8 seconds for as long as she lives. Like auras, the buff
+    // also ticks on each player's copy of the creature, so it has to come off the thrall itself. Only buffs whose every
+    // effect is PlaySound and that play it on a timer (onSelfBuffUpdate) count: one-off sounds and real buffs that also
+    // play a sound are kept.
+    static readonly Dictionary<string, bool> soundLoopCache = new Dictionary<string, bool>();
+    public static bool IsSoundLoop(BuffClass bc)
+    {
+        if (bc == null || bc.Name == null) return false;
+        bool r;
+        if (soundLoopCache.TryGetValue(bc.Name, out r)) return r;
+        r = false;
+        try
+        {
+            if (!bc.Name.StartsWith("azrael", StringComparison.OrdinalIgnoreCase) && bc.Effects != null && bc.Effects.EffectGroups != null)
+            {
+                bool any = false, onTimer = false, onlySound = true;
+                foreach (var g in bc.Effects.EffectGroups)
+                {
+                    if (g == null) continue;
+                    if (g.PassiveEffects != null && g.PassiveEffects.Count > 0) { onlySound = false; break; }
+                    if (g.TriggeredEffects == null) continue;
+                    foreach (var kv in g.TriggeredEffects)
+                    {
+                        if (kv.Value == null) continue;
+                        foreach (var act in kv.Value)
+                        {
+                            if (act == null) continue;
+                            if (!(act is MinEventActionPlaySound)) { onlySound = false; break; }
+                            any = true;
+                            if (kv.Key == MinEventTypes.onSelfBuffUpdate) onTimer = true;
+                        }
+                        if (!onlySound) break;
+                    }
+                    if (!onlySound) break;
+                }
+                r = any && onlySound && onTimer;
+            }
+        }
+        catch (Exception ex) { Log.Warning("[Bait] sound check " + bc.Name + ": " + ex.Message); }
+        soundLoopCache[bc.Name] = r;
+        return r;
+    }
+
     public static void StripAuras(EntityAlive e)
     {
-        if (!BaitConfig.ThrallsStripAuras || e == null || e.Buffs == null || e.Buffs.ActiveBuffs == null) return;
+        bool auras = BaitConfig.ThrallsStripAuras, sounds = BaitConfig.ThrallsQuietSounds;
+        if (!(auras || sounds) || e == null || e.Buffs == null || e.Buffs.ActiveBuffs == null) return;
         List<string> drop = null;
         foreach (var bv in e.Buffs.ActiveBuffs)
-            if (bv != null && bv.BuffClass != null && !bv.Remove && IsAura(bv.BuffClass)) (drop ?? (drop = new List<string>())).Add(bv.BuffClass.Name);
+            if (bv != null && bv.BuffClass != null && !bv.Remove && ((auras && IsAura(bv.BuffClass)) || (sounds && IsSoundLoop(bv.BuffClass))))
+                (drop ?? (drop = new List<string>())).Add(bv.BuffClass.Name);
         if (drop == null) return;
-        foreach (string n in drop) { e.Buffs.RemoveBuff(n); if (BaitConfig.Debug) Log.Out("[Bait] took aura " + n + " off thrall #" + e.entityId); }
+        foreach (string n in drop) { e.Buffs.RemoveBuff(n); if (BaitConfig.Debug) Log.Out("[Bait] took " + n + " off thrall #" + e.entityId); }
     }
 
     public static bool IsBleed(BuffClass bc)

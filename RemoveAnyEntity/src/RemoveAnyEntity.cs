@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
+using HarmonyLib;
 
 public class AzraelRemoveAnyEntityMod : IModApi
 {
@@ -10,7 +11,13 @@ public class AzraelRemoveAnyEntityMod : IModApi
     {
         RaeSettings.ModPath = _modInstance.Path;
         RaeSettings.Load();
-        new HarmonyLib.Harmony("azrael.removeanyentity").PatchAll(typeof(AzraelRemoveAnyEntityMod).Assembly);
+        var harmony = new Harmony("azrael.removeanyentity");
+        foreach (Type t in typeof(AzraelRemoveAnyEntityMod).Assembly.GetTypes())
+        {
+            if (t.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
+            try { harmony.CreateClassProcessor(t).Patch(); }
+            catch (Exception e) { Log.Error("[RemoveAnyEntity] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
+        }
         Log.Out($"[RemoveAnyEntity] Loaded. Removing: {RaeSettings.Summary()}");
     }
 }

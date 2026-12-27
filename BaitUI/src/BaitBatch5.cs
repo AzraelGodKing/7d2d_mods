@@ -4,10 +4,6 @@ using System.Globalization;
 using System.Text;
 using UnityEngine;
 
-// Bait UI 1.11.0 (batch 5 picks): creature icons and tier badges in the roster (U14, U63), drag to reorder (U15),
-// multi-select (U16), help page (U20), bait counter by the toolbelt (U22), look-and-command key (U23), mode icons over
-// thralls (U24), toast position and time (U27), a mini roster beside the inventory (U29), rare creature alerts (U32),
-// a blood moon panel (U33), compare (U34), favourites (U35) and a boss bar (U65).
 public static class B5
 {
     // ---- settings (saved in AzraelBaitUI.txt with the rest)
@@ -53,7 +49,7 @@ public static class B5
         return sb.ToString();
     }
 
-    // ---- favourites (U35): kept by class and taming time, so moving or renaming a thrall keeps its star
+    // ---- favourites: kept by class and taming time, so moving or renaming a thrall keeps its star
     public static string FavKey(UiThrall t) { return t.TamedAt > 0 ? t.Cls + "@" + t.TamedAt : "n" + t.Idx + "@" + t.Cls; }
     public static bool IsFav(UiThrall t) { return t != null && Favs.Count > 0 && Favs.Contains(FavKey(t)); }
     public static void ToggleFav(UiThrall t)
@@ -65,7 +61,7 @@ public static class B5
         BaitData.SetStatus(t.Label + (Favs.Contains(k) ? " is a favourite: it stays at the top of the roster." : " is no longer a favourite."));
     }
 
-    // ---- multi-select (U16): server numbers of the rows picked with Ctrl+click (this session only)
+    // ---- multi-select: server numbers of the rows picked with Ctrl+click (this session only)
     public static readonly HashSet<int> Multi = new HashSet<int>();
     public static List<UiThrall> Picked()
     {
@@ -149,7 +145,7 @@ public static class B5
 
     public static string Pretty(string cls) { string l = BaitData.Loc(cls); return string.IsNullOrEmpty(l) ? cls : l; }
 
-    // ---- tiers (U63): the same test the server makes (S77): a "boss" in the name or tags, or an "elite" tag
+    // ---- tiers: the same test the server makes: a "boss" in the name or tags, or an "elite" tag
     static readonly Dictionary<string, int> tierCache = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
     public static int ClientTier(string cls)
     {
@@ -177,7 +173,7 @@ public static class B5
     public static string BadgeColored(int tier) { return !TierBadges || tier == 0 ? "" : tier == 2 ? "[ff5544][Boss][-] " : "[ffb800][Elite][-] "; }
     public static string Stars(UiThrall t) { return t != null && t.Stars > 0 ? " " + new string('*', Math.Min(5, t.Stars)) : ""; }
 
-    // ---- creature icons (U14): vanilla UI sprites
+    // ---- creature icons: vanilla UI sprites
     public static string Icon(UiThrall t)
     {
         if (t == null) return "";
@@ -199,7 +195,7 @@ public static class B5
         return c.EndsWith("radiated") || c.EndsWith("charged") || c.EndsWith("infernal") ? "120,255,120,255" : c.EndsWith("feral") ? "255,150,110,255" : "220,220,220,255";
     }
 
-    // ---- toasts (U27): tame banner, rare creatures, blood moon and events, at one spot for a set time
+    // ---- toasts: tame banner, rare creatures, blood moon and events, at one spot for a set time
     class ToastLine { public string Text; public Color Col; public float At; }
     static readonly List<ToastLine> Toasts = new List<ToastLine>();
     public static void Toast(string text, Color col)
@@ -256,7 +252,7 @@ public static class B5
         return parts.Count == 0 ? "" : string.Join("     ", parts.ToArray()) + "\n";
     }
 
-    // ---- compare (U34)
+    // ---- compare two roster rows
     public static int CompareA = -1, CompareB = -1;
     public static bool PickCompare()
     {
@@ -306,7 +302,7 @@ public static class B5
         return string.Join(", ", l.ToArray());
     }
 
-    // ---- help (U20)
+    // ---- help
     public static int HelpPage;
     public static readonly string[] HelpTitles = { "The roster", "Thrall commands", "Groups, teams and night", "Taming and bait", "Keys and HUD", "Sharing thralls" };
     public static readonly string[] HelpPages =
@@ -350,7 +346,7 @@ public static class B5
     };
 }
 
-// U20 help and U34 compare: two small windows that only show text.
+// Help and compare: two small windows that only show text.
 public class XUiC_AzraelBaitHelp : XUiController
 {
     void Hook(string id, Action a)
@@ -430,7 +426,7 @@ public class XUiC_AzraelBaitCompare : XUiController
 // HUD parts of batch 5.
 public partial class BaitHud
 {
-    // ---- U23: aim at one of your thralls and press the look key: it swaps between follow and stay
+    // Aim at one of your thralls and press the look key: it swaps between follow and stay.
     void LookKey(EntityPlayerLocal p)
     {
         var k = B5.LookKey;
@@ -472,7 +468,7 @@ public partial class BaitHud
         return hit;
     }
 
-    // ---- U24: mode icons drawn with small textures made at startup (sword, shield, dove, star)
+    // ---- mode icons drawn with small textures made at startup (sword, shield, dove, star)
     static Texture2D[] modeTex;
     static readonly Color[] ModeCols = { new Color(1f, 0.4f, 0.35f), new Color(0.45f, 0.7f, 1f), new Color(0.9f, 1f, 0.9f), new Color(1f, 0.85f, 0.3f) };
 
@@ -555,7 +551,6 @@ public partial class BaitHud
         GUI.color = old;
     }
 
-    // ---- U22: bait counter just above the toolbelt
     void DrawBaitHud()
     {
         if (!B5.BaitHud || !BaitData.BaitCounts || !BaitData.HasData) return;
@@ -572,7 +567,6 @@ public partial class BaitHud
         Shadow(new Rect(r.x + 8 * s, r.y, r.width, r.height), txt, tiny, BaitData.Plain < Math.Max(1, rev) ? new Color(1f, 0.55f, 0.45f) : new Color(1f, 0.92f, 0.7f));
     }
 
-    // ---- U65: when one of your thralls fights a boss or elite, a wide bar for that enemy at the top of the screen
     void DrawBossBar(EntityPlayerLocal p)
     {
         if (!B5.BossBar || BaitData.Targets.Count == 0) return;
@@ -597,7 +591,7 @@ public partial class BaitHud
         Bar(new Rect(x, y, w, h), (float)hp / max, col);
     }
 
-    // ---- U32: a marker over rare creatures the server told us about (and the alert toast, from B5.ReadRare)
+    // Rare markers use what the server sent; the alert toast is in B5.ReadRare.
     void DrawRares(Camera cam, EntityPlayerLocal p)
     {
         if (!B5.RareAlert || B5.Rares.Count == 0) return;
@@ -614,7 +608,6 @@ public partial class BaitHud
         }
     }
 
-    // ---- U33: a live panel on horde night with each thrall's HP and kills tonight
     void DrawBmPanel()
     {
         if (!B5.BmPanel || !B5.BmOn) return;
@@ -641,7 +634,6 @@ public partial class BaitHud
         }
     }
 
-    // ---- U29: a mini roster beside the inventory; click a row to call or stow it
     readonly List<KeyValuePair<Rect, UiThrall>> invRows = new List<KeyValuePair<Rect, UiThrall>>();
     static bool InventoryOpen()
     {
