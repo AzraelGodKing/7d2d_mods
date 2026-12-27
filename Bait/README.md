@@ -34,6 +34,12 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.18.2
+
+- **Tamed rabbits don't stress either.** With Azrael Tame Rabbits on the server rabbits can be grabbed like chickens. Carrying one of your tamed rabbits builds no stress, the same as tamed chickens (`ThrallChickensCalm` covers both). Wild rabbits stress as usual.
+- **Put-down rabbit thralls come back.** Tame Rabbits puts a grabbed rabbit down as a Tame Rabbit (another creature type). Bait now finds that rabbit and swaps it back for your thrall, with its name and level, instead of losing track of it. This works for any carried creature whose held item puts down a different creature.
+- Tame Rabbits' Tame Rabbit can be tamed with 1 meal, like a wild rabbit (`AnimalFeeds`).
+
 ## New in 1.18.1
 
 - **Tamed Bitch bosses stop screaming.** PROJECT Z's Bitch mini-boss carries a hidden buff that plays her scream every 8 seconds for as long as she lives. Once she is your thrall that buff is taken off (and refused if she gets it again on a respawn), so she is quiet. Wild Bitches still scream.

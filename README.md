@@ -18,7 +18,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Butcher Knuckles and Mining Driver](#butcher-knuckles-and-mining-driver) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
-| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.18.1 |
+| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.18.2 |
 | [Gyro Safe](#gyro-safe) | Code (Harmony) | Server and players who fly | 1.0.0 |
 | [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server only | 1.2.0 |
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.0 |
@@ -594,6 +594,7 @@ Companion for tehAon's Drone Automation. Each player chooses items their Auto-Lo
 - **Limits:** turret bullets are credited to the turret's owner, so a stray bullet from the thrower's own turret can still hit a baited creature in its line of fire (the turret just won't aim at it). Hits from other players are not blocked (their client sends that damage to the server).
 - Tune the radius, time and eat ticks in `Config/items.xml`.
 - Taming, thralls and every `/thrall` command: see [Bait/README.md](Bait/README.md).
+- **1.18.2:** tamed rabbits don't stress when carried (with Tame Rabbits, `ThrallChickensCalm` now covers rabbits too), and a carried rabbit thrall put down as a Tame Rabbit is swapped back into your thrall instead of being lost.
 - **1.18.1:** tamed PROJECT Z Bitch mini-bosses no longer scream every 8 seconds (wild ones still do). Thralls lose any buff that only replays a sound on a timer (`ThrallsQuietSounds`).
 - **1.18.0:** thralls stay out of your way. Followers walk to their own spot behind and beside you instead of onto you (`FollowBehind`), and a thrall that isn't fighting steps aside when any player comes within 2.5 m of it or walks or aims its way from up to 6 m (`GiveWay`, `GiveWayRadius`, `GiveWayAhead`, `GiveWayAngle`).
 - **1.17.4:** tamed chickens never get chicken stress while you carry them, so no full-stress events (dropped or angry chicken, zombie horde, murder chickens, enraged zombies), and they are put down calm. Wild chickens are unchanged. `ThrallChickensCalm=false` turns it off.
