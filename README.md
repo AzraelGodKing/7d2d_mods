@@ -29,6 +29,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Turret Claim Guard](#turret-claim-guard) | Code (Harmony) | Server only | 1.0.0 |
 | [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
 | [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.1 |
+| [Butcher Block](#butcher-block) | Code (Harmony) + XML | Server only | 1.0.0 |
 | [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.1 |
 | [Big Magic Box](#big-magic-box) | Code (Harmony) + XML | Server only | 1.0.0 |
 
@@ -1039,6 +1040,52 @@ Idea credit: tehAon's Sorting Box (MIT). Big Magic Box is our own code and XML.
 
 **Changelog**
 - 1.0.0: first version.
+
+---
+
+## Butcher Block
+
+**Server only.** Players install nothing and can leave EasyAntiCheat on.
+
+A block that butchers the chickens your chicken coops raise. Put the coop chickens (**Domesticated Chicken**)
+into a **Butcher Block**, close it, and the server turns them into raw meat, feathers and bone, one every
+2 seconds. You get the same amount as cutting up a chicken with a hunting knife (vanilla: 10 raw meat,
+23 feathers, 5 bone), plus your harvesting bonus: The Huntsman perk, buffs and armor (Huntsman 5 doubles it).
+The item in your hands never counts.
+
+| Block | Recipe | Notes |
+|---|---|---|
+| Butcher Block | Workbench: 1500 forged steel, 200 mechanical parts, 500 wood, 1 hunting knife | 54 slots (9 x 6), lockable, writable. No power needed. |
+
+Rules:
+- The chickens and the output share the box. If the next chicken's meat, feathers and bone won't fit, it stops
+  and tells you how many are left.
+- Opening the box pauses it, and closing it starts again. The bonus used is that of the player who closed it.
+- Only player-placed Butcher Blocks work. Slots you lock in the box are never touched.
+- The yield is read from the animal's `butcherHarvest` drops in `entityclasses.xml`, so an overhaul's numbers
+  are used. PROJECT Z 3.4.2 doesn't change chickens or coops.
+
+`settings.txt`:
+
+| Setting | Values | Default |
+|---|---|---|
+| `Animals` | what it butchers, as `item:entity` pairs separated by commas | `domesticatedChicken:animalChicken` |
+| `SecondsPerAnimal` | seconds per chicken; `0` does the whole box at once | `2` |
+| `UsePerks` | add the closing player's harvesting bonus (`on`/`off`) | `on` |
+| `YieldMultiplier` | extra multiplier for server balance | `1` |
+| `UseWorldHarvestSetting` | also apply the world's harvest output setting (`on`/`off`) | `on` |
+| `Notify` | tooltip to the player when it starts and finishes (`on`/`off`) | `on` |
+| `LogRuns` | a server log line per finished batch (`on`/`off`) | `on` |
+
+| Server console | What it does |
+|---|---|
+| `butcher` | Show the setup and what one chicken gives |
+| `butcher reload` | Re-read `settings.txt`, takes effect right away |
+
+**Changelog**
+- 1.0.0: first version.
+
+---
 
 ## Rules for new mods
 

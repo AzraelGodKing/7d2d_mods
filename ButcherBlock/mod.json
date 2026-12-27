@@ -1,0 +1,16 @@
+{
+  "slug": "butcher-block",
+  "name": "Butcher Block",
+  "game": "7-days-to-die",
+  "description": "A Butcher Block for the chickens your chicken coops raise: put them in, close it, and the server butchers them into raw meat, feathers and bone, boosted by your harvesting perks. Server only - players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "butcher-block-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

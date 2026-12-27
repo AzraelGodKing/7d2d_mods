@@ -51,6 +51,7 @@ on:
           - drag-spread
           - repair-pad
           - big-magic-box
+          - butcher-block
           - k9-death-sound
           - biome-cough-sound
       create_github_release:

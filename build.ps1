@@ -39,6 +39,7 @@ $mods = @(
     @{ Dir = 'DragSpread';         Name = 'AzraelDragSpread';         Project = 'src/AzraelDragSpread.csproj' },
     @{ Dir = 'RepairPad';          Name = 'AzraelRepairPad';          Project = 'src/AzraelRepairPad.csproj' },
     @{ Dir = 'BigMagicBox';        Name = 'AzraelBigMagicBox';        Project = 'src/AzraelBigMagicBox.csproj' },
+    @{ Dir = 'ButcherBlock';       Name = 'AzraelButcherBlock';       Project = 'src/AzraelButcherBlock.csproj' },
     @{ Dir = 'BiomeCough';         Name = 'AzraelBiomeCough';         Project = 'src/AzraelBiomeCough.csproj'; Exclude = @('*.ogg', '*.wav', '*.mp3') },
     # Private: built for your own server, never released (not in the release matrix; mod.json says private, so the website skips it)
     @{ Dir = 'PoiRegistry';        Name = 'AzraelPoiRegistry';        Project = 'src/AzraelPoiRegistry.csproj' },

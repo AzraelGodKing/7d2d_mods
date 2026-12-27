@@ -1,0 +1,10 @@
+<configs>
+	<!-- The Butcher Block's storage: 9 x 6 = 54 slots. Coop chickens go in, and the meat, feathers and bone come out
+	     in the same box. Each chicken uses one slot, so a full box of chickens still leaves room for the output once
+	     the first ones are done. -->
+	<append xpath="/lootcontainers">
+		<lootcontainer name="azrButcherBlockStorage" count="0" size="9,6" sound_open="UseActions/crate_wood_open" sound_close="UseActions/crate_wood_close" loot_quality_template="qualBaseTemplate">
+			<item name="cobweb" count="0"/>
+		</lootcontainer>
+	</append>
+</configs>

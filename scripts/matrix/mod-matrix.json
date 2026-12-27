@@ -168,6 +168,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "butcher-block",
+    "modDir": "ButcherBlock",
+    "zipName": "AzraelButcherBlock",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "k9-death-sound",
     "modDir": "K9DeathSound",
     "zipName": "AzraelK9DeathSound",
