@@ -21,7 +21,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
 | [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.18.2 |
 | [Gyro Safe](#gyro-safe) | Code (Harmony) | Server and players who fly | 1.0.0 |
-| [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server only | 1.2.0 |
+| [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server (optional client UI) | 1.3.0 |
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.0 |
 | [Spawn Tuner](#spawn-tuner) | Code (Harmony) | Server only | 1.1.0 |
 | [Slot Lock Fix](#slot-lock-fix) | Code (Harmony) | Players only | 1.0.0 |
@@ -585,6 +585,8 @@ Gyrocopters no longer damage blocks or terrain they hit. Install on the players 
 ## Drone Loot Filter
 
 Companion for tehAon's Drone Automation. Each player chooses items their Auto-Loot drone leaves alone (bags, containers and loose items) with `/dai`. See [DroneLootFilter/README.md](DroneLootFilter/README.md).
+
+- **1.3.0:** storage alerts. Owners get a toast when their drone's storage reaches 75% and 90%, and a toast with a sound plus a chat line when it is full (`StorageAlerts`, `StorageAlertSound`). `/dai storage` shows how full it is, `/dai alerts on|off` turns the alerts off per player. **Optional client UI in the same mod:** players who also install it on their own game (EAC off) get a storage light next to the toolbelt, a `32/48` label with a bar over the drone, and a Drone window (End key or `/dai ui`) with Storage, Ignore list, Recently taken and Settings tabs. Players without it get the toasts only. `SkipLocked` now really works (the hook was missing from the source).
 
 ## Zombie and Animal Bait
 
