@@ -1,0 +1,4 @@
+<configs>
+	<!-- The hutch unlocks at the same Workstations crafting level as the chicken coop. -->
+	<set xpath="//crafting_skill[@name='craftingWorkstations']/effect_group/passive_effect[@name='RecipeTagUnlocked'][@tags='cntChickenCoop']/@tags">cntChickenCoop,azrRabbitHutch</set>
+</configs>

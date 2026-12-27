@@ -1,0 +1,29 @@
+<configs>
+	<!--
+		Azrael Tame Rabbits: rabbits can be grabbed bare-handed, the same way as chickens.
+
+		The game offers "grab" on any creature whose entity class has a PickupItem. Grabbing turns it into the
+		held item azrWildRabbit (items.xml); putting that down spawns PickedUpEntityName, which is the tame
+		rabbit below. Wild rabbits still run from players, so you sneak up on them like on chickens.
+	-->
+	<append xpath="/entity_classes/entity_class[@name='animalRabbit']">
+		<property name="PickupItem" value="azrWildRabbit"/>
+		<property name="PickupStressCVar" value="stressTimer"/>
+		<property name="PickupStressBuff" value="buffChickenStressChicken"/>
+	</append>
+
+	<!--
+		A rabbit you put down. Same rabbit, but it does not run from players: it stays where you put it and hops
+		around nearby when someone is close (the game's Wander task only moves animals when a player is near).
+		It still runs from zombies, bandits and predators, and when it gets hurt. It can be killed and harvested
+		like any rabbit. Grab it again any time.
+	-->
+	<append xpath="/entity_classes">
+		<entity_class name="animalRabbitTame" extends="animalRabbit">
+			<property name="AITask-1" value="RunawayWhenHurt"/>
+			<property name="AITask-2" value="RunawayFromEntity" data="flags=animal,bandit,zombie;safeFlags=timid;safeDistance=12"/>
+			<property name="AITask-3" value="Look"/>
+			<property name="AITask-4" value="Wander"/>
+		</entity_class>
+	</append>
+</configs>

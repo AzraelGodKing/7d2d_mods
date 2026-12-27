@@ -1,0 +1,35 @@
+<configs>
+	<!--
+		Rabbit Hutch: the chicken coop, for rabbits. It takes everything from the game's cntChickenCoop (model,
+		upgrades, chicken feed as fuel, how fast it works) and changes what goes in and what comes out.
+
+		Put rabbits in the catalyst slots (a grabbed rabbit turns into a Domestic Rabbit there). Fuel with Chicken
+		Feed. Install the coop's Lamp, Run and Nesting Box the same way as on a coop.
+		Makes: Leather (fur) and Animal Fat every in-game day, and a new Domestic Rabbit every 3 days with 2 rabbits in.
+		The game only has the coop model, so the hutch looks like a chicken coop.
+
+		Output format (same as the coop): {name,fuel,fuelCost,additionalCost,discountCost,convertTo,moddedConvertTo,
+		moddedConvertSpeed,moddedConvertCount,minProductionTime,maxProductionTime,completeSound}. 1000 = 1 game hour.
+	-->
+	<append xpath="/blocks">
+		<block name="azrRabbitHutch">
+			<property name="Extends" value="cntChickenCoop"/>
+			<property name="CustomIcon" value="cntChickenCoop"/>
+			<property name="CustomIconTint" value="c8a27a"/>
+			<property name="LootLabelKey" value="xuiAzrRabbitHutch"/>
+			<property name="DescriptionKey" value="azrRabbitHutchDesc"/>
+			<property name="ItemIconBackdrop" value="ui_game_symbol_tracking_rabbit,ui_game_symbol_tracking_rabbit,ui_game_symbol_tracking_rabbit,ui_game_symbol_tracking_rabbit,ui_game_symbol_tracking_rabbit,ui_game_symbol_tracking_rabbit,ui_game_symbol_tracking_rabbit,ui_game_symbol_tracking_rabbit,ui_game_symbol_tracking_rabbit"/>
+			<property name="ItemBackgroundColor" value="200,162,122,255"/>
+			<property name="OutputTypes" value="{leather,feed,2,2,2,resourceLeather,resourceLeather,2,2,24000,24000,coop_feathers_complete}{fat,feed,2,2,2,resourceAnimalFat,resourceAnimalFat,2,2,24000,24000,coop_eggs_complete}{rabbit,feed,30,0,2,azrDomesticRabbit,azrDomesticRabbit,2,1,72000,72000,coop_chicken_complete}"/>
+			<property name="Outputs" value="leather,leather,leather,fat,fat,fat,rabbit,rabbit,rabbit"/>
+			<property name="CatalystTypes" value="azrWildRabbit,azrDomesticRabbit"/>
+			<property name="CatalystMultiplier" value="leather=2,fat=2,rabbit=0"/>
+			<property name="CatalystRequirements" value="leather=1,fat=1,rabbit=2"/>
+			<property name="CatalystConvert" value="azrWildRabbit,azrDomesticRabbit"/>
+			<property name="CatalystTitleText" value="xuiAzrRabbits"/>
+			<property name="CatalystTitleSprite" value="domesticatedChicken"/>
+			<property name="CatalystTypesSprites" value="domesticatedChicken,ItemIconAtlasGreyscale"/>
+			<property name="SortOrder2" value="0051"/>
+		</block>
+	</append>
+</configs>

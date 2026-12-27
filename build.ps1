@@ -45,6 +45,7 @@ $mods = @(
     # CraftableSigns/ and StainedGlass/ are deprecated (merged into Craftables) and not built: installing them next to
     # AzraelCraftables would define the same blocks twice. Stub mod.json + ModInfo.xml stay for the website redirect.
     @{ Dir = 'NoDingSound';        Name = 'AzraelNoDingSound' },
+    @{ Dir = 'TameRabbits';        Name = 'AzraelTameRabbits' },
     # ZZ_ prefix: must load after the "Project Z 3.4.2" folder it patches
     @{ Dir = 'StressDysenteryFix'; Name = 'ZZ_AzraelStressDysenteryFix' },
     # ZZ_ prefix: must load after the "Project Z 3.4.2" / "ProjectZ" folder it patches
