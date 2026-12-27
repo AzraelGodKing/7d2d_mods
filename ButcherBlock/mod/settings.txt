@@ -1,0 +1,27 @@
+# Butcher Block. The server reads this at startup and when you run:  butcher reload
+# Players do not install this mod.
+
+# Which items the block butchers, and which animal's harvest each one gives.
+# Format: item:entity, separated by commas. The yield is read from that entity's butcherHarvest drops in
+# entityclasses.xml (vanilla chicken: 10 raw meat, 23 feathers, 5 bone), so an overhaul's numbers are used.
+# domesticatedChicken is what vanilla chicken coops make.
+Animals=domesticatedChicken:animalChicken
+
+# Seconds per chicken. 0 butchers the whole box at once when it is closed.
+SecondsPerAnimal=2
+
+# Add the harvesting bonus of the player who closed the box (The Huntsman perk, buffs, armor). Their held item
+# never counts, so the base is always a hunting knife's (x1). on/off.
+UsePerks=on
+
+# Extra multiplier on top of everything, for server balance. 1 = as if cut by hand.
+YieldMultiplier=1
+
+# Also apply the world's harvest output setting (the same one that scales cutting up animals by hand). on/off.
+UseWorldHarvestSetting=on
+
+# Tell the player who closed the box when it starts and finishes (tooltip). on/off.
+Notify=on
+
+# Write a server log line for every finished batch. on/off.
+LogRuns=on

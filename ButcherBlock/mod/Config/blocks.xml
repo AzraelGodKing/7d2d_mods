@@ -1,0 +1,48 @@
+<configs>
+	<!-- The server finds the Butcher Block by its ButcherBlock property, so an overhaul can make its own. -->
+	<append xpath="/blocks">
+		<block name="azrButcherBlock">
+			<property name="CreativeMode" value="Player"/>
+			<property name="Class" value="CompositeTileEntity"/>
+			<property class="CompositeFeatures">
+				<property class="TEFeatureStorage">
+					<property name="LootList" value="azrButcherBlockStorage"/>
+				</property>
+				<property class="TEFeatureLockable"/>
+				<property class="TEFeatureSignable">
+					<property name="FontSize" value="90"/>
+					<property name="LineCount" value="3"/>
+					<property name="LineWidth" value="0.55"/>
+					<property name="LineSpacing" value="1"/>
+				</property>
+			</property>
+			<property name="ButcherBlock" value="true"/>
+			<property name="DescriptionKey" value="azrButcherBlockDesc"/>
+			<property name="CustomIcon" value="cntWoodWritableCrate"/>
+			<property name="CustomIconTint" value="C04040"/>
+			<property name="TintColor" value="192,64,64"/>
+			<property name="Material" value="MwoodReinforced"/>
+			<property name="Shape" value="ModelEntity"/>
+			<property name="Model" value="@:Entities/LootContainers/woodWritableCratePrefab.prefab"/>
+			<property name="WaterFlow" value="permitted"/>
+			<property name="Path" value="solid"/>
+			<property name="Place" value="TowardsPlacerInverted"/>
+			<property name="AllowedRotations" value="Basic90"/>
+			<property name="EconomicValue" value="500"/>
+			<property name="SellableToTrader" value="false"/>
+			<property name="MaxDamage" value="2500"/>
+			<property name="SoundPickup" value="cratewood_grab"/>
+			<property name="SoundPlace" value="cratewood_place"/>
+			<property class="RepairItems">
+				<property name="resourceForgedSteel" value="10"/>
+			</property>
+			<drop event="Destroy" name="resourceWood" count="5,15"/>
+			<drop event="Destroy" name="resourceScrapIron" count="5,15"/>
+			<drop event="Fall" name="terrDestroyedWoodDebris" count="1" prob="0.75" stick_chance="1"/>
+			<property name="SortOrder1" value="B106"/>
+			<property name="SortOrder2" value="0020"/>
+			<property name="Group" value="Basics,Food/Cooking,Building,advBuilding"/>
+			<property name="FilterTags" value="MC_playerBlocks,SC_decor"/>
+		</block>
+	</append>
+</configs>
