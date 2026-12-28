@@ -2,11 +2,11 @@
   "slug": "tame-rabbits",
   "name": "Azrael Tame Rabbits",
   "game": "7-days-to-die",
-  "description": "Grab wild rabbits bare-handed, the same way as chickens. A rabbit you put down is tame: it hops around where you left it and no longer runs from players. Carrying one builds stress like a chicken. A Rabbit Hutch (works like the chicken coop) turns rabbits and chicken feed into leather, animal fat and more rabbits. Server-side: players install nothing.",
-  "version": "1.0.0",
+  "description": "Grab wild rabbits bare-handed, the same way as chickens. A rabbit you put down is tame: it hops around where you left it and no longer runs from players. Carrying one builds stress like a chicken. A Rabbit Hutch (works like the chicken coop) turns rabbits and chicken feed into leather, animal fat and more rabbits, and draws wild rabbits to it: they are lured in or appear within 50 m. Server-side: players install nothing.",
+  "version": "1.1.0",
   "screenshots": [],
   "download": {
-    "file": "tame-rabbits-1.0.0.zip"
+    "file": "tame-rabbits-1.1.0.zip"
   },
   "links": {
     "steam": null,

@@ -12,7 +12,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
-| [Tame Rabbits](#tame-rabbits) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
+| [Tame Rabbits](#tame-rabbits) | Code (Harmony) + XML, with or without PROJECT Z | Server only | 1.1.0 |
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
 | [Boss Aura Calm](#boss-aura-calm) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
@@ -1092,8 +1092,8 @@ Rules:
 
 ## Tame Rabbits
 
-**Server only.** XML only: the server sends it to players, so they install nothing and can leave EasyAntiCheat on.
-Works with or without PROJECT Z.
+**Server only.** The XML is sent to players by the server and the code runs only on the server, so players install
+nothing and can leave EasyAntiCheat on. Works with or without PROJECT Z.
 
 - **Grab rabbits.** Walk up to a wild rabbit bare-handed and press E, the same as a chicken. Wild rabbits still
   run from players, so sneak up on them.
@@ -1110,6 +1110,13 @@ Works with or without PROJECT Z.
   Recipe: the coop's (200 polymers, 100 wood, 50 nails, 10 forged iron, 8 duct tape) plus 10 leather. Unlocks with the
   coop in the Workstations crafting skill.
 - Domestic Rabbits go back into a hutch or scrap into raw meat.
+- **Hutches attract wild rabbits** (1.1.0). Once each in-game hour, a placed hutch with a free rabbit slot and fewer
+  than 3 wild rabbits around it has a 25% chance to attract one more. It lures a wild rabbit from up to 100 m away
+  (its wandering heads for the hutch), or, if none is around, a new wild rabbit appears on open ground 8 to 50 m from
+  the hutch, never right on top of it. Wild rabbits within 50 m keep hanging around the hutch. It only works while a
+  player is within 80 m, the same as the game's own animals. A full hutch stops attracting. Rabbits that are Bait
+  thralls are left alone. All of this is in `settings.txt`; `hutch` in the F1 console shows each hutch near a player,
+  `hutch reload` re-reads the settings.
 
 Looks: the game has no model for a rabbit held in your hands, and a new model would mean every player installs the
 mod. It uses the game's own posed rabbit (the one the rabbit sleeper block shows), so it may sit oddly in the hands.
@@ -1119,6 +1126,7 @@ since it shows for rabbits too.
 To change what the hutch makes, edit `OutputTypes` and `Outputs` in `Config/blocks.xml`.
 
 **Changelog**
+- 1.1.0: Rabbit Hutches attract wild rabbits (lure or spawn within 50 m, up to 3 per hutch, 25% per in-game hour while the hutch has room). The mod now has a server DLL and a `settings.txt`.
 - 1.0.0: first version.
 
 ---
