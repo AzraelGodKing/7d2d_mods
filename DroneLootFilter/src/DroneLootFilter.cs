@@ -311,7 +311,10 @@ public static class DroneFilter
                 else if (k == "DefaultIgnore") foreach (var s in v.Split(',')) if (s.Trim().Length > 0) defaults.Add(s.Trim());
                 else if (k == "SkipLocked") SkipLocked = !v.Equals("false", StringComparison.OrdinalIgnoreCase);
                 else if (k == "StorageAlerts") DroneStorage.ParseLevels(v);
+                else if (k == "AutoLootModule") DroneStorage.ParseModules(v);
                 else if (k == "StorageAlertSound") DroneStorage.FullSound = v;
+                else if (k == "StorageAlertCooldown") { float f; if (float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f)) DroneStorage.CooldownSeconds = f; }
+                else if (k == "StorageRearmBelow") { int n; if (int.TryParse(v.TrimEnd('%'), out n)) DroneStorage.RearmGap = n; }
                 else if (k == "StorageCheckSeconds") { float f; if (float.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out f)) DroneStorage.CheckSeconds = f; }
             }
         }
@@ -592,7 +595,12 @@ public static class DroneFilter
                 var mine = DroneStorage.DronesOf(id);
                 if (mine.Count == 0) { Tell(id, "None of your drones is out right now."); break; }
                 var sb = new StringBuilder();
-                foreach (var d in mine) { if (sb.Length > 0) sb.Append('\n'); sb.Append(DroneStorage.Describe(d, mine.Count)); }
+                foreach (var d in mine)
+                {
+                    if (sb.Length > 0) sb.Append('\n');
+                    sb.Append(DroneStorage.Describe(d, mine.Count));
+                    if (!DroneStorage.HasAutoLoot(d.Drone)) sb.Append(" No Auto-Loot module, so no alerts for it.");
+                }
                 sb.Append(DroneStorage.AlertsOn(who) ? "\nAlerts: on (" + p + " alerts off to stop them)." : "\nAlerts: off (" + p + " alerts on to get them again).");
                 Tell(id, sb.ToString());
                 break;

@@ -25,6 +25,8 @@ Build: `.\build.ps1 -Only DroneLootFilter -Install`
 
 **Storage alerts (1.3.0):** the server checks every drone's storage every 2 seconds and tells its owner when it crosses an alert level: a toast at 75% and 90%, and at full a toast with a sound plus a chat line. Each level alerts once and is armed again when the storage drops back below it. A drone that is already full when the server starts (or when it loads) doesn't alert until it has been emptied below a level. Full means every slot is used (the game's own count). Players turn their alerts off with `/dai alerts off`. In `DroneLootFilter.cfg`: `StorageAlerts=75,90,100` (empty turns alerts off for everyone), `StorageAlertSound=ui_denied` (played at full; empty for none), `StorageCheckSeconds=2`.
 
+**Quieter alerts (1.3.1):** storage alerts only go to owners whose drone has Drone Automation's Auto-Loot module fitted. A plain drone, or one with only other modules, stays quiet; `/dai storage` still lists it and says it gets no alerts. The module is recognised by its item name: `AutoLootModule=*loot*` (comma separated, `*` wildcard; empty = every drone, as in 1.3.0). Alerts also stop repeating: a level is armed again only once the storage drops 15 points below it (`StorageRearmBelow`), and the same level of one drone alerts at most once every 5 minutes (`StorageAlertCooldown=300`). A higher level still alerts, so 75% and then full shortly after both show.
+
 **Optional client UI (1.3.0), same mod:** a player who also copies the mod into their own `Mods` folder (EasyAntiCheat off, like Bait UI) gets:
 
 - a **storage light** just right of the toolbelt: one dot per drone with its percentage, green, yellow from 75%, red from 90%, blinking red when full

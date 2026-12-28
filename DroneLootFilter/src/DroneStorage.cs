@@ -16,6 +16,16 @@ public static class DroneStorage
     public static int[] Levels = { 75, 90, 100 };
     public static string FullSound = "ui_denied";
     public static float CheckSeconds = 2f;
+    // Anti-spam (1.3.1): a drone that is emptied and refilled around a level (the drone keeps looting, the owner
+    // takes a few things out) used to alert every time it crossed it. Now a level is armed again only once the
+    // storage drops RearmGap points below it, and the same level of one drone alerts at most once every
+    // CooldownSeconds (a higher level still alerts, so 75% then full a minute later both show).
+    public static float CooldownSeconds = 300f;
+    public static int RearmGap = 15;
+    static readonly Dictionary<long, float> lastAlertAt = new Dictionary<long, float>();   // drone id * 64 + level index -> time
+    // Drone mod items that count as Drone Automation's Auto-Loot module (item names, * wildcard). Only drones with
+    // one fitted get storage alerts (1.3.1); a plain drone, or one with only other modules, stays quiet.
+    public static string[] LootModules = { "*loot*" };
 
     public const string Tag = "\u200B\u200BDAI|";
 
@@ -46,7 +56,7 @@ public static class DroneStorage
     // ---- per-player alert switch, saved with the world
     public static void LoadPrefs()
     {
-        alertsOff.Clear(); lastLevel.Clear(); uiPlayers.Clear(); uiSent.Clear();
+        alertsOff.Clear(); lastLevel.Clear(); lastAlertAt.Clear(); uiPlayers.Clear(); uiSent.Clear();
         try
         {
             prefsPath = Path.Combine(GameIO.GetSaveGameDir(), "AzraelDroneLootFilterPrefs.txt");
@@ -84,6 +94,88 @@ public static class DroneStorage
 
     // ---- drones
     public class Info { public EntityDrone Drone; public int Used, Cap, Num; }
+
+    public static void ParseModules(string v)
+    {
+        var l = new List<string>();
+        foreach (var s in v.Split(',')) if (s.Trim().Length > 0) l.Add(s.Trim());
+        LootModules = l.ToArray();
+    }
+
+    // ---- does a drone have the Auto-Loot module fitted?
+    // The drone's mods live in the item value it was placed from (EntityDrone.OriginalItemValue). Read by reflection
+    // so a game update that renames it logs a warning and falls back to the 1.3.0 behaviour (alerts for every drone)
+    // instead of breaking the storage check.
+    static System.Reflection.FieldInfo ivField;
+    static System.Reflection.PropertyInfo ivProp;
+    static System.Reflection.FieldInfo cosmeticField;
+    static bool ivBound, ivWarned;
+    static readonly Dictionary<string, System.Text.RegularExpressions.Regex> moduleRx = new Dictionary<string, System.Text.RegularExpressions.Regex>();
+
+    static void BindItemValue()
+    {
+        if (ivBound) return;
+        ivBound = true;
+        const System.Reflection.BindingFlags F = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+        ivField = typeof(EntityDrone).GetField("OriginalItemValue", F);
+        if (ivField != null && ivField.FieldType != typeof(ItemValue)) ivField = null;
+        if (ivField == null)
+        {
+            ivProp = typeof(EntityDrone).GetProperty("OriginalItemValue", F);
+            if (ivProp != null && ivProp.PropertyType != typeof(ItemValue)) ivProp = null;
+        }
+        cosmeticField = typeof(ItemValue).GetField("cosmeticModifications", F);
+        if (cosmeticField != null && cosmeticField.FieldType != typeof(ItemValue[])) cosmeticField = null;
+    }
+
+    static ItemValue ItemValueOf(EntityDrone d)
+    {
+        BindItemValue();
+        if (ivField != null) return ivField.GetValue(d) as ItemValue;
+        if (ivProp != null) return ivProp.GetValue(d, null) as ItemValue;
+        return null;
+    }
+
+    static bool IsLootModule(ItemValue m)
+    {
+        if (m == null || m.IsEmpty()) return false;
+        var ic = m.ItemClass;
+        if (ic == null || ic.Name == null) return false;
+        foreach (var pat in LootModules)
+        {
+            System.Text.RegularExpressions.Regex r;
+            if (!moduleRx.TryGetValue(pat, out r))
+                moduleRx[pat] = r = new System.Text.RegularExpressions.Regex("^" + System.Text.RegularExpressions.Regex.Escape(pat).Replace("\\*", ".*") + "$",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+            if (r.IsMatch(ic.Name)) return true;
+        }
+        return false;
+    }
+
+    public static bool HasAutoLoot(EntityDrone d)
+    {
+        if (LootModules.Length == 0) return true;   // AutoLootModule= (empty): every drone counts, as in 1.3.0
+        try
+        {
+            BindItemValue();
+            if (ivField == null && ivProp == null)
+            {
+                if (!ivWarned) { ivWarned = true; Log.Warning("[DroneLootFilter] EntityDrone.OriginalItemValue not found (the game changed?): storage alerts go to every drone, Auto-Loot module or not."); }
+                return true;
+            }
+            var iv = ItemValueOf(d);
+            if (iv == null) return false;
+            if (iv.modifications != null) foreach (var m in iv.modifications) if (IsLootModule(m)) return true;
+            var cos = cosmeticField != null ? cosmeticField.GetValue(iv) as ItemValue[] : null;
+            if (cos != null) foreach (var m in cos) if (IsLootModule(m)) return true;
+            return false;
+        }
+        catch (Exception e)
+        {
+            if (!ivWarned) { ivWarned = true; Log.Warning("[DroneLootFilter] Auto-Loot module check failed: " + e.Message); }
+            return true;
+        }
+    }
 
     static List<EntityDrone> Active()
     {
@@ -154,20 +246,34 @@ public static class DroneStorage
             foreach (var d in kv.Value)
             {
                 int id = d.Drone.entityId;
+                // No Auto-Loot module: no alerts. Not marked seen, so if a module is fitted later the drone starts
+                // quietly at its current level, like a freshly placed one.
+                if (!HasAutoLoot(d.Drone)) continue;
                 seen.Add(id);
-                int lv = LevelOf(Pct(d.Used, d.Cap));
+                int pct = Pct(d.Used, d.Cap);
+                int lv = LevelOf(pct);
                 int was;
                 // First time this drone is seen (server start, drone placed or loaded): remember its level quietly,
                 // so a restart does not ping everyone whose drone is already full.
                 if (!lastLevel.TryGetValue(id, out was)) { lastLevel[id] = lv; continue; }
+                if (lv < was)
+                {
+                    // Re-arm a level only once the storage is well below it, so hovering around a level is quiet.
+                    while (was >= 0 && pct < Levels[was] - RearmGap) was--;
+                    lastLevel[id] = was;
+                    continue;
+                }
                 if (lv == was) continue;
                 lastLevel[id] = lv;
-                if (lv < was) continue;   // emptied below a level: that level is armed again
+                long key = (long)id * 64 + lv;
+                float at;
+                if (lastAlertAt.TryGetValue(key, out at) && Time.time - at < CooldownSeconds) continue;
+                lastAlertAt[key] = Time.time;
                 Alert(kv.Key, d, kv.Value.Count, Levels[lv] >= 100);
             }
         }
         if (lastLevel.Count > seen.Count)
-            foreach (var id in lastLevel.Keys.Where(k => !seen.Contains(k)).ToList()) lastLevel.Remove(id);
+            foreach (var id in lastLevel.Keys.Where(k => !seen.Contains(k)).ToList()) { lastLevel.Remove(id); for (int i = 0; i < Levels.Length; i++) lastAlertAt.Remove((long)id * 64 + i); }
     }
 
     static void Alert(int ownerId, Info d, int count, bool full)

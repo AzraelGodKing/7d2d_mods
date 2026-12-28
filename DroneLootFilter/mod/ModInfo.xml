@@ -4,6 +4,6 @@
 	<DisplayName value="Drone Loot Filter"/>
 	<Description value="Companion for Drone Automation (tehAon). Each player picks items the Auto-Loot drone must leave alone, in game with /dai. Works on loot bags, containers and loose ground items. Storage alerts when your drone fills up. Server only: players install nothing, or install it too for a storage light and Drone window. Needs Drone Automation installed."/>
 	<Author value="Azrael"/>
-	<Version value="1.3.0"/>
+	<Version value="1.3.1"/>
 	<Website value="https://github.com/AzraelGodKing/7d2d_mods"/>
 </xml>
