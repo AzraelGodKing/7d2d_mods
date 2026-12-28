@@ -55,6 +55,7 @@ on:
           - butcher-block
           - k9-death-sound
           - biome-cough-sound
+          - no-fog
       create_github_release:
         description: "Create a versioned GitHub Release (tag Name-vVERSION, not marked latest)"
         required: true

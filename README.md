@@ -33,6 +33,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Butcher Block](#butcher-block) | Code (Harmony) + XML | Server only | 1.0.0 |
 | [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.1 |
 | [Big Magic Box](#big-magic-box) | Code (Harmony) + XML | Server only | 1.0.0 |
+| [No Fog](#no-fog) | Code (Harmony) | Players only | 1.0.0 |
 
 Ideas not built yet are kept in [docs/ideas.md](docs/ideas.md).
 
@@ -899,6 +900,42 @@ there are no XUi files for a dedicated server to overwrite.
 
 **Changelog**
 - 1.0.1: `cough` now works on multiplayer servers that don't have the mod (runs on the player's PC).
+- 1.0.0: first version.
+
+---
+
+## No Fog
+
+Turns the fog off for you **every time you join a game**, the same as typing `gfx pp fog` in the F1 console,
+so you never have to type it again. The game never saves `gfx pp fog`, which is why the fog comes back on
+every join. The mod checks once a second, so it also stays off after you die and respawn, or if anything else
+turns it back on.
+
+Type **`/fog`** in chat:
+
+- `/fog on` brings the fog back (and keeps it on), `/fog off` turns it off again.
+- `/fog` on its own shows what is on and off.
+- **Other effects:** `/fog <effect> off`, `on` or `game` for `motionblur`, `grain`, `ca` (chromatic aberration),
+  `vignette`, `dof` (depth of field) and `bloom`. `game` (the default) leaves that effect to the game's own
+  graphics options, and switching back to `game` puts back what the game had.
+- `/fog effects off` turns everything off, `/fog reset` goes back to fog off and everything else left alone.
+- `/fog help` lists the commands. In the F1 console, type them without the `/`.
+
+Your choices are saved in `settings.txt` in the mod folder (`Off`, `On` or `Game` per effect), and
+`JoinMessage=false` hides the one-line note in chat when you join. `/fog` never reaches the server or other
+players' chat.
+
+**Players only.** Each player who wants it installs it and needs EasyAntiCheat off. Only that player's view
+changes; the server and other players need nothing. Works with or without PROJECT Z.
+
+How it works: `gfx pp fog` (with no value it means 0) sets `PostProcessLayer.fog.enabled` on the main camera,
+and the other effects are the `enabled` switch of each effect in the camera's post-processing profile, which is
+what `gfx pp bloom 0` and so on change. The mod writes those itself, only when a value differs, and keeps the
+post-processing layer on or off the way it was, so a player with post-processing turned off in the options doesn't
+get it turned on. The post-processing types are read by reflection, so no extra game DLL is needed. A prefix on
+`XUiC_Chat.TextInput_OnSubmitHandler` catches `/fog` before it is sent.
+
+**Changelog**
 - 1.0.0: first version.
 
 ---
