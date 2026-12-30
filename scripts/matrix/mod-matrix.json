@@ -119,6 +119,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "azrael-paints",
+    "modDir": "Paints",
+    "zipName": "AzraelPaints",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "stress-dysentery-fix",
     "modDir": "StressDysenteryFix",
     "zipName": "ZZ_AzraelStressDysenteryFix",

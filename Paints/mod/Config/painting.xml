@@ -1,0 +1,16 @@
+<configs>
+	<!--
+		Stained Glass paint. TextureId 596 is stained_glass.tga, the picture the game's stained glass panels use.
+		The game keeps a copy of it in the solid (opaque) block atlas as well as the see-through one, so a paint can
+		point at it and the painted block stays an ordinary solid block that blocks light.
+		Paint ids go from 1 to 255 and vanilla uses up to 183. If another mod already uses 230, change the id here:
+		blocks already painted keep the texture, only the brush menu entry moves.
+	-->
+	<append xpath="/paints">
+		<paint id="230" name="txName_azraelStainedGlass">
+			<property name="TextureId" value="596"/>
+			<property name="Group" value="txGroupDecoration"/>
+			<property name="PaintCost" value="1"/>
+		</paint>
+	</append>
+</configs>

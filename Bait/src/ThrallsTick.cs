@@ -11,7 +11,7 @@ public static partial class Thralls
     public static void OnShutdown(ref ModEvents.SGameShutdownData _d)
     {
         Flush(); FlushStations(); Live.Clear(); bodies.Clear(); liveByRecord.Clear(); levels.Clear(); scanned.Clear(); loaded = false; rosterBroken = false;
-        stationsLoaded = false; Batch5Reset(); alphas.Clear(); gotos.Clear(); duelOf.Clear(); challenges.Clear(); offers.Clear(); packGuards.Clear(); deadSeen.Clear(); rushUntil.Clear(); lastCmd.Clear();
+        stationsLoaded = false; Batch5Reset(); alphas.Clear(); gotos.Clear(); duelOf.Clear(); challenges.Clear(); offers.Clear(); packGuards.Clear(); deadSeen.Clear(); rushUntil.Clear(); lastCmd.Clear(); ArriveSoundReset();
     }
 
     public static void OnUpdate(ref ModEvents.SGameUpdateData _d)
@@ -23,6 +23,7 @@ public static partial class Thralls
         {
             ClearBodies(world, now);
             PurgeBigHits(now);
+            if (arriveQueue.Count > 0) ArriveSoundTick(world, now);
             if (now >= nextTaunt) { nextTaunt = now + 1f; ChestScan(world); ChestTick(world); RemoveStaleCopies(world); Taunt(world, now); VehicleWatch(world); GuardTick(world, now); ScoutTick(world, now); Batch3Second(world, now); WebTick(); TransferTick(); UiPush(); LevelToastTick(now); }
             if (now >= nextLook) { nextLook = now + 0.5f; Calm(); LookHp(world, now); TamingHelperTick(world); WhistleTick(world); if (carried.Count > 0) AdoptPlaced(); }
             if (now >= nextSlow) { nextSlow = now + 5f; Slow(world, now); }
