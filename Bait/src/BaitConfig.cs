@@ -74,6 +74,11 @@ public static class BaitConfig
     public static int TransferOfferSeconds = 60; // how long an offer waits for /thrall accept
     public static bool ThrallsStripAuras = true;   // thralls lose aura buffs that put effects on everything near them (PROJECT Z elite radiation, boss auras)
     public static bool ThrallsQuietSounds = true;  // 1.18.1: thralls lose buffs that only replay a sound on a timer (PROJECT Z Bitch's scream every 8 s)
+    public static bool ThrallArriveSound = true;      // 1.19.0: a tamed elite/mini-boss/boss plays its own alert sound once when it comes into a player's render range
+    public static int ThrallArriveSoundMinTier = 1;   // 1 elites and up, 2 mini-bosses and up, 3 bosses only
+    public static float ThrallArriveSoundCooldown = 60f;  // seconds before the same thrall can play it again for the same player
+    public static float ThrallArriveSoundNear = 20f;  // further than this, the sound plays this far from the player in the thrall's direction
+    public static float ThrallArriveSoundDelay = 1f;  // seconds after it loads in, so the model is on screen first
     public static bool GiveWay = true;          // 1.18.0: thralls not fighting step aside when a player comes close or walks/aims their way
     public static float GiveWayRadius = 2.5f;   // ...closer than this to any player
     public static float GiveWayAhead = 6f;      // ...or this close in front of a player who is walking or aiming at them

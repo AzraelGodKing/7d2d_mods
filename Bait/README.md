@@ -34,6 +34,13 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.19.0
+
+- **Tamed bosses announce themselves.** When one of your tamed elites, mini-bosses or bosses comes into a player's render range (you log in, teleport, or walk back to where it is), that player hears the creature's own alert sound once: the snake's hiss for PROJECT Z's Nagaina, and so on. It goes with the movements the creature already plays when it loads in. Owner and other players alike, and only the player who just loaded it hears it.
+- Render range is wider than a creature sound carries, so a thrall further than 20 m away plays it 20 m from you in its direction (`ThrallArriveSoundNear`).
+- Once per thrall per player per 60 seconds (`ThrallArriveSoundCooldown`), so walking along the edge of render range doesn't repeat it. `ThrallArriveSoundMinTier`: 1 elites and up (default), 2 mini-bosses and up, 3 bosses only. `ThrallArriveSound=false` turns it off.
+- The boss aura (screen effects, radiation and the wild boss warning sound) stays off for thralls, and looping sounds stay quiet (`ThrallsQuietSounds`).
+
 ## New in 1.18.2
 
 - **Tamed rabbits don't stress either.** With Azrael Tame Rabbits on the server rabbits can be grabbed like chickens. Carrying one of your tamed rabbits builds no stress, the same as tamed chickens (`ThrallChickensCalm` covers both). Wild rabbits stress as usual.
