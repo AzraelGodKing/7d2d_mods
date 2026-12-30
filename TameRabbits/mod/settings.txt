@@ -1,0 +1,45 @@
+# Azrael Tame Rabbits: Rabbit Hutch attraction. The server reads this at startup and when you run:  hutch reload
+# Players do not install this mod. Everything else (grabbing, taming, stress, the hutch itself) is in Config/.
+
+# A placed Rabbit Hutch attracts wild rabbits. Once each in-game hour, a hutch that has a player nearby, a free
+# rabbit slot and fewer than MaxRabbits wild rabbits around it rolls ChancePerHour. On a hit it lures a wild rabbit
+# from further out (up to LureRange) toward the hutch, or, if none is around, a new wild rabbit appears on open
+# ground between MinDistance and Radius from the hutch. Wild rabbits within Radius stay around it.
+# on/off.
+Enabled=on
+
+# Blocks that count as a Rabbit Hutch, separated by commas.
+HutchBlocks=azrRabbitHutch
+
+# Entity classes that count as wild rabbits (counted, kept around and lured). Tame Rabbits are left alone.
+WildRabbits=animalRabbit
+
+# The rabbit that is spawned when there is none to lure.
+SpawnRabbit=animalRabbit
+
+# How far from the hutch rabbits appear and hang around, in metres.
+Radius=50
+
+# Never closer than this to the hutch, in metres.
+MinDistance=8
+
+# Most wild rabbits around one hutch (lured ones on their way count too).
+MaxRabbits=3
+
+# Chance per in-game hour, in percent.
+ChancePerHour=25
+
+# Wild rabbits up to this far from the hutch can be lured in, in metres. Set it to Radius or less to only spawn.
+LureRange=100
+
+# Only attract while the hutch has a free rabbit slot (an empty slot or a rabbit stack that is not full). on/off.
+NeedFreeSpace=on
+
+# Only hutches with a living player this close work, in metres (the game only runs animals near players).
+PlayerRange=80
+
+# How often the server checks the hutches, in real seconds.
+ScanSeconds=10
+
+# Write a server log line for every rabbit lured or spawned. on/off.
+LogActions=off

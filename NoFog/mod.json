@@ -1,0 +1,16 @@
+{
+  "slug": "no-fog",
+  "name": "No Fog",
+  "game": "7-days-to-die",
+  "description": "Turns the fog off for you on every join and respawn, the same as typing gfx pp fog, so you never have to type it again. /fog on brings it back, /fog off turns it off. Optional switches also turn off motion blur, grain, chromatic aberration, vignette, depth of field or bloom. Client-side: install on each player that wants it (EAC off); the server needs nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "no-fog-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

@@ -201,5 +201,12 @@
     "zipName": "AzraelBiomeCough",
     "nexus_mod_id": "",
     "nexus_file_id": ""
+  },
+  {
+    "modKey": "no-fog",
+    "modDir": "NoFog",
+    "zipName": "AzraelNoFog",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
   }
 ]

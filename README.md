@@ -12,7 +12,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
-| [Tame Rabbits](#tame-rabbits) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
+| [Tame Rabbits](#tame-rabbits) | Code (Harmony) + XML, with or without PROJECT Z | Server only | 1.1.0 |
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
 | [Boss Aura Calm](#boss-aura-calm) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
@@ -21,7 +21,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
 | [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.18.2 |
 | [Gyro Safe](#gyro-safe) | Code (Harmony) | Server and players who fly | 1.0.0 |
-| [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server (optional client UI) | 1.3.0 |
+| [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server (optional client UI) | 1.3.1 |
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.0 |
 | [Spawn Tuner](#spawn-tuner) | Code (Harmony) | Server only | 1.1.0 |
 | [Slot Lock Fix](#slot-lock-fix) | Code (Harmony) | Players only | 1.0.0 |
@@ -33,6 +33,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Butcher Block](#butcher-block) | Code (Harmony) + XML | Server only | 1.0.0 |
 | [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.1 |
 | [Big Magic Box](#big-magic-box) | Code (Harmony) + XML | Server only | 1.0.0 |
+| [No Fog](#no-fog) | Code (Harmony) | Players only | 1.0.0 |
 
 Ideas not built yet are kept in [docs/ideas.md](docs/ideas.md).
 
@@ -586,6 +587,7 @@ Gyrocopters no longer damage blocks or terrain they hit. Install on the players 
 
 Companion for tehAon's Drone Automation. Each player chooses items their Auto-Loot drone leaves alone (bags, containers and loose items) with `/dai`. See [DroneLootFilter/README.md](DroneLootFilter/README.md).
 
+- **1.3.1:** fix: storage alerts went to every drone owner, even with no Auto-Loot module fitted, and repeated whenever storage went up and down around a level. Now only drones with the Auto-Loot module alert (`AutoLootModule`), a level re-arms only 15 points below it (`StorageRearmBelow`), and the same level of one drone alerts at most every 5 minutes (`StorageAlertCooldown`). `/dai storage` says when a drone gets no alerts.
 - **1.3.0:** storage alerts. Owners get a toast when their drone's storage reaches 75% and 90%, and a toast with a sound plus a chat line when it is full (`StorageAlerts`, `StorageAlertSound`). `/dai storage` shows how full it is, `/dai alerts on|off` turns the alerts off per player. **Optional client UI in the same mod:** players who also install it on their own game (EAC off) get a storage light next to the toolbelt, a `32/48` label with a bar over the drone, and a Drone window (End key or `/dai ui`) with Storage, Ignore list, Recently taken and Settings tabs. Players without it get the toasts only. `SkipLocked` now really works (the hook was missing from the source).
 
 ## Zombie and Animal Bait
@@ -902,6 +904,42 @@ there are no XUi files for a dedicated server to overwrite.
 
 ---
 
+## No Fog
+
+Turns the fog off for you **every time you join a game**, the same as typing `gfx pp fog` in the F1 console,
+so you never have to type it again. The game never saves `gfx pp fog`, which is why the fog comes back on
+every join. The mod checks once a second, so it also stays off after you die and respawn, or if anything else
+turns it back on.
+
+Type **`/fog`** in chat:
+
+- `/fog on` brings the fog back (and keeps it on), `/fog off` turns it off again.
+- `/fog` on its own shows what is on and off.
+- **Other effects:** `/fog <effect> off`, `on` or `game` for `motionblur`, `grain`, `ca` (chromatic aberration),
+  `vignette`, `dof` (depth of field) and `bloom`. `game` (the default) leaves that effect to the game's own
+  graphics options, and switching back to `game` puts back what the game had.
+- `/fog effects off` turns everything off, `/fog reset` goes back to fog off and everything else left alone.
+- `/fog help` lists the commands. In the F1 console, type them without the `/`.
+
+Your choices are saved in `settings.txt` in the mod folder (`Off`, `On` or `Game` per effect), and
+`JoinMessage=false` hides the one-line note in chat when you join. `/fog` never reaches the server or other
+players' chat.
+
+**Players only.** Each player who wants it installs it and needs EasyAntiCheat off. Only that player's view
+changes; the server and other players need nothing. Works with or without PROJECT Z.
+
+How it works: `gfx pp fog` (with no value it means 0) sets `PostProcessLayer.fog.enabled` on the main camera,
+and the other effects are the `enabled` switch of each effect in the camera's post-processing profile, which is
+what `gfx pp bloom 0` and so on change. The mod writes those itself, only when a value differs, and keeps the
+post-processing layer on or off the way it was, so a player with post-processing turned off in the options doesn't
+get it turned on. The post-processing types are read by reflection, so no extra game DLL is needed. A prefix on
+`XUiC_Chat.TextInput_OnSubmitHandler` catches `/fog` before it is sent.
+
+**Changelog**
+- 1.0.0: first version.
+
+---
+
 ## Repair Pad
 
 **Server only.** Players install nothing and can leave EasyAntiCheat on.
@@ -1092,8 +1130,8 @@ Rules:
 
 ## Tame Rabbits
 
-**Server only.** XML only: the server sends it to players, so they install nothing and can leave EasyAntiCheat on.
-Works with or without PROJECT Z.
+**Server only.** The XML is sent to players by the server and the code runs only on the server, so players install
+nothing and can leave EasyAntiCheat on. Works with or without PROJECT Z.
 
 - **Grab rabbits.** Walk up to a wild rabbit bare-handed and press E, the same as a chicken. Wild rabbits still
   run from players, so sneak up on them.
@@ -1110,6 +1148,13 @@ Works with or without PROJECT Z.
   Recipe: the coop's (200 polymers, 100 wood, 50 nails, 10 forged iron, 8 duct tape) plus 10 leather. Unlocks with the
   coop in the Workstations crafting skill.
 - Domestic Rabbits go back into a hutch or scrap into raw meat.
+- **Hutches attract wild rabbits** (1.1.0). Once each in-game hour, a placed hutch with a free rabbit slot and fewer
+  than 3 wild rabbits around it has a 25% chance to attract one more. It lures a wild rabbit from up to 100 m away
+  (its wandering heads for the hutch), or, if none is around, a new wild rabbit appears on open ground 8 to 50 m from
+  the hutch, never right on top of it. Wild rabbits within 50 m keep hanging around the hutch. It only works while a
+  player is within 80 m, the same as the game's own animals. A full hutch stops attracting. Rabbits that are Bait
+  thralls are left alone. All of this is in `settings.txt`; `hutch` in the F1 console shows each hutch near a player,
+  `hutch reload` re-reads the settings.
 
 Looks: the game has no model for a rabbit held in your hands, and a new model would mean every player installs the
 mod. It uses the game's own posed rabbit (the one the rabbit sleeper block shows), so it may sit oddly in the hands.
@@ -1119,6 +1164,7 @@ since it shows for rabbits too.
 To change what the hutch makes, edit `OutputTypes` and `Outputs` in `Config/blocks.xml`.
 
 **Changelog**
+- 1.1.0: Rabbit Hutches attract wild rabbits (lure or spawn within 50 m, up to 3 per hutch, 25% per in-game hour while the hutch has room). The mod now has a server DLL and a `settings.txt`.
 - 1.0.0: first version.
 
 ---

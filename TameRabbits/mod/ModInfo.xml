@@ -2,8 +2,8 @@
 <xml>
 	<Name value="AzraelTameRabbits" />
 	<DisplayName value="Azrael Tame Rabbits" />
-	<Description value="Grab wild rabbits bare-handed like chickens. A rabbit you put down is tame: it stays around and no longer runs from players. Carrying one builds stress like a chicken. Rabbit Hutch (like the chicken coop) makes leather, animal fat and rabbits. Server-side: players install nothing." />
+	<Description value="Grab wild rabbits bare-handed like chickens. A rabbit you put down is tame: it stays around and no longer runs from players. Carrying one builds stress like a chicken. Rabbit Hutch (like the chicken coop) makes leather, animal fat and rabbits, and attracts wild rabbits around it. Server-side: players install nothing." />
 	<Author value="Azrael" />
-	<Version value="1.0.0" />
+	<Version value="1.1.0" />
 	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
 </xml>

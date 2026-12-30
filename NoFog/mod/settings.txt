@@ -1,0 +1,24 @@
+# No Fog settings (your own PC). /fog in chat changes these and saves them here.
+#
+# Each switch is one of:
+#   Off  = the mod keeps the effect off (it checks every second, so joining, respawning
+#          or anything else that turns it back on is undone)
+#   On   = the mod keeps the effect on
+#   Game = the mod leaves it alone, so the game's own graphics options decide
+#
+# Fog is the distance fog you turn off with "gfx pp fog" in the F1 console.
+Fog=Off
+
+# Other post-processing effects. Game by default, so nothing changes until you pick Off.
+MotionBlur=Game
+Grain=Game
+ChromaticAberration=Game
+Vignette=Game
+DepthOfField=Game
+Bloom=Game
+
+# true = say in chat what the mod did when you join (only you see it).
+JoinMessage=true
+
+# The chat command (without the /).
+ChatCommand=fog
