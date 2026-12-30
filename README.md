@@ -12,6 +12,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
 | [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
+| [Azrael Paints](#azrael-paints) | XML only | Server only | 1.0.0 |
 | [Tame Rabbits](#tame-rabbits) | Code (Harmony) + XML, with or without PROJECT Z | Server only | 1.1.0 |
 | [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
 | [Boss Aura Calm](#boss-aura-calm) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
@@ -213,6 +214,19 @@ downloads. Stub `mod.json` and `ModInfo.xml` files stay in `CraftableSigns/` and
 so the website can redirect the old pages here.
 
 ---
+## Azrael Paints
+
+Adds paints to the paint brush.
+
+- **Stained Glass** (Decorations tab): paints a block with the same stained glass picture the game's stained glass panels use. The block stays an ordinary solid block, so it blocks light and keeps its strength. Use it when you want the look without a window.
+
+The paint points at texture 596. The game keeps that picture in its solid block textures as well as its see-through ones, so no new texture is needed and the server sends the paint list to players: **server only**, nobody installs anything.
+
+Paint ids run from 1 to 255 and vanilla uses up to 183. Stained Glass is id 230; if another paint mod already uses 230, change the id in `Config/painting.xml`.
+
+**Changelog**
+- 1.0.0: first version, Stained Glass paint.
+
 ## Boss Aura Calm
 
 **Server only (XML), for PROJECT Z 3.4.x and 3.5; players install nothing.** Without PROJECT Z it does nothing.
