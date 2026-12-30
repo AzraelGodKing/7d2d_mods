@@ -1,0 +1,16 @@
+<configs>
+	<!--
+		Azrael Smart Boxes: on/off switches (loot.xml).
+
+		Each include line below turns on the XML part of one feature. To turn a feature's blocks,
+		sounds or recipes OFF, put its line inside a comment in every Config/*.xml file that has one,
+		then restart the server. Its own files are in Config/<Feature>/.
+	-->
+
+	<!-- BigMagicBox: the sorting box (BigMagicBox/settings.txt) -->
+	<include filename="BigMagicBox/loot.xml" />
+
+	<!-- ButcherBlock: the chicken butcher box (ButcherBlock/settings.txt) -->
+	<include filename="ButcherBlock/loot.xml" />
+
+</configs>

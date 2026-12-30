@@ -34,6 +34,10 @@ The commands work from chat (/thrall ...) and from the console (F1, `thrall ...`
 
 **Look-at HP:** aim at one of your thralls, or any wild zombie or animal, and a toast shows its name, level and HP (up to 25 m, `LookHp`, `LookHpWild`, `LookHpRange`, `LookHpAngle`). Server side only, no client mod. It is a toast under the crosshair area, not a floating bar.
 
+## New in 1.18.3
+
+- **No gameplay change, less server work.** The check that runs every AI update for a creature going for bait no longer uses reflection, and taunting a zombie caches its reflection lookup. Same behaviour, fewer allocations per tick.
+
 ## New in 1.18.2
 
 - **Tamed rabbits don't stress either.** With Azrael Tame Rabbits on the server rabbits can be grabbed like chickens. Carrying one of your tamed rabbits builds no stress, the same as tamed chickens (`ThrallChickensCalm` covers both). Wild rabbits stress as usual.

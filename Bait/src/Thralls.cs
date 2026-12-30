@@ -680,18 +680,32 @@ public static partial class Thralls
         if (attack == null) return;
         foreach (var t in attack)
         {
-            var fi = t.GetType().GetField("targetClasses", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-            var list = fi != null ? fi.GetValue(t) as IList : null;
+            var list = TargetClassList(t);
             if (list == null) continue;
             Type elem = list.GetType().GetGenericArguments()[0];
+            FieldInfo typeField = elem.GetField("type");
             bool has = false;
-            foreach (object o in list) if ((Type)elem.GetField("type").GetValue(o) == typeof(EntityEnemy)) has = true;
+            foreach (object o in list) if ((Type)typeField.GetValue(o) == typeof(EntityEnemy)) { has = true; break; }
             if (has) continue;
             object e = Activator.CreateInstance(elem);
-            elem.GetField("type").SetValue(e, typeof(EntityEnemy));
+            typeField.SetValue(e, typeof(EntityEnemy));
             elem.GetField("chaseTimeMax").SetValue(e, 0f);
             list.Add(e);
         }
+    }
+
+    // The targetClasses field lookup is cached per task type: TeachFightBack runs for every newly taunted zombie.
+    static readonly Dictionary<Type, FieldInfo> targetClassesField = new Dictionary<Type, FieldInfo>();
+    static IList TargetClassList(object task)
+    {
+        Type ty = task.GetType();
+        FieldInfo fi;
+        if (!targetClassesField.TryGetValue(ty, out fi))
+        {
+            fi = ty.GetField("targetClasses", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            targetClassesField[ty] = fi;
+        }
+        return fi != null ? fi.GetValue(task) as IList : null;
     }
 
     // ------------------------------------------------------------------ world helpers

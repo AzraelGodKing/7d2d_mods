@@ -1,0 +1,16 @@
+{
+  "slug": "server-fixes",
+  "name": "Azrael Server Fixes",
+  "game": "7-days-to-die",
+  "description": "Server-side bug fixes in one mod: honking near the top of the world no longer spams an error every tick (Honk Door Fix), and quest POI unlocks and unloaded drones no longer crash player logouts and party changes (Quest Disconnect Fix). Turn each fix on or off in features.txt. Replaces Honk Door Fix and Quest Disconnect Fix: remove those folders. Server only: players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "server-fixes-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

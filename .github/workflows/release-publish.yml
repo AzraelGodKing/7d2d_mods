@@ -26,36 +26,26 @@ on:
         type: choice
         options:
           - all
-          - remove-any-entity
-          - quest-disconnect-fix
-          - honk-door-fix
-          - speedometer
           - keep-backpacks
           - craft-from-chests
           - upgrade-bench
           - blood-moon-sound
-          - spawn-tuner
           - bait
           - bait-ui
-          - gyro-safe
           - drone-loot-filter
-          - slot-lock-fix
           - craftables
-          - no-ding-sound
+          - server-fixes
+          - spawn-control
+          - block-guard
+          - honk-sounds
+          - client-tweaks
+          - smart-boxes
+          - project-z-fixes
           - tame-rabbits
-          - stress-dysentery-fix
-          - boss-aura-calm
           - backpack-plus
           - knuckles-driver-tweaks
           - storage-backpack
-          - turret-claim-guard
-          - drag-spread
           - repair-pad
-          - big-magic-box
-          - butcher-block
-          - k9-death-sound
-          - biome-cough-sound
-          - no-fog
       create_github_release:
         description: "Create a versioned GitHub Release (tag Name-vVERSION, not marked latest)"
         required: true

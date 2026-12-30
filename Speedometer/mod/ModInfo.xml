@@ -2,7 +2,7 @@
 <xml>
 	<Name value="AzraelSpeedometer" />
 	<DisplayName value="Speedometer (MPH and KMH)" />
-	<Description value="Shows your speed on the HUD while driving. F5 shows/hides it, F2 switches MPH / KM/H (both changeable). Console (F1): speedo for all options. Only players need it; the server does not." />
+	<Description value="DEPRECATED: merged into Azrael Client Tweaks (AzraelClientTweaks). Do not install both. Shows your speed on the HUD while driving. F5 shows/hides it, F2 switches MPH / KM/H (both changeable). Console (F1): speedo for all options. Only players need it; the server does not." />
 	<Author value="Azrael" />
 	<Version value="1.1.1" />
 	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />

@@ -1,8 +1,10 @@
 {
   "slug": "slot-lock-fix",
-  "name": "Slot Lock Fix",
+  "name": "Slot Lock Fix (deprecated)",
   "game": "7-days-to-die",
-  "description": "Fixes the V3.4 bug where locking backpack and storage slots does nothing: Sort and Move ignore the locks and they are gone when you reopen the window. Install on every player (client-side).",
+  "deprecated": true,
+  "replacedBy": null,
+  "description": "Deprecated: 7 Days to Die V3.5 fixed this bug itself, so the mod is no longer needed. Only V3.4 had it. Fixes the V3.4 bug where locking backpack and storage slots does nothing: Sort and Move ignore the locks and they are gone when you reopen the window. Install on every player (client-side).",
   "version": "1.0.0",
   "screenshots": [],
   "download": {

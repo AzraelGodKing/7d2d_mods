@@ -1,8 +1,10 @@
 {
   "slug": "quest-disconnect-fix",
-  "name": "Quest Disconnect Fix",
+  "name": "Quest Disconnect Fix (deprecated)",
   "game": "7-days-to-die",
-  "description": "Server-side fixes for ghost players and broken parties: stops a quest POI unlock crash that aborted player logouts, and a robotic drone crash that stopped players joining or leaving parties. Players do not need to install anything.",
+  "deprecated": true,
+  "replacedBy": "server-fixes",
+  "description": "Deprecated: merged into Azrael Server Fixes, which has everything this mod did. Server-side fixes for ghost players and broken parties: stops a quest POI unlock crash that aborted player logouts, and a robotic drone crash that stopped players joining or leaving parties. Players do not need to install anything.",
   "version": "1.1.0",
   "screenshots": [],
   "download": {

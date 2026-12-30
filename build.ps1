@@ -6,7 +6,7 @@
   .\build.ps1                       # build all, output in .\dist
   .\build.ps1 -Install              # also copy the mods into the game's Mods folder
   .\build.ps1 -GameDir "D:\Games\7 Days To Die"
-  .\build.ps1 -Only Speedometer     # just one mod (folder name)
+  .\build.ps1 -Only ClientTweaks    # just one mod (folder name)
 #>
 param(
     [string]$GameDir,
@@ -21,38 +21,30 @@ $dist = Join-Path $root 'dist'
 
 # Folder in repo -> folder name in Mods\ (and the .csproj, if the mod has code)
 $mods = @(
-    @{ Dir = 'RemoveAnyEntity';    Name = 'AzraelRemoveAnyEntity';    Project = 'src/AzraelRemoveAnyEntity.csproj' },
-    @{ Dir = 'QuestDisconnectFix'; Name = 'AzraelQuestDisconnectFix'; Project = 'src/AzraelQuestDisconnectFix.csproj' },
-    @{ Dir = 'HonkDoorFix';        Name = 'HonkDoorFix';              Project = 'src/HonkDoorFix.csproj' },
-    @{ Dir = 'Speedometer';        Name = 'AzraelSpeedometer';        Project = 'src/AzraelSpeedometer.csproj' },
+    # Merged mods (2026-12-30): each holds several old mods as parts, switched in features.txt / Config/*.xml.
+    # The old folders keep only mod.json + ModInfo.xml (deprecated, for the website redirect) and are not built.
+    @{ Dir = 'ServerFixes';        Name = 'AzraelServerFixes';        Project = 'src/AzraelServerFixes.csproj' },
+    @{ Dir = 'SpawnControl';       Name = 'AzraelSpawnControl';       Project = 'src/AzraelSpawnControl.csproj' },
+    @{ Dir = 'BlockGuard';         Name = 'AzraelBlockGuard';         Project = 'src/AzraelBlockGuard.csproj' },
+    @{ Dir = 'ClientTweaks';       Name = 'AzraelClientTweaks';       Project = 'src/AzraelClientTweaks.csproj'; Exclude = @('*.ogg', '*.wav', '*.mp3') },
+    @{ Dir = 'SmartBoxes';         Name = 'AzraelSmartBoxes';         Project = 'src/AzraelSmartBoxes.csproj' },
+    # ZZ_ prefix: must load after the "Project Z 3.4.2" / "ProjectZ" folder it patches
+    @{ Dir = 'ProjectZFixes';      Name = 'ZZ_AzraelProjectZFixes' },
     @{ Dir = 'KeepBackpacks';      Name = 'AzraelKeepBackpacks';      Project = 'src/AzraelKeepBackpacks.csproj'; Exclude = @('password.txt') },
     @{ Dir = 'CraftFromChests';    Name = 'AzraelCraftFromChests';    Project = 'src/CraftFromChests.csproj' },
     @{ Dir = 'UpgradeBench';       Name = 'AzraelUpgradeBench';       Project = 'src/UpgradeBench.csproj' },
     @{ Dir = 'Bait';               Name = 'AzraelBait';               Project = 'src/AzraelBait.csproj' },
     @{ Dir = 'BaitUI';             Name = 'AzraelBaitUI';             Project = 'src/AzraelBaitUI.csproj' },
-    @{ Dir = 'GyroSafe';           Name = 'AzraelGyroSafe';           Project = 'src/AzraelGyroSafe.csproj' },
     @{ Dir = 'DroneLootFilter';    Name = 'AzraelDroneLootFilter';    Project = 'src/AzraelDroneLootFilter.csproj' },
-    @{ Dir = 'SpawnTuner';         Name = 'AzraelSpawnTuner';         Project = 'src/AzraelSpawnTuner.csproj' },
-    @{ Dir = 'SlotLockFix';        Name = 'AzraelSlotLockFix';        Project = 'src/AzraelSlotLockFix.csproj' },
     @{ Dir = 'StorageBackpack';    Name = 'AzraelStorageBackpack';    Project = 'src/AzraelStorageBackpack.csproj' },
-    @{ Dir = 'TurretClaimGuard';   Name = 'AzraelTurretClaimGuard';   Project = 'src/AzraelTurretClaimGuard.csproj' },
-    @{ Dir = 'DragSpread';         Name = 'AzraelDragSpread';         Project = 'src/AzraelDragSpread.csproj' },
     @{ Dir = 'RepairPad';          Name = 'AzraelRepairPad';          Project = 'src/AzraelRepairPad.csproj' },
-    @{ Dir = 'BigMagicBox';        Name = 'AzraelBigMagicBox';        Project = 'src/AzraelBigMagicBox.csproj' },
-    @{ Dir = 'ButcherBlock';       Name = 'AzraelButcherBlock';       Project = 'src/AzraelButcherBlock.csproj' },
-    @{ Dir = 'BiomeCough';         Name = 'AzraelBiomeCough';         Project = 'src/AzraelBiomeCough.csproj'; Exclude = @('*.ogg', '*.wav', '*.mp3') },
-    @{ Dir = 'NoFog';              Name = 'AzraelNoFog';              Project = 'src/AzraelNoFog.csproj' },
     # Private: built for your own server, never released (not in the release matrix; mod.json says private, so the website skips it)
     @{ Dir = 'PoiRegistry';        Name = 'AzraelPoiRegistry';        Project = 'src/AzraelPoiRegistry.csproj' },
     @{ Dir = 'Craftables';         Name = 'AzraelCraftables' },
     # CraftableSigns/ and StainedGlass/ are deprecated (merged into Craftables) and not built: installing them next to
     # AzraelCraftables would define the same blocks twice. Stub mod.json + ModInfo.xml stay for the website redirect.
-    @{ Dir = 'NoDingSound';        Name = 'AzraelNoDingSound' },
+    # SlotLockFix/ is deprecated too: V3.5 fixed the slot lock bug in the game itself.
     @{ Dir = 'TameRabbits';        Name = 'AzraelTameRabbits';        Project = 'src/AzraelTameRabbits.csproj' },
-    # ZZ_ prefix: must load after the "Project Z 3.4.2" folder it patches
-    @{ Dir = 'StressDysenteryFix'; Name = 'ZZ_AzraelStressDysenteryFix' },
-    # ZZ_ prefix: must load after the "Project Z 3.4.2" / "ProjectZ" folder it patches
-    @{ Dir = 'BossAuraCalm';       Name = 'ZZ_AzraelBossAuraCalm' },
     # ZZ_ prefix: loads after "Project Z 3.4.2" so its bag size and backpack window win (works without PROJECT Z too)
     @{ Dir = 'BackpackPlus';       Name = 'ZZ_AzraelBackpackPlus' },
     # ZZ_ prefix: loads after "Project Z 3.4.2" so its knuckles/driver values win (works without PROJECT Z too)
@@ -60,7 +52,7 @@ $mods = @(
     # Private = gitignored files (e.g. a copyrighted sound clip) kept OUT of the public zip.
     # If present, a second "-with-sound" zip is made and -Install uses that version.
     # Exclude = gitignored files kept out of EVERY zip (e.g. discord.txt holds a secret webhook URL).
-    @{ Dir = 'K9DeathSound';       Name = 'AzraelK9DeathSound';       Project = 'src/AzraelK9DeathSound.csproj'; Private = @('k9death.*') },
+    @{ Dir = 'HonkSounds';         Name = 'AzraelHonkSounds';         Project = 'src/AzraelHonkSounds.csproj'; Private = @('K9DeathSound/k9death.*') },
     @{ Dir = 'BloodMoonSound';     Name = 'AzraelBloodMoonSound';     Project = 'src/AzraelBloodMoonSound.csproj'; Private = @('bloodmoon*.ogg', 'bloodmoon*.wav', 'bloodmoon*.mp3', 'spawn*.ogg', 'spawn*.wav', 'spawn*.mp3', 'morning*.ogg', 'morning*.wav', 'morning*.mp3', 'night*.ogg', 'night*.wav', 'night*.mp3', 'survived*.ogg', 'survived*.wav', 'survived*.mp3'); Exclude = @('discord.txt') }
 )
 if ($Only) { $mods = $mods | Where-Object { $Only -contains $_.Dir -or $Only -contains $_.Name } }
@@ -102,10 +94,19 @@ foreach ($m in $mods) {
     }
 
     # Pull private files out of the public copy (they stay in the repo folder, gitignored)
+    # A pattern may start with a part's subfolder (K9DeathSound/k9death.*); files keep that relative path.
     $privFiles = @()
     if ($m.Private) {
-        foreach ($p in $m.Private) { $privFiles += Get-ChildItem $modSrc -File -Filter $p }
-        foreach ($f in $privFiles) { Remove-Item (Join-Path $out $f.Name) -Force }
+        foreach ($p in $m.Private) {
+            $sub = Split-Path $p -Parent
+            $from = if ($sub) { Join-Path $modSrc $sub } else { $modSrc }
+            if (Test-Path $from) {
+                foreach ($f in Get-ChildItem $from -File -Filter (Split-Path $p -Leaf)) {
+                    $privFiles += [pscustomobject]@{ FullName = $f.FullName; Rel = $(if ($sub) { Join-Path $sub $f.Name } else { $f.Name }) }
+                }
+            }
+        }
+        foreach ($f in $privFiles) { Remove-Item (Join-Path $out $f.Rel) -Force }
     }
 
     if ($m.Project) {
@@ -127,7 +128,7 @@ foreach ($m in $mods) {
     if (Test-Path $localOut) { Remove-Item $localOut -Recurse -Force }
     if ($privFiles.Count -gt 0) {
         Copy-Item $out $localOut -Recurse
-        foreach ($f in $privFiles) { Copy-Item $f.FullName $localOut }
+        foreach ($f in $privFiles) { Copy-Item $f.FullName (Join-Path $localOut $f.Rel) }
         $privZip = Join-Path $dist "$($m.Name)-v$version-with-sound.zip"
         New-ModZip $localOut $privZip $m.Name
         Write-Host "  -> dist\$($m.Name)-v$version-with-sound.zip (PRIVATE - do not upload)" -ForegroundColor Yellow

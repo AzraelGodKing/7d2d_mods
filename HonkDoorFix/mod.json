@@ -1,8 +1,10 @@
 {
   "slug": "honk-door-fix",
-  "name": "Honk Door Fix",
+  "name": "Honk Door Fix (deprecated)",
   "game": "7-days-to-die",
-  "description": "Fixes a vanilla bug where honking a vehicle near the top of the world makes the server throw the same error every tick. Honking at traders still opens the doors as normal. Server-side only: players install nothing.",
+  "deprecated": true,
+  "replacedBy": "server-fixes",
+  "description": "Deprecated: merged into Azrael Server Fixes, which has everything this mod did. Fixes a vanilla bug where honking a vehicle near the top of the world makes the server throw the same error every tick. Honking at traders still opens the doors as normal. Server-side only: players install nothing.",
   "version": "1.0.0",
   "screenshots": [],
   "download": {

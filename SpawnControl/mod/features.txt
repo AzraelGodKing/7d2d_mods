@@ -1,0 +1,7 @@
+# Azrael Spawn Control: turn each part on (true) or off (false), then restart the game or server.
+#
+# RemoveAnyEntity: stop or swap zombies and animals (RemoveAnyEntity/entities.txt, console: rae)
+RemoveAnyEntity=true
+
+# SpawnTuner: spawn rates, max zombies, blood moon count and hordes (SpawnTuner/spawns.txt, console: spawns)
+SpawnTuner=true

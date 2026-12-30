@@ -9,7 +9,7 @@ public static class ThrallFeedPatch
 {
     static void Postfix(EAIApproachDistraction __instance)
     {
-        try { Thralls.OnBaitUpdate(Traverse.Create(__instance).Field("theEntity").GetValue<EntityAlive>()); } catch { }
+        try { Thralls.OnBaitUpdate(__instance.theEntity); } catch { }
     }
 }
 

@@ -1,0 +1,7 @@
+# Azrael Server Fixes: turn each part on (true) or off (false), then restart the game or server.
+#
+# HonkDoorFix: stops the honk-at-the-top-of-the-world error spam
+HonkDoorFix=true
+
+# QuestDisconnectFix: stops the quest and drone crashes behind ghost players and broken parties
+QuestDisconnectFix=true

@@ -1,0 +1,6 @@
+# Azrael Honk Sounds: turn each part on (true) or off (false), then restart the game or server.
+#
+# K9DeathSound: wolves, coyotes and zombie dogs honk a bicycle horn when they die
+K9DeathSound=true
+
+# XML-only parts (NoDingSound) are switched in Config/*.xml: comment out their include lines.

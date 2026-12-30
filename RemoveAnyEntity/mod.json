@@ -1,8 +1,10 @@
 {
   "slug": "remove-any-entity",
-  "name": "Remove Any Entity",
+  "name": "Remove Any Entity (deprecated)",
   "game": "7-days-to-die",
-  "description": "Server-side. Choose which zombies and animals stop spawning everywhere or per biome, or swap one creature for another, from entities.txt or the console. Players do not install this mod.",
+  "deprecated": true,
+  "replacedBy": "spawn-control",
+  "description": "Deprecated: merged into Azrael Spawn Control, which has everything this mod did. Server-side. Choose which zombies and animals stop spawning everywhere or per biome, or swap one creature for another, from entities.txt or the console. Players do not install this mod.",
   "version": "2.2.0",
   "screenshots": [],
   "download": {

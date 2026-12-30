@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AzraelHonkSounds" />
+	<DisplayName value="Azrael Honk Sounds" />
+	<Description value="Bicycle horn sounds. K9 Death Sound: wolves, dire wolves, coyotes and zombie dogs honk when they die and make a silly noise when hurt; players who also install it (EAC off) can drop k9death.ogg / .wav / .mp3 in K9DeathSound/ to hear their own clip. No Ding Sound: a horn instead of the ding when your tool hits a block that cannot be broken. Each part is switched in Config/*.xml (and features.txt for the K9 clip code). Replaces K9 Death Sound and No Ding Sound: remove those folders. Install on the server and everyone hears it." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>

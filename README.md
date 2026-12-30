@@ -4,36 +4,26 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 
 | Mod | Type | Install on | Version |
 |---|---|---|---|
-| [Remove Any Entity](#remove-any-entity) | Code (Harmony) | Server only | 2.2.0 |
-| [Quest Disconnect Fix](#quest-disconnect-fix) | Code (Harmony) | Server only | 1.1.0 |
-| [Honk Door Fix](#honk-door-fix) | Code (Harmony) | Server only | 1.0.0 |
+| [Azrael Server Fixes](#azrael-server-fixes) | Code (Harmony) | Server only | 1.0.0 |
+| [Azrael Spawn Control](#azrael-spawn-control) | Code (Harmony) | Server only | 1.0.0 |
+| [Azrael Block Guard](#azrael-block-guard) | Code (Harmony) | Server; players who fly too (for the gyro part) | 1.0.0 |
+| [Azrael Honk Sounds](#azrael-honk-sounds) | XML + Code (Harmony) | Server (sounds for everyone); players optional (own K9 clip) | 1.0.0 |
+| [Azrael Client Tweaks](#azrael-client-tweaks) | Code (Harmony) + UI | Players only | 1.0.0 |
+| [Azrael Smart Boxes](#azrael-smart-boxes) | Code (Harmony) + XML | Server only | 1.0.0 |
+| [Azrael Project Z Fixes](#azrael-project-z-fixes) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Azrael Craftables](#azrael-craftables) | XML only | Server only | 1.0.0 |
-| [Speedometer](#speedometer) | Code + UI | Players only | 1.1.1 |
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
-| [No Ding Sound](#no-ding-sound) | XML only | Server only | 1.0.0 |
 | [Tame Rabbits](#tame-rabbits) | Code (Harmony) + XML, with or without PROJECT Z | Server only | 1.1.0 |
-| [Stress Dysentery Fix](#stress-dysentery-fix) | XML only, for PROJECT Z | Server only | 1.0.0 |
-| [Boss Aura Calm](#boss-aura-calm) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Butcher Knuckles and Mining Driver](#butcher-knuckles-and-mining-driver) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
-| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.18.2 |
-| [Gyro Safe](#gyro-safe) | Code (Harmony) | Server and players who fly | 1.0.0 |
+| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.18.3 |
 | [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server (optional client UI) | 1.3.1 |
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.0 |
-| [Spawn Tuner](#spawn-tuner) | Code (Harmony) | Server only | 1.1.0 |
-| [Slot Lock Fix](#slot-lock-fix) | Code (Harmony) | Players only | 1.0.0 |
-| [K9 Death Sound](#k9-death-sound) | XML + Code (Harmony) | Server (sounds for everyone); players optional (own clip) | 1.1.0 |
 | [Storage Backpack](#storage-backpack) | Code (Harmony) + XML | Server only | 1.1.0 |
-| [Turret Claim Guard](#turret-claim-guard) | Code (Harmony) | Server only | 1.0.0 |
-| [Drag Spread](#drag-spread) | Code (Harmony) | Players only | 1.0.0 |
 | [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.1 |
-| [Butcher Block](#butcher-block) | Code (Harmony) + XML | Server only | 1.0.0 |
-| [Biome Cough Sound](#biome-cough-sound) | Code (Harmony) | Players only | 1.0.1 |
-| [Big Magic Box](#big-magic-box) | Code (Harmony) + XML | Server only | 1.0.0 |
-| [No Fog](#no-fog) | Code (Harmony) | Players only | 1.0.0 |
 
 Ideas not built yet are kept in [docs/ideas.md](docs/ideas.md).
 
@@ -45,7 +35,27 @@ Server-only mods do not.
 
 ---
 
-## Remove Any Entity
+## Azrael Spawn Control
+
+Everything about what spawns and how much, in one mod. `entities.txt` is now `RemoveAnyEntity/entities.txt`, and `spawns.txt` and `presets/` are in `SpawnTuner/`. The `rae` and `spawns` console commands are unchanged.
+
+Download `AzraelSpawnControl`, unzip it into `Mods`, and **remove the old Remove Any Entity and Spawn Tuner folders**: running an old one next to this mod applies the same patches twice.
+
+### Turning a part off
+
+Open `Mods/AzraelSpawnControl/features.txt` and set a part to `false`, then restart:
+
+```
+RemoveAnyEntity=true
+SpawnTuner=true
+```
+
+A part that is off loads nothing (no patches, no chat commands); its console commands only say that it is off.
+
+**Changelog**
+- 1.0.0: first version. Merges Remove Any Entity 2.2.0 and Spawn Tuner 1.1.0 with no change to what they do. Each part can be turned off on its own.
+
+### Remove Any Entity
 
 Formerly **Remove Zombie Dogs** (later **Remove Entities**), and the same Nexus page. Pick which zombies and animals stop spawning. `entities.txt` in the
 mod folder lists every vanilla entity that spawns naturally, all commented out; remove the `#` in front
@@ -120,36 +130,69 @@ Known side effect: challenges that need a removed creature (e.g. "Kill 50 coyote
 - 1.1.0: also remove coyotes, dire wolves, screamers; random zombie replacements.
 - 1.0.0: remove zombie dogs (rewrite of CraftManiac's old CSV-based mod for the new `<e n=... p=...>` format).
 
-## Quest Disconnect Fix
+### Spawn Tuner
 
-Fixes **ghost players** on dedicated servers.
+Change spawn rates while the game runs, with no restart. Type the commands in the server console
+(F1 in single player). Each change is saved to `spawns.txt` in the mod folder, so it's still there
+after a restart.
 
-Vanilla bug: on logout, `QuestEventManager.HandlePlayerDisconnect` calls `QuestUnlockPOI` for each
-in-progress quest. If a quest's saved POI position doesn't match any POI, it dereferences null and
-throws, `ConnectionManager.DisconnectClient` aborts halfway, and the player is never removed. They stay
-in the world, the server keeps pinging them (`Ping requested for unknown client`), rejoining fails with
-`Duplicate player ID`, and new players can't get in until a restart.
+```
+spawns                      list every setting: the value now, and the world's own value
+spawns NightDensity 4       up to 4 zombies per spawn spot at night
+spawns NightRespawn fast    cleared areas refill faster at night
+spawns BloodMoonCount 16    16 zombies per player at the next blood moon
+spawns MaxZombies 100       allow 100 zombies alive at once
+spawns NightDensity world   back to the world's own setting
+spawns refresh              apply density and respawn changes to the areas already loaded
+spawns HordeFrequency 200   wandering hordes twice as often
+spawns ramp NightDensity +1 every 7 max 8   one more per spot each week, up to 8
+spawns save hard            save every change as a preset
+spawns load chill           switch to a preset
+```
 
-The mod:
-- skips the unlock when there's no POI at that position (logs a `[QuestDisconnectFix] Skipped POI unlock` warning), and
-- as a safety net, catches any other exception in the quest cleanup so the logout always finishes.
+| Setting | Values | What it is |
+|---|---|---|
+| `DayDensity`, `NightDensity` | `none`, `default`, 1-100 | Zombies each spawn spot in an area can hold. The game's own sandbox range is 1-5. |
+| `DayRespawn`, `NightRespawn` | `default`, `veryslow`, `slow`, `normal`, `fast`, `veryfast` | How fast a cleared area fills up again. |
+| `AnimalDayDensity`, `AnimalNightDensity`, `AnimalDayRespawn`, `AnimalNightRespawn` | as above | The same for animals. |
+| `BloodMoonCount` | 0-1000 | Zombies per player at a blood moon (the game offers 4-64). |
+| `MaxZombies`, `MaxAnimals` | 0-1000 | Most zombies / animals alive in the whole world at once. |
+| `HordeFrequency` | 0-1000% | How often wandering hordes come. 100% is vanilla (one every 12-24 game hours), 200% twice as often, 0% none. |
+| `HordeSize` | 0-1000% | How many zombies each wandering horde has, as a percentage of vanilla. |
 
-It also fixes **parties that stop working** after a robotic drone unloads.
+These are the same values as the Sandbox Options you pick when making a world (`MaxZombies` and
+`MaxAnimals` are the server's `MaxSpawnedZombies` / `MaxSpawnedAnimals`). Spawn Tuner sets them on
+top of the world's options, and a setting you never change keeps the world's value.
 
-Vanilla 3.3 bug: a drone listens to its owner's party. When it unloads, it clears its member list but
-only stops listening if it can still find its owner. When it can't, the next join or leave calls the
-dead drone, which throws a `NullReferenceException` in `EntityDrone.onPartyMemberAdded` or
-`onPartyMemberRemoved`. That stops `Party.AddPlayer` or `Party.RemovePlayer` halfway, before the party
-is sent to the players, so nobody can join or leave that party until a restart.
+- Each 80x80 area keeps its own spawn timer, which can run for a few game days. A new density or
+  respawn speed is used as each timer runs out. `spawns refresh` restarts the timers in the areas
+  around players now, so they fill up with the new settings within seconds. Cleared areas fill up again too.
+- `MaxZombies` and `MaxAnimals` apply straight away. `BloodMoonCount` applies from the next blood
+  moon: one that has already started keeps its count.
+- High numbers cost server performance. `MaxZombies` is the cap that protects the server: density
+  can't push past it.
+- Edited `spawns.txt` by hand? Type `spawns reload`.
+- `spawns` also shows how many zombies and animals are alive against the caps, and when the next
+  wandering horde is due. `HordeFrequency` and `HordeSize` apply from the next wandering horde.
+- **Ramps** move a setting as game days pass: `spawns ramp NightDensity +1 every 7 max 8` adds 1 on
+  day 8, 2 on day 15 and so on, never past 8, starting from the setting's value (or the world's). Use a
+  minus to go down. Saved as `Ramp.NightDensity = ...` in `spawns.txt`; `spawns ramp <setting> off` stops it.
+  Density and respawn need a number to start from (not `none`/`default`).
+- **Presets** are whole sets of settings in the `presets` folder. `spawns save <name>` saves the current
+  changes, `spawns load <name>` switches to one (everything not in it goes back to the world's value),
+  `spawns presets` lists them. `chill` and `hard` come with the mod.
 
-The mod skips a drone whose list is gone, stops it listening to that party, and logs a
-`[QuestDisconnectFix] Skipped an unloaded drone` warning. A live drone works as before.
-
-Server-side only; players install nothing.
+**Server only**: spawning is decided by the server, so players install nothing.
 
 **Changelog**
-- 1.1.0: fix parties breaking after a robotic drone unloads (3.3). Website is the GitHub repo, matching the other mods. DisplayName is `Quest Disconnect Fix (No Ghost Players and No Broken Parties)` so Nexus will accept the zip (it rejects a comma in the file name).
+- 1.1.0: wandering hordes (`HordeFrequency`, `HordeSize`), presets (`spawns save/load/presets`, ships `chill` and `hard`), ramps by game day (`spawns ramp`), and `spawns` shows zombies/animals alive and the next wandering horde.
 - 1.0.0: first version.
+
+### Deprecated: Remove Any Entity and Spawn Tuner
+
+These were merged into Azrael Spawn Control 1.0.0. They are no longer built, released or offered as downloads. Stub `mod.json` and `ModInfo.xml` files stay in their old folders so the website can redirect the old pages here.
+
+---
 
 ## Azrael Craftables
 
@@ -213,23 +256,6 @@ downloads. Stub `mod.json` and `ModInfo.xml` files stay in `CraftableSigns/` and
 so the website can redirect the old pages here.
 
 ---
-## Boss Aura Calm
-
-**Server only (XML), for PROJECT Z 3.4.x and 3.5; players install nothing.** Without PROJECT Z it does nothing.
-
-Every PROJECT Z boss and mini-boss puts an aura buff on each player within 50 m, once a second.
-The aura warps, greys and darkens the screen and plays a loud warning sound, and in
-multiplayer the aura can drop and come back while you stand near the boss, so the sound repeats.
-The Shocker's phase attack also warps and blurs the screen hard for 16 seconds.
-
-- Removes the Trippy (wavy), Blur, Greyscale and FadeToBlack screen effects from every boss aura, the Trippy and Blur from the Shocker's phase attack, and the darkening from Hot Harry's phase effect. The heat, cold and smoke overlays and the radiation overlay stay.
-- The warning sound plays once when you first get within 50 m of a boss, then stays quiet until you have been out of range of every boss for 30 seconds (hidden buff `buffAzraelBossSoundQuiet`).
-- Boss damage, fear, radiation and every other boss effect are unchanged.
-- Finds the auras by their `name_key` (`BuffSmallBossAOEName`, `BuffMiniBossAOEName`, `BuffBossAOEName`), so new bosses such as 3.5's Broodmother and Warden are covered too.
-- **Keep the folder name `ZZ_AzraelBossAuraCalm`.** It has to load after `Project Z 3.4.2` / `ProjectZ`.
-
-**Changelog**
-- 1.0.0: first version.
 
 ## Backpack Plus
 
@@ -250,6 +276,7 @@ A bigger backpack that you can see all at once. Inspired by AuroraGiggleFairy's 
 - 1.0.0: first version.
 
 ---
+
 ## Butcher Knuckles and Mining Driver
 
 **Server only (XML); players install nothing.** Works with or without PROJECT Z 3.4.2. Checked against V3.5.
@@ -274,7 +301,21 @@ Requested by Kats. Two tools get a second job:
 - 1.0.0: first version.
 
 ---
-## Stress Dysentery Fix
+
+## Azrael Project Z Fixes
+
+Fixes for PROJECT Z, in one mod. The `ZZ_` prefix makes it load after PROJECT Z.
+
+Download `ZZ_AzraelProjectZFixes`, unzip it into `Mods`, and **remove the old Stress Dysentery Fix and Boss Aura Calm folders**: running an old one next to this mod applies the same patches twice.
+
+### Turning a part off
+
+Put the part's `include` line in `Config/buffs.xml` inside a comment, then restart.
+
+**Changelog**
+- 1.0.0: first version. Merges Stress Dysentery Fix 1.0.0 and Boss Aura Calm 1.0.0 with no change to what they do. Each part can be turned off on its own.
+
+### Stress Dysentery Fix
 
 **Server only (XML), for PROJECT Z 3.4.2; players install nothing.** Without PROJECT Z it does nothing.
 
@@ -290,8 +331,51 @@ the same time, so it looks like bleeding gives dysentery.
 **Changelog**
 - 1.0.0: first version.
 
+### Boss Aura Calm
+
+**Server only (XML), for PROJECT Z 3.4.x and 3.5; players install nothing.** Without PROJECT Z it does nothing.
+
+Every PROJECT Z boss and mini-boss puts an aura buff on each player within 50 m, once a second.
+The aura warps, greys and darkens the screen and plays a loud warning sound, and in
+multiplayer the aura can drop and come back while you stand near the boss, so the sound repeats.
+The Shocker's phase attack also warps and blurs the screen hard for 16 seconds.
+
+- Removes the Trippy (wavy), Blur, Greyscale and FadeToBlack screen effects from every boss aura, the Trippy and Blur from the Shocker's phase attack, and the darkening from Hot Harry's phase effect. The heat, cold and smoke overlays and the radiation overlay stay.
+- The warning sound plays once when you first get within 50 m of a boss, then stays quiet until you have been out of range of every boss for 30 seconds (hidden buff `buffAzraelBossSoundQuiet`).
+- Boss damage, fear, radiation and every other boss effect are unchanged.
+- Finds the auras by their `name_key` (`BuffSmallBossAOEName`, `BuffMiniBossAOEName`, `BuffBossAOEName`), so new bosses such as 3.5's Broodmother and Warden are covered too.
+- **Keep the folder name `ZZ_AzraelBossAuraCalm`.** It has to load after `Project Z 3.4.2` / `ProjectZ`.
+
+**Changelog**
+- 1.0.0: first version.
+
+### Deprecated: Stress Dysentery Fix and Boss Aura Calm
+
+These were merged into Azrael Project Z Fixes 1.0.0. They are no longer built, released or offered as downloads. Stub `mod.json` and `ModInfo.xml` files stay in their old folders so the website can redirect the old pages here.
+
 ---
-## Honk Door Fix
+
+## Azrael Server Fixes
+
+Server-side fixes for vanilla bugs, in one mod.
+
+Download `AzraelServerFixes`, unzip it into `Mods`, and **remove the old Honk Door Fix and Quest Disconnect Fix folders**: running an old one next to this mod applies the same patches twice.
+
+### Turning a part off
+
+Open `Mods/AzraelServerFixes/features.txt` and set a part to `false`, then restart:
+
+```
+HonkDoorFix=true
+QuestDisconnectFix=true
+```
+
+A part that is off loads nothing (no patches, no chat commands); its console commands only say that it is off.
+
+**Changelog**
+- 1.0.0: first version. Merges Honk Door Fix 1.0.0 and Quest Disconnect Fix 1.1.0 with no change to what they do. Each part can be turned off on its own.
+
+### Honk Door Fix
 
 Nexus: https://www.nexusmods.com/7daystodie/mods/12926
 
@@ -317,34 +401,42 @@ POI has a `trader` tag, so it would stop honking from opening any trader door.)
 **Changelog**
 - 1.0.0: first version.
 
-## Speedometer
+### Quest Disconnect Fix
 
-Shows your speed on the HUD, bottom right above the vehicle gas/health bars.
+Fixes **ghost players** on dedicated servers.
 
-| Key / command (F1 console) | What it does |
-|---|---|
-| **F5** | Show / hide |
-| **F2** | Switch MPH / KM/H |
-| click it (inventory open) | Switch MPH / KM/H |
-| `speedo` | Show current settings |
-| `speedo off` / `on` / `always` | Hidden / in vehicles only (default) / on foot too |
-| `speedo mph` / `kmh` / `unit` | Pick or switch the unit |
-| `speedo key hide <key>` / `speedo key unit <key>` | Rebind a hotkey (`none` turns it off) |
-| `speedo key reset` | Back to F5 / F2 |
+Vanilla bug: on logout, `QuestEventManager.HandlePlayerDisconnect` calls `QuestUnlockPOI` for each
+in-progress quest. If a quest's saved POI position doesn't match any POI, it dereferences null and
+throws, `ConnectionManager.DisconnectClient` aborts halfway, and the player is never removed. They stay
+in the world, the server keeps pinging them (`Ping requested for unknown client`), rejoining fails with
+`Duplicate player ID`, and new players can't get in until a restart.
 
-F2 and F5 have no default binding in V3.2, and the game won't let players bind F-keys in Options,
-so they can't clash with game controls. Hotkeys are ignored while typing, in menus, or paused.
+The mod:
+- skips the unlock when there's no POI at that position (logs a `[QuestDisconnectFix] Skipped POI unlock` warning), and
+- as a safety net, catches any other exception in the quest cleanup so the logout always finishes.
 
-Speed is measured from how far you (or your vehicle) actually moved, smoothed every 0.1 s, so it
-works for drivers, passengers and on foot, and ignores teleports. Settings are saved per player in
-`%APPDATA%\7DaysToDie\AzraelSpeedometer.txt`.
+It also fixes **parties that stop working** after a robotic drone unloads.
 
-**Only players need it; the server doesn't.** Players launch without EAC.
+Vanilla 3.3 bug: a drone listens to its owner's party. When it unloads, it clears its member list but
+only stops listening if it can still find its owner. When it can't, the next join or leave calls the
+dead drone, which throws a `NullReferenceException` in `EntityDrone.onPartyMemberAdded` or
+`onPartyMemberRemoved`. That stops `Party.AddPlayer` or `Party.RemovePlayer` halfway, before the party
+is sent to the players, so nobody can join or leave that party until a restart.
+
+The mod skips a drone whose list is gone, stops it listening to that party, and logs a
+`[QuestDisconnectFix] Skipped an unloaded drone` warning. A live drone works as before.
+
+Server-side only; players install nothing.
 
 **Changelog**
-- 1.1.1: `speedo` now works on multiplayer servers that don't have the mod (runs on the player's PC). DisplayName is `Speedometer (MPH and KMH)` so Nexus will accept the zip (it rejects a slash in the file name). Website is the GitHub repo, matching the other mods.
-- 1.1.0: F5/F2 hotkeys (rebindable), on-screen confirmation, moved above the vehicle gauges.
+- 1.1.0: fix parties breaking after a robotic drone unloads (3.3). Website is the GitHub repo, matching the other mods. DisplayName is `Quest Disconnect Fix (No Ghost Players and No Broken Parties)` so Nexus will accept the zip (it rejects a comma in the file name).
 - 1.0.0: first version.
+
+### Deprecated: Honk Door Fix and Quest Disconnect Fix
+
+These were merged into Azrael Server Fixes 1.0.0. They are no longer built, released or offered as downloads. Stub `mod.json` and `ModInfo.xml` files stay in their old folders so the website can redirect the old pages here.
+
+---
 
 ## Craft From Chests
 
@@ -381,6 +473,8 @@ once the server confirms the take.
 - 1.1.0: gyro crafts take stackable parts such as wheels from chests even when the recipe also needs a quality item. Block upgrades, and the Upgrade Bench material cost, use those chests too.
 - 1.0.0: first version.
 
+---
+
 ## Upgrade Bench
 
 Adds an Upgrade Bench, crafted at a workbench. Put two of the same weapon, armor, tool, or vehicle
@@ -396,6 +490,8 @@ the game log.
 - 1.0.2: forged-iron mods (Rad Remover, Barbed Wire, Metal Chain, Grave Digger, Bunker Buster, Iron Breaker, Wood Splitter) cost 4 iron for Q1→Q2, not 10, matching the other steps (4, 6, 8, 10, 12).
 - 1.0.1: 7 Days 3.3. The upgraded mod keeps its mod slots. ItemValue no longer has a public Modifications property.
 - 1.0.0: first version.
+
+---
 
 ## Blood Moon Sound
 
@@ -573,15 +669,15 @@ Setup: copy `discord.example.txt` to `discord.txt` **on the server**, paste the 
 - 1.0.1: `bmsound` now works on multiplayer servers that don't have the mod.
 - 1.0.0: first version.
 
+---
+
 ## Bait UI
 
 Optional client add-on for Zombie and Animal Bait: roster window (Home key), name tags with HP bars, party list, fed tags and an admin window. Players only; needs Bait 1.3.0+ on the server. See [BaitUI/README.md](BaitUI/README.md).
 
 **1.11.0:** Give, Lend and Lent out buttons on the thrall page with a player picker, and an accept/decline popup when someone offers you a thrall; creature icons, Elite/Boss badges, drag to reorder, multi-select, favourites, compare and help pages; a bait counter, mode icons, boss bar, blood moon panel, inventory side panel, rare creature alerts, a look key, toast settings and a wheel setup window to pick what each quick-actions slice does (needs Bait 1.17.0). **1.10.0:** follow distance - / + buttons on the Groups tab (needs Bait 1.16.0). **1.9.0:** cleaner, tabbed roster (Thralls, Groups, Display, Keys, Tools) with a command bar, choosable columns and a window size setting; every per-thrall action on the thrall page; a bestiary, a session summary, a new thrall setup popup and a tame banner; damage numbers, target lines, a downed panel with Revive buttons, colour-blind HP bars; track a thrall on the compass, Alt+1-9 to call or stow, a go-to key, a bait crafting shortcut; grouped kill feed with a filter; German, Spanish, French and Portuguese labels; admin tabs for feed rates, the exclude list and every player's thralls. Parts need Bait 1.12.0. **1.8.0:** thrall page (stats, perks, guard, patrol, scout, evolve, blood moon mode), name search, tooltips on every button, map markers, HP strip, compact party list, coloured rows, Dark/Light/High contrast themes and a taming helper. Parts need Bait 1.10.0. **1.7.0:** filter, sort and 8/12/16 rows per page, row details, Heal box and move arrows, team buttons, Bring all here, draggable window, group hotkeys (F6/F7/F8), a quick-actions wheel (middle mouse), low HP flash and sound, downed countdown tags, level-up glow and a kill feed. Parts need Bait 1.9.0. **1.6.6:** Auto (auto-revive) tick box per row.
 
-## Gyro Safe
-
-Gyrocopters no longer damage blocks or terrain they hit. Install on the players who fly and on the server. See [GyroSafe/README.md](GyroSafe/README.md).
+---
 
 ## Drone Loot Filter
 
@@ -589,6 +685,8 @@ Companion for tehAon's Drone Automation. Each player chooses items their Auto-Lo
 
 - **1.3.1:** fix: storage alerts went to every drone owner, even with no Auto-Loot module fitted, and repeated whenever storage went up and down around a level. Now only drones with the Auto-Loot module alert (`AutoLootModule`), a level re-arms only 15 points below it (`StorageRearmBelow`), and the same level of one drone alerts at most every 5 minutes (`StorageAlertCooldown`). `/dai storage` says when a drone gets no alerts.
 - **1.3.0:** storage alerts. Owners get a toast when their drone's storage reaches 75% and 90%, and a toast with a sound plus a chat line when it is full (`StorageAlerts`, `StorageAlertSound`). `/dai storage` shows how full it is, `/dai alerts on|off` turns the alerts off per player. **Optional client UI in the same mod:** players who also install it on their own game (EAC off) get a storage light next to the toolbelt, a `32/48` label with a bar over the drone, and a Drone window (End key or `/dai ui`) with Storage, Ignore list, Recently taken and Settings tabs. Players without it get the toasts only. `SkipLocked` now really works (the hook was missing from the source).
+
+---
 
 ## Zombie and Animal Bait
 
@@ -601,6 +699,7 @@ Companion for tehAon's Drone Automation. Each player chooses items their Auto-Lo
 - **Limits:** turret bullets are credited to the turret's owner, so a stray bullet from the thrower's own turret can still hit a baited creature in its line of fire (the turret just won't aim at it). Hits from other players are not blocked (their client sends that damage to the server).
 - Tune the radius, time and eat ticks in `Config/items.xml`.
 - Taming, thralls and every `/thrall` command: see [Bait/README.md](Bait/README.md).
+- **1.18.3:** no gameplay change. Faster server tick: the bait-eating check reads the zombie directly instead of through reflection on every AI update, and the taunt pass caches a reflection lookup.
 - **1.18.2:** tamed rabbits don't stress when carried (with Tame Rabbits, `ThrallChickensCalm` now covers rabbits too), and a carried rabbit thrall put down as a Tame Rabbit is swapped back into your thrall instead of being lost.
 - **1.18.1:** tamed PROJECT Z Bitch mini-bosses no longer scream every 8 seconds (wild ones still do). Thralls lose any buff that only replays a sound on a timer (`ThrallsQuietSounds`).
 - **1.18.0:** thralls stay out of your way. Followers walk to their own spot behind and beside you instead of onto you (`FollowBehind`), and a thrall that isn't fighting steps aside when any player comes within 2.5 m of it or walks or aims its way from up to 6 m (`GiveWay`, `GiveWayRadius`, `GiveWayAhead`, `GiveWayAngle`).
@@ -628,6 +727,7 @@ Companion for tehAon's Drone Automation. Each player chooses items their Auto-Lo
 Note: this changes animal AI for the whole server, but only things marked for animals pull them. Vanilla rocks and snowballs are still zombie-only, so only the bait draws animals.
 
 ---
+
 ## Keep Backpacks
 
 Server only. Players install nothing and can leave EasyAntiCheat on. The server sends the bag times when they connect.
@@ -669,66 +769,6 @@ People already connected keep the old times until they rejoin. Anyone who connec
 - 1.2.0: dropped items and vehicle storage bags last 24 hours (were permanent).
 - 1.1.0: zombie loot bags last 24 hours (was vanilla 1 hour).
 - 1.0.0: death backpacks, dropped items and vehicle storage bags never despawn.
-
----
-
-## Spawn Tuner
-
-Change spawn rates while the game runs, with no restart. Type the commands in the server console
-(F1 in single player). Each change is saved to `spawns.txt` in the mod folder, so it's still there
-after a restart.
-
-```
-spawns                      list every setting: the value now, and the world's own value
-spawns NightDensity 4       up to 4 zombies per spawn spot at night
-spawns NightRespawn fast    cleared areas refill faster at night
-spawns BloodMoonCount 16    16 zombies per player at the next blood moon
-spawns MaxZombies 100       allow 100 zombies alive at once
-spawns NightDensity world   back to the world's own setting
-spawns refresh              apply density and respawn changes to the areas already loaded
-spawns HordeFrequency 200   wandering hordes twice as often
-spawns ramp NightDensity +1 every 7 max 8   one more per spot each week, up to 8
-spawns save hard            save every change as a preset
-spawns load chill           switch to a preset
-```
-
-| Setting | Values | What it is |
-|---|---|---|
-| `DayDensity`, `NightDensity` | `none`, `default`, 1-100 | Zombies each spawn spot in an area can hold. The game's own sandbox range is 1-5. |
-| `DayRespawn`, `NightRespawn` | `default`, `veryslow`, `slow`, `normal`, `fast`, `veryfast` | How fast a cleared area fills up again. |
-| `AnimalDayDensity`, `AnimalNightDensity`, `AnimalDayRespawn`, `AnimalNightRespawn` | as above | The same for animals. |
-| `BloodMoonCount` | 0-1000 | Zombies per player at a blood moon (the game offers 4-64). |
-| `MaxZombies`, `MaxAnimals` | 0-1000 | Most zombies / animals alive in the whole world at once. |
-| `HordeFrequency` | 0-1000% | How often wandering hordes come. 100% is vanilla (one every 12-24 game hours), 200% twice as often, 0% none. |
-| `HordeSize` | 0-1000% | How many zombies each wandering horde has, as a percentage of vanilla. |
-
-These are the same values as the Sandbox Options you pick when making a world (`MaxZombies` and
-`MaxAnimals` are the server's `MaxSpawnedZombies` / `MaxSpawnedAnimals`). Spawn Tuner sets them on
-top of the world's options, and a setting you never change keeps the world's value.
-
-- Each 80x80 area keeps its own spawn timer, which can run for a few game days. A new density or
-  respawn speed is used as each timer runs out. `spawns refresh` restarts the timers in the areas
-  around players now, so they fill up with the new settings within seconds. Cleared areas fill up again too.
-- `MaxZombies` and `MaxAnimals` apply straight away. `BloodMoonCount` applies from the next blood
-  moon: one that has already started keeps its count.
-- High numbers cost server performance. `MaxZombies` is the cap that protects the server: density
-  can't push past it.
-- Edited `spawns.txt` by hand? Type `spawns reload`.
-- `spawns` also shows how many zombies and animals are alive against the caps, and when the next
-  wandering horde is due. `HordeFrequency` and `HordeSize` apply from the next wandering horde.
-- **Ramps** move a setting as game days pass: `spawns ramp NightDensity +1 every 7 max 8` adds 1 on
-  day 8, 2 on day 15 and so on, never past 8, starting from the setting's value (or the world's). Use a
-  minus to go down. Saved as `Ramp.NightDensity = ...` in `spawns.txt`; `spawns ramp <setting> off` stops it.
-  Density and respawn need a number to start from (not `none`/`default`).
-- **Presets** are whole sets of settings in the `presets` folder. `spawns save <name>` saves the current
-  changes, `spawns load <name>` switches to one (everything not in it goes back to the world's value),
-  `spawns presets` lists them. `chill` and `hard` come with the mod.
-
-**Server only**: spawning is decided by the server, so players install nothing.
-
-**Changelog**
-- 1.1.0: wandering hordes (`HordeFrequency`, `HordeSize`), presets (`spawns save/load/presets`, ships `chill` and `hard`), ramps by game day (`spawns ramp`), and `spawns` shows zombies/animals alive and the next wandering horde.
-- 1.0.0: first version.
 
 ---
 
@@ -787,7 +827,27 @@ whatever no longer fits as a loot bag.
 
 ---
 
-## Turret Claim Guard
+## Azrael Block Guard
+
+Stops your own turrets and gyrocopters from wrecking your base. Turret Claim Guard's `settings.txt` is now `TurretClaimGuard/settings.txt`. Without the mod on a player's PC only the gyro part is missing for that player: the turret part is server only.
+
+Download `AzraelBlockGuard`, unzip it into `Mods`, and **remove the old Turret Claim Guard and Gyro Safe folders**: running an old one next to this mod applies the same patches twice.
+
+### Turning a part off
+
+Open `Mods/AzraelBlockGuard/features.txt` and set a part to `false`, then restart:
+
+```
+TurretClaimGuard=true
+GyroSafe=true
+```
+
+A part that is off loads nothing (no patches, no chat commands); its console commands only say that it is off.
+
+**Changelog**
+- 1.0.0: first version. Merges Turret Claim Guard 1.0.0 and Gyro Safe 1.0.0 with no change to what they do. Each part can be turned off on its own.
+
+### Turret Claim Guard
 
 **Server only.** Players install nothing and can leave EasyAntiCheat on.
 
@@ -826,7 +886,39 @@ block is in the owner's, an ally's or someone else's claim, and sets the block d
 **Changelog**
 - 1.0.0: first version.
 
-## Drag Spread
+### Gyro Safe
+
+Gyrocopters no longer damage blocks or terrain they hit. Install on the players who fly and on the server. See [GyroSafe/README.md](GyroSafe/README.md).
+
+### Deprecated: Turret Claim Guard and Gyro Safe
+
+These were merged into Azrael Block Guard 1.0.0. They are no longer built, released or offered as downloads. Stub `mod.json` and `ModInfo.xml` files stay in their old folders so the website can redirect the old pages here.
+
+---
+
+## Azrael Client Tweaks
+
+Client-side quality of life, in one mod. No Fog's `settings.txt` is now `NoFog/settings.txt`, Biome Cough's `settings.txt` and `Sounds/` folder are in `BiomeCough/`. Speedometer still keeps its settings in the game's user data folder. Chat and console commands (`/fog`, `/cough`, `speedo`) are unchanged.
+
+Download `AzraelClientTweaks`, unzip it into `Mods`, and **remove the old Drag Spread, No Fog, Speedometer and Biome Cough Sound folders**: running an old one next to this mod applies the same patches twice.
+
+### Turning a part off
+
+Open `Mods/AzraelClientTweaks/features.txt` and set a part to `false`, then restart:
+
+```
+DragSpread=true
+NoFog=true
+Speedometer=true
+BiomeCough=true
+```
+
+A part that is off loads nothing (no patches, no chat commands); its console commands only say that it is off.
+
+**Changelog**
+- 1.0.0: first version. Merges Drag Spread 1.0.0, No Fog 1.0.0, Speedometer 1.1.1 and Biome Cough Sound 1.0.1 with no change to what they do. Each part can be turned off on its own.
+
+### Drag Spread
 
 Click and drag a stack across inventory slots to spread it out.
 
@@ -855,9 +947,70 @@ see which slots the drag crosses. On release it sets each slot's `ItemStack`, wh
 **Changelog**
 - 1.0.0: first version.
 
----
+### No Fog
 
-## Biome Cough Sound
+Turns the fog off for you **every time you join a game**, the same as typing `gfx pp fog` in the F1 console,
+so you never have to type it again. The game never saves `gfx pp fog`, which is why the fog comes back on
+every join. The mod checks once a second, so it also stays off after you die and respawn, or if anything else
+turns it back on.
+
+Type **`/fog`** in chat:
+
+- `/fog on` brings the fog back (and keeps it on), `/fog off` turns it off again.
+- `/fog` on its own shows what is on and off.
+- **Other effects:** `/fog <effect> off`, `on` or `game` for `motionblur`, `grain`, `ca` (chromatic aberration),
+  `vignette`, `dof` (depth of field) and `bloom`. `game` (the default) leaves that effect to the game's own
+  graphics options, and switching back to `game` puts back what the game had.
+- `/fog effects off` turns everything off, `/fog reset` goes back to fog off and everything else left alone.
+- `/fog help` lists the commands. In the F1 console, type them without the `/`.
+
+Your choices are saved in `settings.txt` in the mod folder (`Off`, `On` or `Game` per effect), and
+`JoinMessage=false` hides the one-line note in chat when you join. `/fog` never reaches the server or other
+players' chat.
+
+**Players only.** Each player who wants it installs it and needs EasyAntiCheat off. Only that player's view
+changes; the server and other players need nothing. Works with or without PROJECT Z.
+
+How it works: `gfx pp fog` (with no value it means 0) sets `PostProcessLayer.fog.enabled` on the main camera,
+and the other effects are the `enabled` switch of each effect in the camera's post-processing profile, which is
+what `gfx pp bloom 0` and so on change. The mod writes those itself, only when a value differs, and keeps the
+post-processing layer on or off the way it was, so a player with post-processing turned off in the options doesn't
+get it turned on. The post-processing types are read by reflection, so no extra game DLL is needed. A prefix on
+`XUiC_Chat.TextInput_OnSubmitHandler` catches `/fog` before it is sent.
+
+**Changelog**
+- 1.0.0: first version.
+
+### Speedometer
+
+Shows your speed on the HUD, bottom right above the vehicle gas/health bars.
+
+| Key / command (F1 console) | What it does |
+|---|---|
+| **F5** | Show / hide |
+| **F2** | Switch MPH / KM/H |
+| click it (inventory open) | Switch MPH / KM/H |
+| `speedo` | Show current settings |
+| `speedo off` / `on` / `always` | Hidden / in vehicles only (default) / on foot too |
+| `speedo mph` / `kmh` / `unit` | Pick or switch the unit |
+| `speedo key hide <key>` / `speedo key unit <key>` | Rebind a hotkey (`none` turns it off) |
+| `speedo key reset` | Back to F5 / F2 |
+
+F2 and F5 have no default binding in V3.2, and the game won't let players bind F-keys in Options,
+so they can't clash with game controls. Hotkeys are ignored while typing, in menus, or paused.
+
+Speed is measured from how far you (or your vehicle) actually moved, smoothed every 0.1 s, so it
+works for drivers, passengers and on foot, and ignores teleports. Settings are saved per player in
+`%APPDATA%\7DaysToDie\AzraelSpeedometer.txt`.
+
+**Only players need it; the server doesn't.** Players launch without EAC.
+
+**Changelog**
+- 1.1.1: `speedo` now works on multiplayer servers that don't have the mod (runs on the player's PC). DisplayName is `Speedometer (MPH and KMH)` so Nexus will accept the zip (it rejects a slash in the file name). Website is the GitHub repo, matching the other mods.
+- 1.1.0: F5/F2 hotkeys (rebindable), on-screen confirmation, moved above the vehicle gauges.
+- 1.0.0: first version.
+
+### Biome Cough Sound
 
 Change the cough you hear in the **burnt forest, desert, snow and wasteland** when you don't have the
 weather gear for them. The plain forest has no hazard, so nothing changes there.
@@ -902,41 +1055,9 @@ there are no XUi files for a dedicated server to overwrite.
 - 1.0.1: `cough` now works on multiplayer servers that don't have the mod (runs on the player's PC).
 - 1.0.0: first version.
 
----
+### Deprecated: Drag Spread, No Fog, Speedometer and Biome Cough Sound
 
-## No Fog
-
-Turns the fog off for you **every time you join a game**, the same as typing `gfx pp fog` in the F1 console,
-so you never have to type it again. The game never saves `gfx pp fog`, which is why the fog comes back on
-every join. The mod checks once a second, so it also stays off after you die and respawn, or if anything else
-turns it back on.
-
-Type **`/fog`** in chat:
-
-- `/fog on` brings the fog back (and keeps it on), `/fog off` turns it off again.
-- `/fog` on its own shows what is on and off.
-- **Other effects:** `/fog <effect> off`, `on` or `game` for `motionblur`, `grain`, `ca` (chromatic aberration),
-  `vignette`, `dof` (depth of field) and `bloom`. `game` (the default) leaves that effect to the game's own
-  graphics options, and switching back to `game` puts back what the game had.
-- `/fog effects off` turns everything off, `/fog reset` goes back to fog off and everything else left alone.
-- `/fog help` lists the commands. In the F1 console, type them without the `/`.
-
-Your choices are saved in `settings.txt` in the mod folder (`Off`, `On` or `Game` per effect), and
-`JoinMessage=false` hides the one-line note in chat when you join. `/fog` never reaches the server or other
-players' chat.
-
-**Players only.** Each player who wants it installs it and needs EasyAntiCheat off. Only that player's view
-changes; the server and other players need nothing. Works with or without PROJECT Z.
-
-How it works: `gfx pp fog` (with no value it means 0) sets `PostProcessLayer.fog.enabled` on the main camera,
-and the other effects are the `enabled` switch of each effect in the camera's post-processing profile, which is
-what `gfx pp bloom 0` and so on change. The mod writes those itself, only when a value differs, and keeps the
-post-processing layer on or off the way it was, so a player with post-processing turned off in the options doesn't
-get it turned on. The post-processing types are read by reflection, so no extra game DLL is needed. A prefix on
-`XUiC_Chat.TextInput_OnSubmitHandler` catches `/fog` before it is sent.
-
-**Changelog**
-- 1.0.0: first version.
+These were merged into Azrael Client Tweaks 1.0.0. They are no longer built, released or offered as downloads. Stub `mod.json` and `ModInfo.xml` files stay in their old folders so the website can redirect the old pages here.
 
 ---
 
@@ -996,7 +1117,28 @@ game's own land claim repair (each block's repair items scaled by how damaged it
 
 ---
 
-## Big Magic Box
+## Azrael Smart Boxes
+
+Boxes that do the work when you close them, in one mod. Each box's `settings.txt` is now in its own folder (`BigMagicBox/`, `ButcherBlock/`). Block names did not change, so placed boxes and Big Magic Box ranges carry over.
+
+Download `AzraelSmartBoxes`, unzip it into `Mods`, and **remove the old Big Magic Box and Butcher Block folders**: running an old one next to this mod applies the same patches twice.
+
+### Turning a part off
+
+Open `Mods/AzraelSmartBoxes/features.txt` and set a part to `false`, then restart:
+
+```
+BigMagicBox=true
+ButcherBlock=true
+```
+
+A part that is off loads nothing (no patches, no chat commands); its console commands only say that it is off.
+Its XML (sounds, blocks, recipes) is switched separately: put its `include` line in a comment in each `Config/*.xml` that has one.
+
+**Changelog**
+- 1.0.0: first version. Merges Big Magic Box 1.0.0 and Butcher Block 1.0.0 with no change to what they do. Each part can be turned off on its own.
+
+### Big Magic Box
 
 **Server only.** Players install nothing and can leave EasyAntiCheat on. Named by Kats.
 
@@ -1082,9 +1224,7 @@ Idea credit: tehAon's Sorting Box (MIT). Big Magic Box is our own code and XML.
 **Changelog**
 - 1.0.0: first version.
 
----
-
-## Butcher Block
+### Butcher Block
 
 **Server only.** Players install nothing and can leave EasyAntiCheat on.
 
@@ -1125,6 +1265,10 @@ Rules:
 
 **Changelog**
 - 1.0.0: first version.
+
+### Deprecated: Big Magic Box and Butcher Block
+
+These were merged into Azrael Smart Boxes 1.0.0. They are no longer built, released or offered as downloads. Stub `mod.json` and `ModInfo.xml` files stay in their old folders so the website can redirect the old pages here.
 
 ---
 
@@ -1169,6 +1313,62 @@ To change what the hutch makes, edit `OutputTypes` and `Outputs` in `Config/bloc
 
 ---
 
+## Slot Lock Fix (deprecated)
+
+7 Days to Die V3.5 fixed this bug in the game itself (the backpack, bag and loot windows now save slot locks), so Slot Lock Fix is no longer built or released. It only ever mattered on V3.4. A stub `mod.json` and `ModInfo.xml` stay in `SlotLockFix/` for the website; the code is in git history if a V3.4 server needs it.
+
+---
+
+## Azrael Honk Sounds
+
+Bicycle horn sounds, in one mod. A player's own `k9death.ogg` / `.wav` / `.mp3` now goes in `K9DeathSound/`, next to its `settings.txt`. No Ding Sound is XML only: switch it off in `Config/sounds.xml`.
+
+Download `AzraelHonkSounds`, unzip it into `Mods`, and **remove the old K9 Death Sound and No Ding Sound folders**: running an old one next to this mod applies the same patches twice.
+
+### Turning a part off
+
+Open `Mods/AzraelHonkSounds/features.txt` and set a part to `false`, then restart:
+
+```
+K9DeathSound=true
+```
+
+A part that is off loads nothing (no patches, no chat commands); its console commands only say that it is off.
+Its XML (sounds, blocks, recipes) is switched separately: put its `include` line in a comment in each `Config/*.xml` that has one.
+
+**Changelog**
+- 1.0.0: first version. Merges K9 Death Sound 1.1.0 and No Ding Sound 1.0.0 with no change to what they do. Each part can be turned off on its own.
+
+### K9 Death Sound
+
+Wolves, dire wolves, coyotes and zombie dogs honk a **bicycle horn** when they die, and make a random silly
+noise from the game when they're hurt.
+
+- **Server:** install it and everyone hears the horn and the hurt noises. Players install nothing and can keep EAC on.
+- **Players (optional):** install it on your own PC (EAC off) and drop `k9death.ogg` / `.wav` / `.mp3` into the mod folder. You hear your clip instead of the horn. Other players still hear the horn.
+
+How it works: the death sound is set to `AzraelK9Death/bicycle_horn`. The game ignores the part before the `/`, so without the mod's code it plays `bicycle_horn`. With the code and a clip loaded, that sound is swapped for your clip at the animal's position. Change `bicycle_horn` in `Config/entityclasses.xml` to use a different vanilla sound. The hurt noises are a pool of the game's own silly clips in `Config/sounds.xml` (`azraelK9Silly`); add or remove `AudioClip` lines to change it.
+
+`settings.txt` (your PC): `Volume=1.0`, `MaxDistance=50`.
+
+Your clip is gitignored and never goes in the public zip.
+
+**Changelog**
+- 1.1.0: hurt sounds, a random silly noise from the game each time one of them is hurt. Source now in this repository.
+- 1.0.0: first version.
+
+### No Ding Sound
+
+Replaces the ding you hear when your tool hits a block that can't be broken (bedrock, the map edge) with a bicycle horn. It changes the game's keystone_impact_overlay sound. The server sends sound settings to players, so only the server needs the mod.
+
+To use a different sound, edit the ClipName in `Config/sounds.xml` (any clip path from the game's `Data/Config/sounds.xml`).
+
+### Deprecated: K9 Death Sound and No Ding Sound
+
+These were merged into Azrael Honk Sounds 1.0.0. They are no longer built, released or offered as downloads. Stub `mod.json` and `ModInfo.xml` files stay in their old folders so the website can redirect the old pages here.
+
+---
+
 ## Rules for new mods
 
 - **If a mod doesn't need to be on the server, it must work without being on the server.**
@@ -1180,6 +1380,8 @@ To change what the hutch makes, edit `OutputTypes` and `Outputs` in `Config/bloc
   See `BmsConsolePatch` (BloodMoonSound) or `SpeedoConsolePatch` (Speedometer); copy that pattern
   and change only the command names. Skip the patch on dedicated servers.
 - Keep copyrighted assets (sounds, images) out of git and out of public zips (see Blood Moon Sound).
+
+---
 
 ## Building
 
@@ -1212,6 +1414,8 @@ When bumping a version, update both `ModInfo.xml` and the `.csproj` `<Version>`,
 Each mod folder has a `mod.json` for the public mod website. It is not copied into the game.
 `download.file` is `<slug>-<version>.zip`, the name CI uploads.
 
+---
+
 ## Releasing
 
 Actions → **Release & Publish** builds one mod (or all of them) and can open a GitHub Release
@@ -1237,51 +1441,3 @@ on this repo. Without them the release still continues and the website file stay
 Releases that run at the same time each rewrite `downloads.json`, so the script reads it back
 after a pause and writes its entry again until it stays (AZR-453). If the file cannot be read,
 it is left alone rather than replaced.
-
-## No Ding Sound
-
-Replaces the ding you hear when your tool hits a block that can't be broken (bedrock, the map edge) with a bicycle horn. It changes the game's keystone_impact_overlay sound. The server sends sound settings to players, so only the server needs the mod.
-
-To use a different sound, edit the ClipName in `Config/sounds.xml` (any clip path from the game's `Data/Config/sounds.xml`).
-
----
-## Slot Lock Fix
-
-Makes the padlock button in the backpack, storage bag and loot windows work again on V3.4.
-
-**Not needed on V3.5.** V3.5 fixed this in the game (each window now sets `UpdateLockedSlotStates` itself), so
-the mod's hook steps aside. Leaving it installed does no harm, but players on V3.5 can remove it.
-
-Vanilla bug (V3.4 b6): in lock mode, clicking a slot only flips the padlock on screen. Each window has a
-method that copies those padlocks into the bag or container's real slot locks (`UpdateLockedSlots`), but
-nothing calls it: `XUiC_ContainerStandardControls.UpdateLockedSlotStates` is never assigned and
-`LockModeToggled` only redraws the window. So Sort and the Move buttons move locked items, and the locks
-are gone the next time the window opens.
-
-The mod (Harmony) connects `UpdateLockedSlots` again. Locks are saved before Sort and every Move button,
-and whenever lock mode is turned off (the padlock button, Esc, or closing the window). If a later game
-version fixes this itself, the mod leaves the game's own hook alone.
-
-**Players only** (it is UI code), so every player installs it and needs EasyAntiCheat off. The server
-needs nothing.
-
-**Changelog**
-- 1.0.0: first version.
-
-## K9 Death Sound
-
-Wolves, dire wolves, coyotes and zombie dogs honk a **bicycle horn** when they die, and make a random silly
-noise from the game when they're hurt.
-
-- **Server:** install it and everyone hears the horn and the hurt noises. Players install nothing and can keep EAC on.
-- **Players (optional):** install it on your own PC (EAC off) and drop `k9death.ogg` / `.wav` / `.mp3` into the mod folder. You hear your clip instead of the horn. Other players still hear the horn.
-
-How it works: the death sound is set to `AzraelK9Death/bicycle_horn`. The game ignores the part before the `/`, so without the mod's code it plays `bicycle_horn`. With the code and a clip loaded, that sound is swapped for your clip at the animal's position. Change `bicycle_horn` in `Config/entityclasses.xml` to use a different vanilla sound. The hurt noises are a pool of the game's own silly clips in `Config/sounds.xml` (`azraelK9Silly`); add or remove `AudioClip` lines to change it.
-
-`settings.txt` (your PC): `Volume=1.0`, `MaxDistance=50`.
-
-Your clip is gitignored and never goes in the public zip.
-
-**Changelog**
-- 1.1.0: hurt sounds, a random silly noise from the game each time one of them is hurt. Source now in this repository.
-- 1.0.0: first version.

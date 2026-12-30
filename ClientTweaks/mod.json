@@ -1,0 +1,16 @@
+{
+  "slug": "client-tweaks",
+  "name": "Azrael Client Tweaks",
+  "game": "7-days-to-die",
+  "description": "Client-side quality of life in one mod. Drag Spread: hold a stack and drag over slots to spread it (left splits evenly, right puts 1 per slot). No Fog: fog off on every join and respawn, /fog to change it. Speedometer: your speed on the HUD while driving (F5 show/hide, F2 MPH/KM/H, speedo in the console). Biome Cough: swap or mute the biome hazard cough with /cough. Turn each part on or off in features.txt. Replaces Drag Spread, No Fog, Speedometer and Biome Cough Sound: remove those folders. Client-side: install on each player that wants it (EAC off); the server needs nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "client-tweaks-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

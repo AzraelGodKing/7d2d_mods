@@ -1,0 +1,16 @@
+{
+  "slug": "block-guard",
+  "name": "Azrael Block Guard",
+  "game": "7-days-to-die",
+  "description": "Stops your own machines wrecking your base. Turret Claim Guard: player turrets do no block damage inside your land claim or an ally's (server only). Gyro Safe: gyrocopters do no block or terrain damage when they hit something; block damage is worked out where the gyro is flown, so the players who fly need this mod too. Turn each part on or off in features.txt. Replaces Turret Claim Guard and Gyro Safe: remove those folders.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "block-guard-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

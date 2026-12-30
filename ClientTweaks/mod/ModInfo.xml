@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AzraelClientTweaks" />
+	<DisplayName value="Azrael Client Tweaks" />
+	<Description value="Client-side quality of life in one mod. Drag Spread: hold a stack and drag over slots to spread it (left splits evenly, right puts 1 per slot). No Fog: fog off on every join and respawn, /fog to change it. Speedometer: your speed on the HUD while driving (F5 show/hide, F2 MPH/KM/H, speedo in the console). Biome Cough: swap or mute the biome hazard cough with /cough. Turn each part on or off in features.txt. Replaces Drag Spread, No Fog, Speedometer and Biome Cough Sound: remove those folders. Client-side: install on each player that wants it (EAC off); the server needs nothing." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>
