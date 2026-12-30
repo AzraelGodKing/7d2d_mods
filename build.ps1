@@ -44,6 +44,7 @@ $mods = @(
     # CraftableSigns/ and StainedGlass/ are deprecated (merged into Craftables) and not built: installing them next to
     # AzraelCraftables would define the same blocks twice. Stub mod.json + ModInfo.xml stay for the website redirect.
     # SlotLockFix/ is deprecated too: V3.5 fixed the slot lock bug in the game itself.
+    @{ Dir = 'Paints';             Name = 'AzraelPaints' },
     @{ Dir = 'TameRabbits';        Name = 'AzraelTameRabbits';        Project = 'src/AzraelTameRabbits.csproj' },
     # ZZ_ prefix: loads after "Project Z 3.4.2" so its bag size and backpack window win (works without PROJECT Z too)
     @{ Dir = 'BackpackPlus';       Name = 'ZZ_AzraelBackpackPlus' },

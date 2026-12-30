@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AzraelPaints" />
+	<DisplayName value="Azrael Paints" />
+	<Description value="Adds paints to the paint brush. Stained Glass: paint any block with the game's stained glass picture. The block stays solid and blocks light like any other block. Server-side: players install nothing." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>

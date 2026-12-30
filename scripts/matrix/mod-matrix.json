@@ -63,6 +63,13 @@
     "nexus_file_id": ""
   },
   {
+    "modKey": "azrael-paints",
+    "modDir": "Paints",
+    "zipName": "AzraelPaints",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
     "modKey": "backpack-plus",
     "modDir": "BackpackPlus",
     "zipName": "ZZ_AzraelBackpackPlus",

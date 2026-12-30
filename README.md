@@ -14,12 +14,13 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Azrael Craftables](#azrael-craftables) | XML only | Server only | 1.0.0 |
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
 | [Upgrade Bench](#upgrade-bench) | Code + XML | Server **and** every player | 1.0.2 |
+| [Azrael Paints](#azrael-paints) | XML only | Server only | 1.0.0 |
 | [Tame Rabbits](#tame-rabbits) | Code (Harmony) + XML, with or without PROJECT Z | Server only | 1.1.0 |
 | [Backpack Plus](#backpack-plus) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Butcher Knuckles and Mining Driver](#butcher-knuckles-and-mining-driver) | XML only, with or without PROJECT Z | Server only | 1.0.0 |
 | [Keep Backpacks](#keep-backpacks) | Code (Harmony) | Server only | 1.3.0 |
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
-| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.18.3 |
+| [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.19.1 |
 | [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server (optional client UI) | 1.3.1 |
 | [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.0 |
 | [Storage Backpack](#storage-backpack) | Code (Harmony) + XML | Server only | 1.1.0 |
@@ -256,6 +257,19 @@ downloads. Stub `mod.json` and `ModInfo.xml` files stay in `CraftableSigns/` and
 so the website can redirect the old pages here.
 
 ---
+## Azrael Paints
+
+Adds paints to the paint brush.
+
+- **Stained Glass** (Decorations tab): paints a block with the same stained glass picture the game's stained glass panels use. The block stays an ordinary solid block, so it blocks light and keeps its strength. Use it when you want the look without a window.
+
+The paint points at texture 596. The game keeps that picture in its solid block textures as well as its see-through ones, so no new texture is needed and the server sends the paint list to players: **server only**, nobody installs anything.
+
+Paint ids run from 1 to 255 and vanilla uses up to 183. Stained Glass is id 230; if another paint mod already uses 230, change the id in `Config/painting.xml`.
+
+**Changelog**
+- 1.0.0: first version, Stained Glass paint.
+
 
 ## Backpack Plus
 
@@ -699,7 +713,8 @@ Companion for tehAon's Drone Automation. Each player chooses items their Auto-Lo
 - **Limits:** turret bullets are credited to the turret's owner, so a stray bullet from the thrower's own turret can still hit a baited creature in its line of fire (the turret just won't aim at it). Hits from other players are not blocked (their client sends that damage to the server).
 - Tune the radius, time and eat ticks in `Config/items.xml`.
 - Taming, thralls and every `/thrall` command: see [Bait/README.md](Bait/README.md).
-- **1.18.3:** no gameplay change. Faster server tick: the bait-eating check reads the zombie directly instead of through reflection on every AI update, and the taunt pass caches a reflection lookup.
+- **1.19.1:** no gameplay change. Faster server tick: the bait-eating check reads the zombie directly instead of through reflection on every AI update, and the taunt pass caches a reflection lookup.
+- **1.19.0:** tamed elites, mini-bosses and bosses play their own alert sound once when they come into a player's render range, for the owner and everyone else (`ThrallArriveSound`). The boss aura and its warning sound stay off.
 - **1.18.2:** tamed rabbits don't stress when carried (with Tame Rabbits, `ThrallChickensCalm` now covers rabbits too), and a carried rabbit thrall put down as a Tame Rabbit is swapped back into your thrall instead of being lost.
 - **1.18.1:** tamed PROJECT Z Bitch mini-bosses no longer scream every 8 seconds (wild ones still do). Thralls lose any buff that only replays a sound on a timer (`ThrallsQuietSounds`).
 - **1.18.0:** thralls stay out of your way. Followers walk to their own spot behind and beside you instead of onto you (`FollowBehind`), and a thrall that isn't fighting steps aside when any player comes within 2.5 m of it or walks or aims its way from up to 6 m (`GiveWay`, `GiveWayRadius`, `GiveWayAhead`, `GiveWayAngle`).
