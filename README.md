@@ -1392,8 +1392,8 @@ These were merged into Azrael Honk Sounds 1.0.0. They are no longer built, relea
   command to the server, which answers "Unknown command" if it doesn't have the mod. Client-only
   mods therefore Harmony-prefix `GUIWindowConsole.EnterCommand` and run their own command names
   locally with `SdtdConsole.ExecuteSync(cmd, null)` when `ConnectionManager.IsClient` is true.
-  See `BmsConsolePatch` (BloodMoonSound) or `SpeedoConsolePatch` (Speedometer); copy that pattern
-  and change only the command names. Skip the patch on dedicated servers.
+  See `BmsConsolePatch` (BloodMoonSound) or `ClientConsolePatch` (ClientTweaks); copy that pattern
+  and change only the command names (they must match `getCommands()`). Skip the patch on dedicated servers.
 - Keep copyrighted assets (sounds, images) out of git and out of public zips (see Blood Moon Sound).
 
 ---
