@@ -2,7 +2,7 @@
 <xml>
 	<Name value="AzraelButcherBlock" />
 	<DisplayName value="Butcher Block" />
-	<Description value="Server-side. A Butcher Block for coop chickens: put chickens from your chicken coops in, close it, and the server butchers them into raw meat, feathers and bone, boosted by your harvesting perks. Players do not install this mod." />
+	<Description value="DEPRECATED: merged into Azrael Smart Boxes (AzraelSmartBoxes). Do not install both. Server-side. A Butcher Block for coop chickens: put chickens from your chicken coops in, close it, and the server butchers them into raw meat, feathers and bone, boosted by your harvesting perks. Players do not install this mod." />
 	<Author value="Azrael" />
 	<Version value="1.0.0" />
 	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />

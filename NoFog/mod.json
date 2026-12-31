@@ -1,8 +1,10 @@
 {
   "slug": "no-fog",
-  "name": "No Fog",
+  "name": "No Fog (deprecated)",
   "game": "7-days-to-die",
-  "description": "Turns the fog off for you on every join and respawn, the same as typing gfx pp fog, so you never have to type it again. /fog on brings it back, /fog off turns it off. Optional switches also turn off motion blur, grain, chromatic aberration, vignette, depth of field or bloom. Client-side: install on each player that wants it (EAC off); the server needs nothing.",
+  "deprecated": true,
+  "replacedBy": "client-tweaks",
+  "description": "Deprecated: merged into Azrael Client Tweaks, which has everything this mod did. Turns the fog off for you on every join and respawn, the same as typing gfx pp fog, so you never have to type it again. /fog on brings it back, /fog off turns it off. Optional switches also turn off motion blur, grain, chromatic aberration, vignette, depth of field or bloom. Client-side: install on each player that wants it (EAC off); the server needs nothing.",
   "version": "1.0.0",
   "screenshots": [],
   "download": {

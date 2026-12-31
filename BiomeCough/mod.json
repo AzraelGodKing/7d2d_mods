@@ -1,8 +1,10 @@
 {
   "slug": "biome-cough-sound",
-  "name": "Biome Cough Sound",
+  "name": "Biome Cough Sound (deprecated)",
   "game": "7-days-to-die",
-  "description": "Swap the cough you hear in the burnt forest, desert, snow and wasteland when you don't have the weather gear. Type /cough in chat to pick any sound from the game, mute it, or use your own .ogg/.wav/.mp3 files. Client-side: install on each player that wants it (EAC off); the server needs nothing.",
+  "deprecated": true,
+  "replacedBy": "client-tweaks",
+  "description": "Deprecated: merged into Azrael Client Tweaks, which has everything this mod did. Swap the cough you hear in the burnt forest, desert, snow and wasteland when you don't have the weather gear. Type /cough in chat to pick any sound from the game, mute it, or use your own .ogg/.wav/.mp3 files. Client-side: install on each player that wants it (EAC off); the server needs nothing.",
   "version": "1.0.1",
   "screenshots": [],
   "download": {

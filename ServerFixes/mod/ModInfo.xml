@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AzraelServerFixes" />
+	<DisplayName value="Azrael Server Fixes" />
+	<Description value="Server-side bug fixes in one mod: honking near the top of the world no longer spams an error every tick (Honk Door Fix), and quest POI unlocks and unloaded drones no longer crash player logouts and party changes (Quest Disconnect Fix). Turn each fix on or off in features.txt. Replaces Honk Door Fix and Quest Disconnect Fix: remove those folders. Server only: players install nothing." />
+	<Author value="Azrael" />
+	<Version value="1.0.0" />
+	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />
+</xml>
