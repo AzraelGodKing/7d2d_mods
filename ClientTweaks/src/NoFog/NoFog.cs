@@ -39,7 +39,7 @@ public class AzraelNoFogMod
             try { harmony.CreateClassProcessor(t).Patch(); }
             catch (Exception e) { Log.Error("[NoFog] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
         }
-        Log.Out("[NoFog] " + Version + " loaded. " + FogSettings.Summary() + ". Type /" + FogSettings.ChatCommand + " in chat to change it.");
+        Log.Out("[NoFog] " + Version + " loaded. " + FogSettings.Summary() + ". Type /fog in chat to change it.");
     }
 }
 
@@ -62,7 +62,6 @@ public static class FogSettings
     public static string ModPath = "";
     public static readonly Dictionary<string, Switch> Values = new Dictionary<string, Switch>(StringComparer.OrdinalIgnoreCase);
     public static bool JoinMessage = true;
-    public static string ChatCommand = "fog";
 
     static string FilePath => Path.Combine(ModPath, "settings.txt");
 
@@ -112,7 +111,6 @@ public static class FogSettings
                 var k = line.Substring(0, eq).Trim();
                 var v = line.Substring(eq + 1).Trim();
                 if (k.Equals("JoinMessage", StringComparison.OrdinalIgnoreCase)) { JoinMessage = !v.Equals("false", StringComparison.OrdinalIgnoreCase); continue; }
-                if (k.Equals("ChatCommand", StringComparison.OrdinalIgnoreCase)) { if (v.Trim('/').Length > 0) ChatCommand = v.Trim('/').ToLowerInvariant(); continue; }
                 var key = FindKey(k);
                 if (key == null) continue;
                 if (TryParseSwitch(v, out var sw)) Values[key] = sw;
@@ -131,7 +129,6 @@ public static class FogSettings
             var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var e in Effects) values[e.Key] = Get(e.Key).ToString();
             values["JoinMessage"] = JoinMessage ? "true" : "false";
-            values["ChatCommand"] = ChatCommand;
             var lines = File.Exists(FilePath) ? File.ReadAllLines(FilePath).ToList() : new List<string>();
             var written = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             for (int i = 0; i < lines.Count; i++)
@@ -228,7 +225,7 @@ public class FogKeeper : MonoBehaviour
         if (joinNotePending)
         {
             joinNotePending = false;
-            if (FogSettings.Get("Fog") == Switch.Off) FogCommand.Reply("Fog is off. /" + FogSettings.ChatCommand + " on brings it back.");
+            if (FogSettings.Get("Fog") == Switch.Off) FogCommand.Reply("Fog is off. /fog on brings it back.");
         }
         if (changed.Count > 0) Log.Out("[NoFog] Set " + string.Join(", ", changed) + ".");
     }
@@ -325,7 +322,7 @@ public static class FogCommand
         if (a == "" || a == "status" || a == "list")
         {
             foreach (var e in FogSettings.Effects) reply(e.Key + ": " + Describe(FogSettings.Get(e.Key)));
-            reply("/" + FogSettings.ChatCommand + " help lists the commands.");
+            reply("/fog help lists the commands.");
             return;
         }
         if (a == "help" || a == "?") { foreach (var line in Help.Split('\n')) reply(line); return; }
@@ -338,7 +335,7 @@ public static class FogCommand
         }
         if (a == "effects" || a == "all")
         {
-            if (args.Count < 2 || !FogSettings.TryParseSwitch(args[1], out var all)) { reply("Usage: /" + FogSettings.ChatCommand + " effects off|on|game"); return; }
+            if (args.Count < 2 || !FogSettings.TryParseSwitch(args[1], out var all)) { reply("Usage: /fog effects off|on|game"); return; }
             foreach (var e in FogSettings.Effects) FogSettings.Values[e.Key] = all;
             Saved(reply, "Fog and every other effect: " + Describe(all) + ".");
             return;
@@ -353,7 +350,7 @@ public static class FogCommand
         }
 
         var key = FogSettings.FindKey(a);
-        if (key == null) { reply("Unknown option. /" + FogSettings.ChatCommand + " help lists them."); return; }
+        if (key == null) { reply("Unknown option. /fog help lists them."); return; }
         if (args.Count < 2)
         {
             // "/fog bloom" flips between off and the game's own setting.
@@ -390,43 +387,13 @@ public static class FogChatPatch
             var t = (_text ?? "").Trim();
             if (!t.StartsWith("/")) return true;
             var parts = t.Substring(1).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length == 0 || !parts[0].Equals(FogSettings.ChatCommand, StringComparison.OrdinalIgnoreCase)) return true;
+            if (parts.Length == 0 || !parts[0].Equals("fog", StringComparison.OrdinalIgnoreCase)) return true;
             if (__instance.txtInput != null) __instance.txtInput.Text = "";
             __instance.xui.playerUI.windowManager.Close(__instance.WindowGroup);
             FogCommand.Run(parts.Skip(1).ToList(), FogCommand.Reply);
             return false;
         }
         catch (Exception e) { Log.Warning("[NoFog] chat: " + e.Message); return true; }
-    }
-}
-
-// On a multiplayer server the game sends every F1 command to the server, which answers "Unknown command"
-// for commands it doesn't have. This runs "fog" on the player's own PC instead, so the server needs nothing.
-[HarmonyPatch(typeof(GUIWindowConsole), nameof(GUIWindowConsole.EnterCommand))]
-public static class FogConsolePatch
-{
-    static bool Prefix(GUIWindowConsole __instance, string _command)
-    {
-        try
-        {
-            if (string.IsNullOrWhiteSpace(_command)) return true;
-            var cm = SingletonMonoBehaviour<ConnectionManager>.Instance;
-            if (cm == null || !cm.IsClient) return true;   // single player / host: the normal path already runs it here
-            if (!_command.Trim().Split(' ')[0].Equals("fog", StringComparison.OrdinalIgnoreCase)) return true;
-
-            __instance.scrollRect.verticalNormalizedPosition = 0f;
-            __instance.internalAddLine(new GUIWindowConsole.ConsoleLine("> " + _command, string.Empty, LogType.Log));
-            GUIWindowConsole.AddLines(SingletonMonoBehaviour<SdtdConsole>.Instance.ExecuteSync(_command, null));
-
-            var hist = __instance.lastCommands;
-            if (hist.Count == 0 || !hist[hist.Count - 1].Equals(_command)) { hist.Remove(_command); hist.Add(_command); }
-            __instance.lastCommandsIdx = hist.Count;
-            __instance.commandField.text = "";
-            __instance.commandField.Select();
-            __instance.commandField.ActivateInputField();
-            return false;
-        }
-        catch (Exception e) { Log.Warning("[NoFog] console: " + e.Message); return true; }
     }
 }
 

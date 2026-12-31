@@ -931,6 +931,7 @@ BiomeCough=true
 A part that is off loads nothing (no patches, no chat commands); its console commands only say that it is off.
 
 **Changelog**
+- unreleased: one F1 console prefix for `fog`, `speedo`/`speedometer` and `cough` (same commands). Dropped unused `ChatCommand` from No Fog and Biome Cough `settings.txt`; chat and F1 stay `/fog` and `/cough`.
 - 1.0.0: first version. Merges Drag Spread 1.0.0, No Fog 1.0.0, Speedometer 1.1.1 and Biome Cough Sound 1.0.1 with no change to what they do. Each part can be turned off on its own.
 
 ### Drag Spread
@@ -1392,7 +1393,7 @@ These were merged into Azrael Honk Sounds 1.0.0. They are no longer built, relea
   command to the server, which answers "Unknown command" if it doesn't have the mod. Client-only
   mods therefore Harmony-prefix `GUIWindowConsole.EnterCommand` and run their own command names
   locally with `SdtdConsole.ExecuteSync(cmd, null)` when `ConnectionManager.IsClient` is true.
-  See `BmsConsolePatch` (BloodMoonSound) or `SpeedoConsolePatch` (Speedometer); copy that pattern
+  See `BmsConsolePatch` (BloodMoonSound) or `ClientConsolePatch` (Client Tweaks); copy that pattern
   and change only the command names. Skip the patch on dedicated servers.
 - Keep copyrighted assets (sounds, images) out of git and out of public zips (see Blood Moon Sound).
 

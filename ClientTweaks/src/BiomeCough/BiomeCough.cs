@@ -40,7 +40,7 @@ public class AzraelBiomeCoughMod
             try { harmony.CreateClassProcessor(t).Patch(); }
             catch (Exception e) { Log.Error("[BiomeCough] BROKEN: patch " + t.Name + " failed (the game may have changed): " + e.Message); }
         }
-        Log.Out("[BiomeCough] " + Version + " loaded. Mode " + CoughSettings.Mode + ". Type /" + CoughSettings.ChatCommand + " in chat to change it.");
+        Log.Out("[BiomeCough] " + Version + " loaded. Mode " + CoughSettings.Mode + ". Type /cough in chat to change it.");
     }
 }
 
@@ -53,7 +53,6 @@ public static class CoughSettings
     public static string GameSound = "";
     public static float Volume = 1f;
     public static bool OnlyBiomeHazards = true;
-    public static string ChatCommand = "cough";
     public static string Theme = "Dark";
     public static float UiScale = 1f;
     public static float Opacity = 0.96f;
@@ -83,7 +82,6 @@ public static class CoughSettings
                     case "theme": Theme = CoughSkin.Normalize(v); break;
                     case "uiscale": if (float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var sc)) UiScale = Mathf.Clamp(sc, 0.7f, 2f); break;
                     case "opacity": if (float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out var op)) Opacity = Mathf.Clamp(op, 0.5f, 1f); break;
-                    case "chatcommand": if (v.Trim('/').Length > 0) ChatCommand = v.Trim('/').ToLowerInvariant(); break;
                 }
             }
         }
@@ -102,7 +100,6 @@ public static class CoughSettings
                 ["GameSound"] = GameSound ?? "",
                 ["Volume"] = Volume.ToString("0.##", CultureInfo.InvariantCulture),
                 ["OnlyBiomeHazards"] = OnlyBiomeHazards ? "true" : "false",
-                ["ChatCommand"] = ChatCommand,
                 ["Theme"] = Theme,
                 ["UiScale"] = UiScale.ToString("0.##", CultureInfo.InvariantCulture),
                 ["Opacity"] = Opacity.ToString("0.##", CultureInfo.InvariantCulture),
@@ -352,49 +349,13 @@ public static class CoughChatPatch
             var t = (_text ?? "").Trim();
             if (!t.StartsWith("/")) return true;
             var parts = t.Substring(1).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length == 0 || !parts[0].Equals(CoughSettings.ChatCommand, StringComparison.OrdinalIgnoreCase)) return true;
+            if (parts.Length == 0 || !parts[0].Equals("cough", StringComparison.OrdinalIgnoreCase)) return true;
             if (__instance.txtInput != null) __instance.txtInput.Text = "";
             __instance.xui.playerUI.windowManager.Close(__instance.WindowGroup);
             CoughMenu.RunCommand(parts.Skip(1).ToList(), CoughMenu.ChatReply);
             return false;
         }
         catch (Exception e) { Log.Warning("[BiomeCough] chat: " + e.Message); return true; }
-    }
-}
-
-// On a multiplayer server the game sends EVERY F1 command to the server, and the server
-// answers "Unknown command" for commands it doesn't have. This makes "cough" run on
-// the player's own PC instead, so the server doesn't need this mod.
-[HarmonyPatch(typeof(GUIWindowConsole), nameof(GUIWindowConsole.EnterCommand))]
-public static class CoughConsolePatch
-{
-    static bool Prefix(GUIWindowConsole __instance, string _command)
-    {
-        try
-        {
-            if (string.IsNullOrWhiteSpace(_command)) return true;
-            var cm = SingletonMonoBehaviour<ConnectionManager>.Instance;
-            if (cm == null || !cm.IsClient) return true; // single player / host: normal path already works
-            var first = _command.Trim().Split(' ')[0].ToLowerInvariant();
-            if (first != "cough") return true;
-
-            __instance.scrollRect.verticalNormalizedPosition = 0f;
-            __instance.internalAddLine(new GUIWindowConsole.ConsoleLine("> " + _command, string.Empty, LogType.Log));
-            GUIWindowConsole.AddLines(SingletonMonoBehaviour<SdtdConsole>.Instance.ExecuteSync(_command, null));
-
-            var hist = __instance.lastCommands;
-            if (hist.Count == 0 || !hist[hist.Count - 1].Equals(_command)) { hist.Remove(_command); hist.Add(_command); }
-            __instance.lastCommandsIdx = hist.Count;
-            __instance.commandField.text = "";
-            __instance.commandField.Select();
-            __instance.commandField.ActivateInputField();
-            return false;
-        }
-        catch (Exception e)
-        {
-            Log.Warning("[BiomeCough] console patch: " + e.Message);
-            return true;
-        }
     }
 }
 

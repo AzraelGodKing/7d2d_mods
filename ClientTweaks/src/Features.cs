@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using HarmonyLib;
+using UnityEngine;
 
 namespace AzraelClientTweaks;
 
@@ -19,6 +20,7 @@ public class AzraelClientTweaksMod : IModApi
         Run("NoFog", typeof(AzraelClientTweaks.NoFog.AzraelNoFogMod), p => new AzraelClientTweaks.NoFog.AzraelNoFogMod().InitMod(p));
         Run("Speedometer", typeof(AzraelClientTweaks.Speedometer.AzraelSpeedometerMod), p => new AzraelClientTweaks.Speedometer.AzraelSpeedometerMod().InitMod(p));
         Run("BiomeCough", typeof(AzraelClientTweaks.BiomeCough.AzraelBiomeCoughMod), p => new AzraelClientTweaks.BiomeCough.AzraelBiomeCoughMod().InitMod(p));
+        ClientConsolePatch.Apply();
         Log.Out(Tag + " Loaded. " + Features.Summary());
     }
 
@@ -114,5 +116,57 @@ public static class Features
         offCommands.TryGetValue(__instance.GetType(), out string feature);
         SingletonMonoBehaviour<SdtdConsole>.Instance.Output(feature + " is turned off in Mods/" + Path.GetFileName(ModPath) + "/features.txt.");
         return false;
+    }
+}
+
+// On a multiplayer server the game sends every F1 command to the server, which answers
+// "Unknown command" for commands it doesn't have. One prefix for fog / speedo / cough
+// runs those on the player's own PC, so the server needs nothing. (Chat still uses
+// /fog and /cough; those names are not configurable.)
+[HarmonyPatch(typeof(GUIWindowConsole), nameof(GUIWindowConsole.EnterCommand))]
+public static class ClientConsolePatch
+{
+    static readonly string[] LocalCommands = { "fog", "speedo", "speedometer", "cough" };
+
+    public static void Apply()
+    {
+        if (GameManager.IsDedicatedServer) return;
+        try
+        {
+            new Harmony("azrael.clienttweaks.console").CreateClassProcessor(typeof(ClientConsolePatch)).Patch();
+        }
+        catch (Exception e)
+        {
+            Log.Error(AzraelClientTweaksMod.Tag + " BROKEN: console patch failed (the game may have changed): " + e.Message);
+        }
+    }
+
+    static bool Prefix(GUIWindowConsole __instance, string _command)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(_command)) return true;
+            var cm = SingletonMonoBehaviour<ConnectionManager>.Instance;
+            if (cm == null || !cm.IsClient) return true; // single player / host: the normal path already runs it here
+            var first = _command.Trim().Split(' ')[0];
+            if (Array.IndexOf(LocalCommands, first.ToLowerInvariant()) < 0) return true;
+
+            __instance.scrollRect.verticalNormalizedPosition = 0f;
+            __instance.internalAddLine(new GUIWindowConsole.ConsoleLine("> " + _command, string.Empty, LogType.Log));
+            GUIWindowConsole.AddLines(SingletonMonoBehaviour<SdtdConsole>.Instance.ExecuteSync(_command, null));
+
+            var hist = __instance.lastCommands;
+            if (hist.Count == 0 || !hist[hist.Count - 1].Equals(_command)) { hist.Remove(_command); hist.Add(_command); }
+            __instance.lastCommandsIdx = hist.Count;
+            __instance.commandField.text = "";
+            __instance.commandField.Select();
+            __instance.commandField.ActivateInputField();
+            return false;
+        }
+        catch (Exception e)
+        {
+            Log.Warning(AzraelClientTweaksMod.Tag + " console: " + e.Message);
+            return true;
+        }
     }
 }
