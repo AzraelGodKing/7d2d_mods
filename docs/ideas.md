@@ -33,17 +33,23 @@ Keep Backpacks 1.3.0 (KB1-KB3), Blood Moon Sound 1.3.0 (BM1-BM5) and the README 
 - **DLF2** Groups: `/dai add group:ammo` (and food, meds, resources) using the game's item groups.
 - **DLF3** Share with party: `/dai share` lets party members use one list.
 
-## Gyro Safe (both)
+## Azrael Block Guard — Gyro Safe (both)
+
+Gyro Safe is a part of Azrael Block Guard (`GyroSafe=true` in `features.txt`).
 
 - **GS1** Any vehicle: a setting listing which vehicles are safe (gyro by default; optionally the 4x4,
   motorcycle, drone).
 
-## K9 Death Sound and No Ding Sound (server, client optional)
+## Azrael Honk Sounds — K9 Death Sound (server, client optional)
+
+K9 Death Sound and No Ding Sound are parts of Azrael Honk Sounds (`K9DeathSound` in `features.txt`;
+No Ding is XML in `Config/sounds.xml`).
 
 - **K9-1** Any creature: a settings list so any animal or zombie can have a death sound, not just dogs.
-  No Ding Sound could fold into the same mod.
 
-## Quest Disconnect Fix (server)
+## Azrael Server Fixes — Quest Disconnect Fix (server)
+
+Quest Disconnect Fix is a part of Azrael Server Fixes (`QuestDisconnectFix=true` in `features.txt`).
 
 - **QDF1** Clear a ghost by hand: a `ghostkick <name>` command that removes a stuck player without a
   restart, for any ghost the fix doesn't catch.

@@ -1,4 +1,6 @@
+# Zombie and Animal Bait
 
+Install, overview and changelog: [repository README](../README.md#zombie-and-animal-bait). This page is the taming and `/thrall` command reference. On-screen roster, HP bars and buttons: optional [Bait UI](../BaitUI/README.md) (client).
 
 ### Taming
 Feed a wild zombie bait until it has eaten enough meals (4 for a walker, +2 feral, +4 radiated, +6 charged/infernal) and it becomes your thrall: it follows you, fights other zombies and never hurts players. Wild zombies near a thrall sometimes go for it instead of you.
@@ -11,7 +13,7 @@ Animals tame the same way (3 meals by default) and follow you. **Daycare:** stan
 
 **Levels:** wild zombies spawn with a level (game day / 5, plus 5 per tier, plus 0-2, max 300) that makes them hit harder (+3% per level) and take less damage (3% per level, divided), and they gain a level by killing a player or thrall. Thralls gain a level every 8 kills and add it to your perk power. Turn off with `ZombieLevels=false`.
 
-**Health:** `/thrall hp` (and `/thrall list`) show a health bar per thrall in chat, and you get a whisper when one drops below 50%, 25% and 10% (`HealthAlerts=false` to turn off). There is no on-screen bar, since that needs a client mod.
+**Health:** `/thrall hp` (and `/thrall list`) show a health bar per thrall in chat, and you get a whisper when one drops below 50%, 25% and 10% (`HealthAlerts=false` to turn off). On-screen HP bars, name tags and a roster window are in the optional [Bait UI](../BaitUI/README.md) client mod.
 
 ### Thrall care and admin
 - `/thrall name <n> <name>` nickname. `/thrall stay` / `follow <n|all>` hold position or follow.
