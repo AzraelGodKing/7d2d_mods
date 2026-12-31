@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
-using AzraelClientTweaks;
+using AzraelShared;
 using UnityEngine;
 
 namespace AzraelClientTweaks.NoFog;

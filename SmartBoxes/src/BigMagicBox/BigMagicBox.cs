@@ -1,6 +1,6 @@
 using System;
 using HarmonyLib;
-using AzraelSmartBoxes;
+using AzraelShared;
 
 namespace AzraelSmartBoxes.BigMagicBox;
 

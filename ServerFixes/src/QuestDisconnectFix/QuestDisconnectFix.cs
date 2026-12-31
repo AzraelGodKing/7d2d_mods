@@ -1,6 +1,6 @@
 using System;
 using HarmonyLib;
-using AzraelServerFixes;
+using AzraelShared;
 using UnityEngine;
 
 namespace AzraelServerFixes.QuestDisconnectFix;

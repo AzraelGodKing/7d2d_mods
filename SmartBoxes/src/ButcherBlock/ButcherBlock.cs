@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using AzraelSmartBoxes;
+using AzraelShared;
 
 namespace AzraelSmartBoxes.ButcherBlock;
 

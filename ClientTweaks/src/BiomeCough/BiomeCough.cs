@@ -5,7 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using HarmonyLib;
-using AzraelClientTweaks;
+using AzraelShared;
 using UnityEngine;
 using UnityEngine.Networking;
 
