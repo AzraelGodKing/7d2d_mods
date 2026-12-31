@@ -1,8 +1,10 @@
 {
   "slug": "butcher-block",
-  "name": "Butcher Block",
+  "name": "Butcher Block (deprecated)",
   "game": "7-days-to-die",
-  "description": "A Butcher Block for the chickens your chicken coops raise: put them in, close it, and the server butchers them into raw meat, feathers and bone, boosted by your harvesting perks. Server only - players install nothing.",
+  "deprecated": true,
+  "replacedBy": "smart-boxes",
+  "description": "Deprecated: merged into Azrael Smart Boxes, which has everything this mod did. A Butcher Block for the chickens your chicken coops raise: put them in, close it, and the server butchers them into raw meat, feathers and bone, boosted by your harvesting perks. Server only - players install nothing.",
   "version": "1.0.0",
   "screenshots": [],
   "download": {

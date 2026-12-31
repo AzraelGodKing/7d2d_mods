@@ -36,7 +36,7 @@ BloodMoonSound/mod/night*.mp3
 BloodMoonSound/mod/survived*.ogg
 BloodMoonSound/mod/survived*.wav
 BloodMoonSound/mod/survived*.mp3
-K9DeathSound/mod/k9death.*
+HonkSounds/mod/K9DeathSound/k9death.*
 
 # Discord webhook URL (secret). The repo ships discord.example.txt instead.
 BloodMoonSound/mod/discord.txt
@@ -52,9 +52,9 @@ PoiRegistry/mod/poi-state.txt
 media/
 
 # Biome Cough Sound: a player's own cough clips
-BiomeCough/mod/Sounds/**/*.ogg
-BiomeCough/mod/Sounds/**/*.wav
-BiomeCough/mod/Sounds/**/*.mp3
-BiomeCough/mod/Sounds/*.ogg
-BiomeCough/mod/Sounds/*.wav
-BiomeCough/mod/Sounds/*.mp3
+ClientTweaks/mod/BiomeCough/Sounds/**/*.ogg
+ClientTweaks/mod/BiomeCough/Sounds/**/*.wav
+ClientTweaks/mod/BiomeCough/Sounds/**/*.mp3
+ClientTweaks/mod/BiomeCough/Sounds/*.ogg
+ClientTweaks/mod/BiomeCough/Sounds/*.wav
+ClientTweaks/mod/BiomeCough/Sounds/*.mp3

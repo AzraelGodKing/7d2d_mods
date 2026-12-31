@@ -1,0 +1,16 @@
+{
+  "slug": "smart-boxes",
+  "name": "Azrael Smart Boxes",
+  "game": "7-days-to-die",
+  "description": "Server-side boxes that do the work when you close them. Big Magic Box: drop loot in and it sorts every item into the nearby crate that already holds it (drop-in compatible with Sorting Box saves). Butcher Block: put coop chickens in and the server butchers them into meat, feathers and bones with your Huntsman bonus. Each box is switched in Config/*.xml and features.txt. Replaces Big Magic Box and Butcher Block: remove those folders. Server only: players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "smart-boxes-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

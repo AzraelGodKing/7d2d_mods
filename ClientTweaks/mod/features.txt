@@ -1,0 +1,13 @@
+# Azrael Client Tweaks: turn each part on (true) or off (false), then restart the game or server.
+#
+# DragSpread: hold a stack and drag over slots to spread it
+DragSpread=true
+
+# NoFog: fog off on join and respawn (NoFog/settings.txt, chat: /fog)
+NoFog=true
+
+# Speedometer: speed on the HUD while driving (console: speedo)
+Speedometer=true
+
+# BiomeCough: swap the biome hazard cough (BiomeCough/settings.txt, chat: /cough)
+BiomeCough=true

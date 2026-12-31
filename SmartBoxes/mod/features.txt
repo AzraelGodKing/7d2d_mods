@@ -1,0 +1,7 @@
+# Azrael Smart Boxes: turn each part on (true) or off (false), then restart the game or server.
+#
+# BigMagicBox: the sorting box (BigMagicBox/settings.txt)
+BigMagicBox=true
+
+# ButcherBlock: the chicken butcher box (ButcherBlock/settings.txt)
+ButcherBlock=true

@@ -1,0 +1,16 @@
+{
+  "slug": "project-z-fixes",
+  "name": "Azrael Project Z Fixes (PROJECT Z)",
+  "game": "7-days-to-die",
+  "description": "Fixes for PROJECT Z 3.4 and 3.5 in one mod. Stress Dysentery Fix: Moderate and Severe Stress no longer give you dysentery every few seconds in a fight. Boss Aura Calm: no wavy, blur, grey or dark screen effects near bosses, and the boss sound plays once. Each fix is switched in Config/buffs.xml. The ZZ_ prefix makes it load after PROJECT Z. Replaces Stress Dysentery Fix and Boss Aura Calm: remove those folders. Server only: players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "project-z-fixes-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

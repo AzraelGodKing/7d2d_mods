@@ -2,7 +2,7 @@
 <xml>
 	<Name value="AzraelRemoveAnyEntity" />
 	<DisplayName value="Remove Any Entity" />
-	<Description value="Choose which zombies and animals stop spawning (everywhere or per biome), or swap one for another, in entities.txt or from the console. rae cull clears ones already out. Servers: only the server needs this mod. Replaces Remove Zombie Dogs / Remove Entities: delete the old RemoveZombieDogs folder." />
+	<Description value="DEPRECATED: merged into Azrael Spawn Control (AzraelSpawnControl). Do not install both. Choose which zombies and animals stop spawning (everywhere or per biome), or swap one for another, in entities.txt or from the console. rae cull clears ones already out. Servers: only the server needs this mod. Replaces Remove Zombie Dogs / Remove Entities: delete the old RemoveZombieDogs folder." />
 	<Author value="Azrael" />
 	<Version value="2.2.0" />
 	<Website value="https://github.com/AzraelGodKing/7d2d_mods" />

@@ -1,0 +1,7 @@
+# Azrael Block Guard: turn each part on (true) or off (false), then restart the game or server.
+#
+# TurretClaimGuard: player turrets do no block damage in land claims (TurretClaimGuard/settings.txt)
+TurretClaimGuard=true
+
+# GyroSafe: gyrocopters do no block damage (players who fly need the mod too)
+GyroSafe=true

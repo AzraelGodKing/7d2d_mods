@@ -1,8 +1,10 @@
 {
   "slug": "boss-aura-calm",
-  "name": "Boss Aura Calm (PROJECT Z)",
+  "name": "Boss Aura Calm (deprecated)",
   "game": "7-days-to-die",
-  "description": "For PROJECT Z 3.4 and 3.5: removes the wavy, blur, grey and dark screen effects near bosses and plays the boss warning sound once instead of over and over. Server-side: players install nothing.",
+  "deprecated": true,
+  "replacedBy": "project-z-fixes",
+  "description": "Deprecated: merged into Azrael Project Z Fixes (PROJECT Z), which has everything this mod did. For PROJECT Z 3.4 and 3.5: removes the wavy, blur, grey and dark screen effects near bosses and plays the boss warning sound once instead of over and over. Server-side: players install nothing.",
   "version": "1.0.0",
   "screenshots": [],
   "download": {

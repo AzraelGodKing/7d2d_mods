@@ -1,0 +1,16 @@
+{
+  "slug": "honk-sounds",
+  "name": "Azrael Honk Sounds",
+  "game": "7-days-to-die",
+  "description": "Bicycle horn sounds. K9 Death Sound: wolves, dire wolves, coyotes and zombie dogs honk when they die and make a silly noise when hurt; players who also install it (EAC off) can drop k9death.ogg / .wav / .mp3 in K9DeathSound/ to hear their own clip. No Ding Sound: a horn instead of the ding when your tool hits a block that cannot be broken. Each part is switched in Config/*.xml (and features.txt for the K9 clip code). Replaces K9 Death Sound and No Ding Sound: remove those folders. Install on the server and everyone hears it.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "honk-sounds-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

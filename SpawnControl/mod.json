@@ -1,0 +1,16 @@
+{
+  "slug": "spawn-control",
+  "name": "Azrael Spawn Control",
+  "game": "7-days-to-die",
+  "description": "Server-side spawn control in one mod. Remove Any Entity: choose which zombies and animals stop spawning (everywhere or per biome) or swap one for another, in RemoveAnyEntity/entities.txt or with the rae console command. Spawn Tuner: change spawn rates, max zombies, the blood moon count and wandering hordes from the console with spawns, no restart, with presets and day-by-day ramps. Turn each part on or off in features.txt. Replaces Remove Any Entity and Spawn Tuner: remove those folders. Server only: players install nothing.",
+  "version": "1.0.0",
+  "screenshots": [],
+  "download": {
+    "file": "spawn-control-1.0.0.zip"
+  },
+  "links": {
+    "steam": null,
+    "thunderstore": null,
+    "nexus": null
+  }
+}

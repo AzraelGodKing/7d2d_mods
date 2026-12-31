@@ -1,33 +1,5 @@
 [
   {
-    "modKey": "remove-any-entity",
-    "modDir": "RemoveAnyEntity",
-    "zipName": "AzraelRemoveAnyEntity",
-    "nexus_mod_id": "12841",
-    "nexus_file_id": "8034981"
-  },
-  {
-    "modKey": "quest-disconnect-fix",
-    "modDir": "QuestDisconnectFix",
-    "zipName": "AzraelQuestDisconnectFix",
-    "nexus_mod_id": "12839",
-    "nexus_file_id": "8034954"
-  },
-  {
-    "modKey": "honk-door-fix",
-    "modDir": "HonkDoorFix",
-    "zipName": "HonkDoorFix",
-    "nexus_mod_id": "12926",
-    "nexus_file_id": "8082963"
-  },
-  {
-    "modKey": "speedometer",
-    "modDir": "Speedometer",
-    "zipName": "AzraelSpeedometer",
-    "nexus_mod_id": "12840",
-    "nexus_file_id": "8034963"
-  },
-  {
     "modKey": "keep-backpacks",
     "modDir": "KeepBackpacks",
     "zipName": "AzraelKeepBackpacks",
@@ -56,13 +28,6 @@
     "nexus_file_id": "8079786"
   },
   {
-    "modKey": "spawn-tuner",
-    "modDir": "SpawnTuner",
-    "zipName": "AzraelSpawnTuner",
-    "nexus_mod_id": "",
-    "nexus_file_id": ""
-  },
-  {
     "modKey": "bait",
     "modDir": "Bait",
     "zipName": "AzraelBait",
@@ -77,13 +42,6 @@
     "nexus_file_id": ""
   },
   {
-    "modKey": "gyro-safe",
-    "modDir": "GyroSafe",
-    "zipName": "AzraelGyroSafe",
-    "nexus_mod_id": "",
-    "nexus_file_id": ""
-  },
-  {
     "modKey": "drone-loot-filter",
     "modDir": "DroneLootFilter",
     "zipName": "AzraelDroneLootFilter",
@@ -91,23 +49,9 @@
     "nexus_file_id": ""
   },
   {
-    "modKey": "slot-lock-fix",
-    "modDir": "SlotLockFix",
-    "zipName": "AzraelSlotLockFix",
-    "nexus_mod_id": "",
-    "nexus_file_id": ""
-  },
-  {
     "modKey": "craftables",
     "modDir": "Craftables",
     "zipName": "AzraelCraftables",
-    "nexus_mod_id": "",
-    "nexus_file_id": ""
-  },
-  {
-    "modKey": "no-ding-sound",
-    "modDir": "NoDingSound",
-    "zipName": "AzraelNoDingSound",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },
@@ -122,20 +66,6 @@
     "modKey": "azrael-paints",
     "modDir": "Paints",
     "zipName": "AzraelPaints",
-    "nexus_mod_id": "",
-    "nexus_file_id": ""
-  },
-  {
-    "modKey": "stress-dysentery-fix",
-    "modDir": "StressDysenteryFix",
-    "zipName": "ZZ_AzraelStressDysenteryFix",
-    "nexus_mod_id": "",
-    "nexus_file_id": ""
-  },
-  {
-    "modKey": "boss-aura-calm",
-    "modDir": "BossAuraCalm",
-    "zipName": "ZZ_AzraelBossAuraCalm",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },
@@ -161,13 +91,6 @@
     "nexus_file_id": ""
   },
   {
-    "modKey": "turret-claim-guard",
-    "modDir": "TurretClaimGuard",
-    "zipName": "AzraelTurretClaimGuard",
-    "nexus_mod_id": "",
-    "nexus_file_id": ""
-  },
-  {
     "modKey": "repair-pad",
     "modDir": "RepairPad",
     "zipName": "AzraelRepairPad",
@@ -175,44 +98,51 @@
     "nexus_file_id": ""
   },
   {
-    "modKey": "big-magic-box",
-    "modDir": "BigMagicBox",
-    "zipName": "AzraelBigMagicBox",
+    "modKey": "server-fixes",
+    "modDir": "ServerFixes",
+    "zipName": "AzraelServerFixes",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },
   {
-    "modKey": "butcher-block",
-    "modDir": "ButcherBlock",
-    "zipName": "AzraelButcherBlock",
+    "modKey": "spawn-control",
+    "modDir": "SpawnControl",
+    "zipName": "AzraelSpawnControl",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },
   {
-    "modKey": "k9-death-sound",
-    "modDir": "K9DeathSound",
-    "zipName": "AzraelK9DeathSound",
+    "modKey": "block-guard",
+    "modDir": "BlockGuard",
+    "zipName": "AzraelBlockGuard",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },
   {
-    "modKey": "drag-spread",
-    "modDir": "DragSpread",
-    "zipName": "AzraelDragSpread",
+    "modKey": "honk-sounds",
+    "modDir": "HonkSounds",
+    "zipName": "AzraelHonkSounds",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },
   {
-    "modKey": "biome-cough-sound",
-    "modDir": "BiomeCough",
-    "zipName": "AzraelBiomeCough",
+    "modKey": "client-tweaks",
+    "modDir": "ClientTweaks",
+    "zipName": "AzraelClientTweaks",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   },
   {
-    "modKey": "no-fog",
-    "modDir": "NoFog",
-    "zipName": "AzraelNoFog",
+    "modKey": "smart-boxes",
+    "modDir": "SmartBoxes",
+    "zipName": "AzraelSmartBoxes",
+    "nexus_mod_id": "",
+    "nexus_file_id": ""
+  },
+  {
+    "modKey": "project-z-fixes",
+    "modDir": "ProjectZFixes",
+    "zipName": "ZZ_AzraelProjectZFixes",
     "nexus_mod_id": "",
     "nexus_file_id": ""
   }
