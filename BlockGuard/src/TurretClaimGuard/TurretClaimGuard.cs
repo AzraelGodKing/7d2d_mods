@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using HarmonyLib;
-using AzraelBlockGuard;
+using AzraelShared;
 
 namespace AzraelBlockGuard.TurretClaimGuard;
 

@@ -9,7 +9,8 @@ using System.Text;
 public static partial class Thralls
 {
     const string UiTag = "\u200B\u200BBAIT|";
-    public const string ModVersion = "1.17.4";   // keep in step with mod.json; sent to Bait UI so it can warn about a server that is too old
+    // From <Version> in the csproj, so there is no second copy to keep in step. Sent to Bait UI so it can warn about a server that is too old.
+    public static string ModVersion { get { return typeof(AzraelBaitMod).Assembly.GetName().Version.ToString(3); } }
     static readonly HashSet<int> uiClients = new HashSet<int>();
     static readonly Dictionary<int, string> uiRoster = new Dictionary<int, string>();
     static readonly Dictionary<int, string> uiCfg = new Dictionary<int, string>();

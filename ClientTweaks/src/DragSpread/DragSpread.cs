@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using AzraelClientTweaks;
+using AzraelShared;
 using UnityEngine;
 
 namespace AzraelClientTweaks.DragSpread;

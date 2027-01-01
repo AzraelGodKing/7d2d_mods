@@ -1,6 +1,6 @@
 using System;
 using HarmonyLib;
-using AzraelSmartBoxes;
+using AzraelShared;
 
 namespace AzraelSmartBoxes.BigMagicBox;
 
@@ -21,7 +21,8 @@ namespace AzraelSmartBoxes.BigMagicBox;
 public class AzraelBigMagicBox
 {
     public const string Tag = "[BigMagicBox]";
-    public const string Version = "1.0.0";
+    // From <Version> in the Smart Boxes csproj, so there is no second copy to keep in step.
+    public static string Version { get { return typeof(AzraelBigMagicBox).Assembly.GetName().Version.ToString(3); } }
 
     public static bool IsServer
     {

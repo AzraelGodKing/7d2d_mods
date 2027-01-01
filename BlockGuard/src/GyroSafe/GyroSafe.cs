@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using AzraelBlockGuard;
+using AzraelShared;
 
 namespace AzraelBlockGuard.GyroSafe;
 

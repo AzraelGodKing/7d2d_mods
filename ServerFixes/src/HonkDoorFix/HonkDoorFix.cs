@@ -1,7 +1,7 @@
 using System;
 using GameEvent.SequenceActions;
 using HarmonyLib;
-using AzraelServerFixes;
+using AzraelShared;
 using UnityEngine;
 
 namespace AzraelServerFixes.HonkDoorFix;
