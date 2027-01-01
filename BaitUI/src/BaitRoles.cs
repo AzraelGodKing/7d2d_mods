@@ -282,6 +282,17 @@ public class XUiC_AzraelBaitStats : XUiController
 
     public override bool GetBindingValueInternal(ref string value, string name)
     {
+        // "<x>vis" hides a button whose "<x>txt" label is empty (not for this thrall or not on this server),
+        // so no blank box with a tooltip is left behind. "resetvis" goes with "resettxt" (the preset button).
+        if (name.EndsWith("vis", StringComparison.Ordinal))
+        {
+            string txt = "";
+            if (GetBindingValueInternal(ref txt, name.Substring(0, name.Length - 3) + "txt"))
+            {
+                value = string.IsNullOrEmpty(txt) ? "false" : "true";
+                return true;
+            }
+        }
         var t = T;
         bool b3 = BaitData.ServerHasBatch3;
         switch (name)
