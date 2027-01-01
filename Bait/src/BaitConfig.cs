@@ -47,7 +47,7 @@ public static class BaitConfig
     public static int HungerDays = 3;
     public static bool DailyTameBonus = true;   // a player's meals count double until they finish their first tame of the game day
     public static bool BossesNeedFeast = true;  // bosses (boss in their entity tags or class name) only eat Feast Bait toward taming, like Alphas
-    // 1.17.0: picks of 2026-12-05 (see ThrallsBatch5.cs)
+    // 1.17.0
     public static float RetreatSeconds = 4f;      // /thrall retreat: how long thralls ignore fights while they run to you
     public static float RetreatShieldSeconds = 3f; // ...and how long they take no damage
     public static int RetreatCooldown = 60;

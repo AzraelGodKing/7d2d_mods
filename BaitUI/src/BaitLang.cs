@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Translations (U55) for the window labels: tabs, buttons, headings and on/off words. The game's language picks the
+// Translations for the window labels: tabs, buttons, headings and on/off words. The game's language picks the
 // column; anything without a translation (and every server message) stays in English.
 public static class L
 {
