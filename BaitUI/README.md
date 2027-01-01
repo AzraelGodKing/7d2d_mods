@@ -4,6 +4,10 @@ Optional **client side** add-on for [Zombie and Animal Bait](../Bait/README.md).
 It needs the Bait mod (1.3.0 or newer) on the server. Players without it lose nothing: the server only sends data to players whose client says hello.
 
 
+## New in 1.11.1
+
+- **No more blank buttons on the thrall page.** A button that doesn't apply is now hidden instead of showing as an empty box that still has a tooltip: Scream (only on a screamer), Reset perks (only with perks), Second chance, Kennel and Retire (need Bait 1.12.0), Auto-heal (needs Bait 1.9.0), and Give, Lend and Lent out (need Bait 1.17.0; Lend is hidden on a borrowed thrall). Reported by Szendo.
+
 ## New in 1.11.0
 
 - **Give and Lend** on the thrall page: pick a player from the list of everyone online (players farther than the server's `TransferRange` show as "too far"), and Bait sends them the offer. On a borrowed thrall the Give button says **Return** and hands it back.
@@ -21,7 +25,7 @@ It needs the Bait mod (1.3.0 or newer) on the server. Players without it lose no
 - **Delete team** on the Groups tab deletes the team shown (click twice; its thralls are untouched).
 - **Wheel setup** (Keys tab): 4 to 8 slices on the quick-actions wheel, each one any of about 20 actions (follow/stay/stow all, bring all here, call team, retreat, all to one mode, the aimed thrall's follow/stay, assist, sentry, blood moon mode, PvP, kennel, open the roster...) or a custom /thrall command you type. Saved on your machine.
 - Each new HUD part can be turned off on the Display tab.
-- Needs Bait 1.17.0 on the server. Without it the new buttons stay blank.
+- Needs Bait 1.17.0 on the server. Without it the new buttons are hidden (they showed blank before 1.11.1).
 
 ## New in 1.10.0
 
