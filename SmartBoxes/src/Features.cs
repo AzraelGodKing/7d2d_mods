@@ -3,6 +3,7 @@ using AzraelShared;
 namespace AzraelSmartBoxes;
 
 // Azrael Smart Boxes: one mod made of several parts. features.txt (next to ModInfo.xml) turns each part on or off.
+// Each part keeps its own settings files in a folder named after it.
 public class AzraelSmartBoxesMod : IModApi
 {
     public const string Tag = "[SmartBoxes]";

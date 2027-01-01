@@ -450,7 +450,7 @@ public partial class BaitHud : MonoBehaviour
     static float HpFrac(EntityAlive e) { float m = e.GetMaxHealth(); return m <= 0 ? 0f : Mathf.Clamp01(e.Stats.Health.Value / m); }
     static readonly Color InvColor = new Color(0.45f, 0.85f, 1f);
     static readonly Color CbFull = new Color(0.25f, 0.55f, 1f), CbMid = new Color(0.85f, 0.85f, 0.85f), CbEmpty = new Color(1f, 0.55f, 0.1f);
-    // colour-blind bars (U50) go blue to orange, which reads the same with red-green colour blindness
+    // colour-blind bars go blue to orange, which reads the same with red-green colour blindness
     static Color HpColor(float f)
     {
         if (UiSettings.ColorBlind) return f > 0.5f ? Color.Lerp(CbMid, CbFull, (f - 0.5f) * 2f) : Color.Lerp(CbEmpty, CbMid, f * 2f);

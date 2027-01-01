@@ -298,7 +298,7 @@ public static class BaitData
         foreach (string s in v.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)) { int c = s.LastIndexOf(':'); if (c > 0) d[s.Substring(0, c)] = I(s.Substring(c + 1)); }
     }
 
-    // Kill feed (U51): repeats of the same thrall killing the same kind of thing fold into one line ("Rex killed Walker x5").
+    // Kill feed: repeats of the same thrall killing the same kind of thing fold into one line ("Rex killed Walker x5").
     public class KillLine { public string Who, Victim; public bool Shared; public int Count = 1; public float At; public string Text { get { return Who + (Shared ? " shares a kill: " : " killed ") + Victim + (Count > 1 ? "  x" + Count : ""); } } }
     public static readonly List<KillLine> Kills = new List<KillLine>();
 
@@ -442,7 +442,7 @@ public static class BaitData
         }
         if (UiSettings.Sort == 1) l.Sort((a, b) => b.Level != a.Level ? b.Level.CompareTo(a.Level) : a.Idx.CompareTo(b.Idx));
         else if (UiSettings.Sort == 2) l.Sort((a, b) => { float ha = HpSortKey(a), hb = HpSortKey(b); return ha != hb ? ha.CompareTo(hb) : a.Idx.CompareTo(b.Idx); });
-        // U35: favourites stay at the top whatever the sort (a stable pass keeps the sort inside each group)
+        // Favourites stay at the top whatever the sort (a stable pass keeps the sort inside each group)
         if (B5.Favs.Count > 0)
         {
             var fav = l.FindAll(B5.IsFav);
@@ -482,7 +482,7 @@ public static class BaitChatPatch
 
 public static class UiSettings
 {
-    public static KeyCode Key = KeyCode.Home;   // was Backslash, which not every keyboard layout has
+    public static KeyCode Key = KeyCode.Home;
     public static bool CaptureKey;   // the next key pressed becomes the roster hotkey (set by the button in the roster window)
     static bool keyChosen;   // the settings file was written by a version that knew the new default (keyver=2)
     public static bool Nameplates = true, Party = true, Feed = true;

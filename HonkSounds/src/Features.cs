@@ -3,6 +3,7 @@ using AzraelShared;
 namespace AzraelHonkSounds;
 
 // Azrael Honk Sounds: one mod made of several parts. features.txt (next to ModInfo.xml) turns each part on or off.
+// Each part keeps its own settings files in a folder named after it.
 public class AzraelHonkSoundsMod : IModApi
 {
     public const string Tag = "[HonkSounds]";

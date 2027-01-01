@@ -352,7 +352,7 @@ public class BmsPlayer : MonoBehaviour
     public readonly LoadedClip Night = new LoadedClip("night");
     public readonly LoadedClip Survived = new LoadedClip("survived");
 
-    // Blood moon day of the horde this PC saw, until its dawn has played (survived clip, U05).
+    // Blood moon day of the horde this PC saw, until its dawn has played (survived clip).
     int sawHordeFor = -1;
     // True from the end of a horde until its dawn bell: the game's own dawn sound stays quiet then.
     float survivedMuteUntil;
