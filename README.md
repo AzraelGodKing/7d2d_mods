@@ -687,7 +687,7 @@ Setup: copy `discord.example.txt` to `discord.txt` **on the server**, paste the 
 
 ## Bait UI
 
-Optional client add-on for Zombie and Animal Bait: roster window (Home key), name tags with HP bars, party list, fed tags and an admin window. Players only; needs Bait 1.3.0+ on the server. See [BaitUI/README.md](BaitUI/README.md).
+Optional client add-on for Zombie and Animal Bait: roster window (Home key), name tags with HP bars, party list, fed tags and an admin window. Players only; needs Bait 1.17.0+ on the server for the current UI (1.3.0 is the oldest that can talk to it). See [BaitUI/README.md](BaitUI/README.md).
 
 **1.11.0:** Give, Lend and Lent out buttons on the thrall page with a player picker, and an accept/decline popup when someone offers you a thrall; creature icons, Elite/Boss badges, drag to reorder, multi-select, favourites, compare and help pages; a bait counter, mode icons, boss bar, blood moon panel, inventory side panel, rare creature alerts, a look key, toast settings and a wheel setup window to pick what each quick-actions slice does (needs Bait 1.17.0). **1.10.0:** follow distance - / + buttons on the Groups tab (needs Bait 1.16.0). **1.9.0:** cleaner, tabbed roster (Thralls, Groups, Display, Keys, Tools) with a command bar, choosable columns and a window size setting; every per-thrall action on the thrall page; a bestiary, a session summary, a new thrall setup popup and a tame banner; damage numbers, target lines, a downed panel with Revive buttons, colour-blind HP bars; track a thrall on the compass, Alt+1-9 to call or stow, a go-to key, a bait crafting shortcut; grouped kill feed with a filter; German, Spanish, French and Portuguese labels; admin tabs for feed rates, the exclude list and every player's thralls. Parts need Bait 1.12.0. **1.8.0:** thrall page (stats, perks, guard, patrol, scout, evolve, blood moon mode), name search, tooltips on every button, map markers, HP strip, compact party list, coloured rows, Dark/Light/High contrast themes and a taming helper. Parts need Bait 1.10.0. **1.7.0:** filter, sort and 8/12/16 rows per page, row details, Heal box and move arrows, team buttons, Bring all here, draggable window, group hotkeys (F6/F7/F8), a quick-actions wheel (middle mouse), low HP flash and sound, downed countdown tags, level-up glow and a kill feed. Parts need Bait 1.9.0. **1.6.6:** Auto (auto-revive) tick box per row.
 
@@ -1444,10 +1444,11 @@ The default path is in `Directory.Build.props`. The Docker runner sets
 `RUNNER_7D2D_GAMEDIR`; otherwise the repository variable `SEVEND2D_DIR` is used.
 
 Nexus uploads use the secret `NEXUSMODS_API_KEY` and the file id from the mod's Files tab
-(Advanced), stored as `nexus_file_id` in `scripts/matrix/mod-matrix.json`. Remove Any Entity
-uploads to the old Remove Zombie Dogs page (12841) and file.
-Mods without a Nexus page yet have empty `nexus_mod_id` / `nexus_file_id`; they still get a
-GitHub Release, and the Nexus step is skipped with a warning until the ids are filled in.
+(Advanced), stored as `nexus_file_id` in `scripts/matrix/mod-matrix.json`. Mods without a
+Nexus page (Spawn Control and the other merged mods, plus anything whose `nexus_mod_id` /
+`nexus_file_id` is empty) still get a GitHub Release; the Nexus step is skipped with a
+warning until the ids are filled in. The old Remove Any Entity page (12841) is a
+deprecated standalone stub — new Spawn Control releases do not upload there.
 
 The same run publishes the zip to the mods website
 (`downloads.azraelsmods.com/7-days-to-die/<slug>/<version>/<slug>-<version>.zip`) and records

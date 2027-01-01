@@ -18,7 +18,8 @@ namespace AzraelSmartBoxes.ButcherBlock;
 public class AzraelButcherBlock
 {
     public const string Tag = "[ButcherBlock]";
-    public const string Version = "1.0.0";
+    // From <Version> in the Smart Boxes csproj, so there is no second copy to keep in step.
+    public static string Version { get { return typeof(AzraelButcherBlock).Assembly.GetName().Version.ToString(3); } }
 
     public static bool IsServer
     {
