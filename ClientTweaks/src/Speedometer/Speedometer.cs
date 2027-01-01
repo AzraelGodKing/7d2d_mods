@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using HarmonyLib;
-using AzraelClientTweaks;
+using AzraelShared;
 using UnityEngine;
 
 namespace AzraelClientTweaks.Speedometer;
