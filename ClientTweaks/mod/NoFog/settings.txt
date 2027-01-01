@@ -19,6 +19,3 @@ Bloom=Game
 
 # true = say in chat what the mod did when you join (only you see it).
 JoinMessage=true
-
-# The chat command (without the /).
-ChatCommand=fog
