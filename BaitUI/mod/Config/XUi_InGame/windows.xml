@@ -3130,17 +3130,17 @@
 				<button name="autorev" depth="3" width="170" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{autorevtxt}" width="170" height="28" pos="0,-6" justify="center" font_size="20" />
 			</rect>
-			<rect pos="348,-338" width="170" height="36" depth="3">
+			<rect pos="348,-338" width="170" height="36" depth="3" visible="{autohealvis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="autoheal" depth="3" width="170" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{autohealtxt}" width="170" height="28" pos="0,-6" justify="center" font_size="20" />
 			</rect>
-			<rect pos="526,-338" width="200" height="36" depth="3">
+			<rect pos="526,-338" width="200" height="36" depth="3" visible="{secondvis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="second" depth="3" width="200" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{secondtxt}" width="200" height="28" pos="0,-6" justify="center" font_size="20" />
 			</rect>
-			<rect pos="734,-338" width="130" height="36" depth="3">
+			<rect pos="734,-338" width="130" height="36" depth="3" visible="{kennelvis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="kennel" depth="3" width="130" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{kenneltxt}" width="130" height="28" pos="0,-6" justify="center" font_size="20" />
@@ -3171,7 +3171,7 @@
 				<button name="ptaunt" depth="3" width="140" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{ptaunttxt}" width="140" height="28" pos="0,-6" justify="center" font_size="20" />
 			</rect>
-			<rect pos="604,-416" width="200" height="36" depth="3">
+			<rect pos="604,-416" width="200" height="36" depth="3" visible="{resetvis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="preset" depth="3" width="200" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{resettxt}" width="200" height="28" pos="0,-6" justify="center" font_size="20" />
@@ -3218,12 +3218,12 @@
 				<button name="bloodmoon" depth="3" width="250" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{bmtxt}" width="250" height="28" pos="0,-6" justify="center" font_size="20" />
 			</rect>
-			<rect pos="498,-572" width="120" height="36" depth="3">
+			<rect pos="498,-572" width="120" height="36" depth="3" visible="{screamvis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="scream" depth="3" width="120" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{screamtxt}" width="120" height="28" pos="0,-6" justify="center" font_size="20" />
 			</rect>
-			<rect pos="626,-572" width="130" height="36" depth="3">
+			<rect pos="626,-572" width="130" height="36" depth="3" visible="{retirevis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="retire" depth="3" width="130" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{retiretxt}" width="130" height="28" pos="0,-6" justify="center" font_size="20" />
@@ -3254,17 +3254,17 @@
 				<button name="nextthrall" depth="3" width="110" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{nexttxt}" width="110" height="28" pos="0,-5" justify="center" font_size="22" />
 			</rect>
-			<rect pos="256,-656" width="140" height="36" depth="3">
+			<rect pos="256,-656" width="140" height="36" depth="3" visible="{givevis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="give" depth="3" width="140" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{givetxt}" width="140" height="28" pos="0,-5" justify="center" font_size="22" />
 			</rect>
-			<rect pos="404,-656" width="140" height="36" depth="3">
+			<rect pos="404,-656" width="140" height="36" depth="3" visible="{lendvis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="lend" depth="3" width="140" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{lendtxt}" width="140" height="28" pos="0,-5" justify="center" font_size="22" />
 			</rect>
-			<rect pos="552,-656" width="184" height="36" depth="3">
+			<rect pos="552,-656" width="184" height="36" depth="3" visible="{lentoutvis}">
 				<sprite depth="2" sprite="menu_empty" color="[darkGrey]" type="sliced" />
 				<button name="lentout" depth="3" width="184" height="36" sprite="menu_empty" defaultcolor="[mediumGrey]" hoversprite="ui_game_select_row" hovercolor="[white]" type="sliced" hoverscale="1.0" />
 				<label depth="4" text="{lentouttxt}" width="184" height="28" pos="0,-6" justify="center" font_size="20" />

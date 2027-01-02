@@ -9,7 +9,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Azrael Block Guard](#azrael-block-guard) | Code (Harmony) | Server; players who fly too (for the gyro part) | 1.0.0 |
 | [Azrael Honk Sounds](#azrael-honk-sounds) | XML + Code (Harmony) | Server (sounds for everyone); players optional (own K9 clip) | 1.0.0 |
 | [Azrael Client Tweaks](#azrael-client-tweaks) | Code (Harmony) + UI | Players only | 1.0.0 |
-| [Azrael Smart Boxes](#azrael-smart-boxes) | Code (Harmony) + XML | Server only | 1.0.0 |
+| [Azrael Smart Boxes](#azrael-smart-boxes) | Code (Harmony) + XML | Server only | 1.0.1 |
 | [Azrael Project Z Fixes](#azrael-project-z-fixes) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Azrael Craftables](#azrael-craftables) | XML only | Server only | 1.0.0 |
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
@@ -22,7 +22,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Blood Moon Sound](#blood-moon-sound) | Code (Harmony) | Players (own sound, on-screen countdown); server optional (sounds for everyone, Discord and game chat posts, records, `/bm`) | 1.5.0 |
 | [Zombie and Animal Bait](#zombie-and-animal-bait) | Code (Harmony) + XML | Server only | 1.19.1 |
 | [Drone Loot Filter](#drone-loot-filter) | Code (Harmony), needs Drone Automation | Server (optional client UI) | 1.3.1 |
-| [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.0 |
+| [Bait UI](#bait-ui) | Code + UI | Players only (optional, needs Bait on the server) | 1.11.1 |
 | [Storage Backpack](#storage-backpack) | Code (Harmony) + XML | Server only | 1.1.0 |
 | [Repair Pad](#repair-pad) | Code (Harmony) + XML | Server only | 1.1.1 |
 
@@ -689,7 +689,7 @@ Setup: copy `discord.example.txt` to `discord.txt` **on the server**, paste the 
 
 Optional client add-on for Zombie and Animal Bait: roster window (Home key), name tags with HP bars, party list, fed tags and an admin window. Players only; needs Bait 1.17.0+ on the server for the current UI (1.3.0 is the oldest that can talk to it). See [BaitUI/README.md](BaitUI/README.md).
 
-**1.11.0:** Give, Lend and Lent out buttons on the thrall page with a player picker, and an accept/decline popup when someone offers you a thrall; creature icons, Elite/Boss badges, drag to reorder, multi-select, favourites, compare and help pages; a bait counter, mode icons, boss bar, blood moon panel, inventory side panel, rare creature alerts, a look key, toast settings and a wheel setup window to pick what each quick-actions slice does (needs Bait 1.17.0). **1.10.0:** follow distance - / + buttons on the Groups tab (needs Bait 1.16.0). **1.9.0:** cleaner, tabbed roster (Thralls, Groups, Display, Keys, Tools) with a command bar, choosable columns and a window size setting; every per-thrall action on the thrall page; a bestiary, a session summary, a new thrall setup popup and a tame banner; damage numbers, target lines, a downed panel with Revive buttons, colour-blind HP bars; track a thrall on the compass, Alt+1-9 to call or stow, a go-to key, a bait crafting shortcut; grouped kill feed with a filter; German, Spanish, French and Portuguese labels; admin tabs for feed rates, the exclude list and every player's thralls. Parts need Bait 1.12.0. **1.8.0:** thrall page (stats, perks, guard, patrol, scout, evolve, blood moon mode), name search, tooltips on every button, map markers, HP strip, compact party list, coloured rows, Dark/Light/High contrast themes and a taming helper. Parts need Bait 1.10.0. **1.7.0:** filter, sort and 8/12/16 rows per page, row details, Heal box and move arrows, team buttons, Bring all here, draggable window, group hotkeys (F6/F7/F8), a quick-actions wheel (middle mouse), low HP flash and sound, downed countdown tags, level-up glow and a kill feed. Parts need Bait 1.9.0. **1.6.6:** Auto (auto-revive) tick box per row.
+**1.11.1:** thrall page buttons that don't apply (Scream on a non-screamer, Reset perks with no perks, features the server's Bait is too old for) are hidden instead of showing blank with a tooltip. **1.11.0:** Give, Lend and Lent out buttons on the thrall page with a player picker, and an accept/decline popup when someone offers you a thrall; creature icons, Elite/Boss badges, drag to reorder, multi-select, favourites, compare and help pages; a bait counter, mode icons, boss bar, blood moon panel, inventory side panel, rare creature alerts, a look key, toast settings and a wheel setup window to pick what each quick-actions slice does (needs Bait 1.17.0). **1.10.0:** follow distance - / + buttons on the Groups tab (needs Bait 1.16.0). **1.9.0:** cleaner, tabbed roster (Thralls, Groups, Display, Keys, Tools) with a command bar, choosable columns and a window size setting; every per-thrall action on the thrall page; a bestiary, a session summary, a new thrall setup popup and a tame banner; damage numbers, target lines, a downed panel with Revive buttons, colour-blind HP bars; track a thrall on the compass, Alt+1-9 to call or stow, a go-to key, a bait crafting shortcut; grouped kill feed with a filter; German, Spanish, French and Portuguese labels; admin tabs for feed rates, the exclude list and every player's thralls. Parts need Bait 1.12.0. **1.8.0:** thrall page (stats, perks, guard, patrol, scout, evolve, blood moon mode), name search, tooltips on every button, map markers, HP strip, compact party list, coloured rows, Dark/Light/High contrast themes and a taming helper. Parts need Bait 1.10.0. **1.7.0:** filter, sort and 8/12/16 rows per page, row details, Heal box and move arrows, team buttons, Bring all here, draggable window, group hotkeys (F6/F7/F8), a quick-actions wheel (middle mouse), low HP flash and sound, downed countdown tags, level-up glow and a kill feed. Parts need Bait 1.9.0. **1.6.6:** Auto (auto-revive) tick box per row.
 
 ---
 
@@ -1151,6 +1151,7 @@ A part that is off loads nothing (no patches, no chat commands); its console com
 Its XML (sounds, blocks, recipes) is switched separately: put its `include` line in a comment in each `Config/*.xml` that has one.
 
 **Changelog**
+- 1.0.1: the Butcher Block also butchers rabbits from the Tame Rabbits hutch (10 raw meat, 2 leather, 5 bone). Without Tame Rabbits it works as before. Messages say rabbits, chickens or animals to match what's in the box.
 - 1.0.0: first version. Merges Big Magic Box 1.0.0 and Butcher Block 1.0.0 with no change to what they do. Each part can be turned off on its own.
 
 ### Big Magic Box
@@ -1249,6 +1250,10 @@ into a **Butcher Block**, close it, and the server turns them into raw meat, fea
 23 feathers, 5 bone), plus your harvesting bonus: The Huntsman perk, buffs and armor (Huntsman 5 doubles it).
 The item in your hands never counts.
 
+Rabbits from the **Rabbit Hutch** in [Tame Rabbits](#tame-rabbits) (**Domestic Rabbit**) work too:
+10 raw meat, 2 leather and 5 bone each. Without Tame Rabbits installed that entry is simply skipped. Animals
+you grab by hand (wild chickens and rabbits) can't be put into any box, so they can't go in either.
+
 | Block | Recipe | Notes |
 |---|---|---|
 | Butcher Block | Workbench: 1500 forged steel, 200 mechanical parts, 500 wood, 1 hunting knife | 54 slots (9 x 6), lockable, writable. No power needed. |
@@ -1265,7 +1270,7 @@ Rules:
 
 | Setting | Values | Default |
 |---|---|---|
-| `Animals` | what it butchers, as `item:entity` pairs separated by commas | `domesticatedChicken:animalChicken` |
+| `Animals` | what it butchers, as `item:entity` pairs separated by commas; items from a mod the server doesn't run are skipped | `domesticatedChicken:animalChicken,azrDomesticRabbit:animalRabbit` |
 | `SecondsPerAnimal` | seconds per chicken; `0` does the whole box at once | `2` |
 | `UsePerks` | add the closing player's harvesting bonus (`on`/`off`) | `on` |
 | `YieldMultiplier` | extra multiplier for server balance | `1` |
