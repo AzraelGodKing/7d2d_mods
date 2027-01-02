@@ -18,7 +18,7 @@ namespace AzraelSmartBoxes.ButcherBlock;
 public class AzraelButcherBlock
 {
     public const string Tag = "[ButcherBlock]";
-    public const string Version = "1.0.0";
+    public const string Version = "1.0.1";
 
     public static bool IsServer
     {

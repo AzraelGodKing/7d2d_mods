@@ -4,10 +4,12 @@
 # Which items the block butchers, and which animal's harvest each one gives.
 # Format: item:entity, separated by commas. The yield is read from that entity's butcherHarvest drops in
 # entityclasses.xml (vanilla chicken: 10 raw meat, 23 feathers, 5 bone), so an overhaul's numbers are used.
-# domesticatedChicken is what vanilla chicken coops make.
-Animals=domesticatedChicken:animalChicken
+# domesticatedChicken is what vanilla chicken coops make. azrDomesticRabbit is what the Rabbit Hutch from
+# Azrael Tame Rabbits makes (vanilla rabbit: 10 raw meat, 2 leather, 5 bone). An item from a mod the server
+# doesn't run is skipped, so this works with or without Tame Rabbits.
+Animals=domesticatedChicken:animalChicken,azrDomesticRabbit:animalRabbit
 
-# Seconds per chicken. 0 butchers the whole box at once when it is closed.
+# Seconds per animal. 0 butchers the whole box at once when it is closed.
 SecondsPerAnimal=2
 
 # Add the harvesting bonus of the player who closed the box (The Huntsman perk, buffs, armor). Their held item

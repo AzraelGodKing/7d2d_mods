@@ -15,6 +15,7 @@ public sealed class ButcherRun
     public float NextAt;
     public int Done;
     public int Started;
+    public string Noun = "animal";
     public readonly Dictionary<int, int> Made = new Dictionary<int, int>();
 }
 
@@ -52,7 +53,7 @@ public static class Butcher
         TileEntityComposite comp = st.Parent;
         if (comp == null || comp.Owner == null || !st.ItemGrid.PlayerOwned) return;
 
-        int animals = CountAnimals(st.ItemGrid);
+        int animals = CountAnimals(st.ItemGrid, out string noun);
         if (animals == 0) return;
 
         var ppd = GameManager.Instance.persistentPlayers?.GetPlayerDataFromEntityID(entityId);
@@ -63,8 +64,9 @@ public static class Butcher
             PlayerName = ppd?.PlayerName?.DisplayName ?? ("entity " + entityId),
             NextAt = now + SettleSeconds,
             Started = animals,
+            Noun = noun,
         };
-        Tell(entityId, "Butchering " + animals + " " + Plural(animals) + "...");
+        Tell(entityId, "Butchering " + animals + " " + Plural(noun, animals) + "...");
     }
 
     public static void OnContainerOpening(TEFeatureStorage st, int entityId)
@@ -190,14 +192,20 @@ public static class Butcher
 
     // ---------------------------------------------------------------- box contents
 
-    static int CountAnimals(ItemStackGrid g)
+    // noun = "chicken" or "rabbit" when the box holds only that kind, else "animal".
+    static int CountAnimals(ItemStackGrid g, out string noun)
     {
         int n = 0;
+        noun = null;
         for (int i = 0; i < g.Length; i++)
         {
             ItemStack s = g[i];
-            if (s != null && !s.IsEmpty() && !g.IsSlotLocked(i) && ButcherConfig.ByItem.ContainsKey(s.itemValue.type)) n += s.count;
+            if (s == null || s.IsEmpty() || g.IsSlotLocked(i)) continue;
+            if (!ButcherConfig.ByItem.TryGetValue(s.itemValue.type, out ButcherAnimal a)) continue;
+            n += s.count;
+            noun = noun == null || noun == a.Noun ? a.Noun : "animal";
         }
+        noun = noun ?? "animal";
         return n;
     }
 
@@ -309,9 +317,9 @@ public static class Butcher
         int left = run.Started - run.Done;
         string text;
         if (run.Done == 0 && why == "full") text = "No room left in the Butcher Block. Take out some meat, feathers or bone.";
-        else if (why == "full") text = "Butchered " + run.Done + " " + Plural(run.Done) + ": " + made + ". The box is full, " + Math.Max(0, left) + " left.";
-        else if (why == "done") text = "Butchered " + run.Done + " " + Plural(run.Done) + ": " + made + ".";
-        else text = "Paused after " + run.Done + " " + Plural(run.Done) + ": " + made + ".";
+        else if (why == "full") text = "Butchered " + run.Done + " " + Plural(run.Noun, run.Done) + ": " + made + ". The box is full, " + Math.Max(0, left) + " left.";
+        else if (why == "done") text = "Butchered " + run.Done + " " + Plural(run.Noun, run.Done) + ": " + made + ".";
+        else text = "Paused after " + run.Done + " " + Plural(run.Noun, run.Done) + ": " + made + ".";
         if (run.Done > 0 || why == "full") Tell(run.EntityId, text);
         if (ButcherConfig.LogRuns && run.Done > 0)
             Log.Out(AzraelButcherBlock.Tag + " " + run.PlayerName + " at " + run.Pos + ": " + run.Done + " butchered (" + why + "), " + made + ".");
@@ -329,7 +337,7 @@ public static class Butcher
         return sb.Length > 0 ? sb.ToString() : "nothing";
     }
 
-    static string Plural(int n) => n == 1 ? "chicken" : "chickens";
+    static string Plural(string noun, int n) => n == 1 ? noun : noun + "s";
 
     // Toolbelt tooltip to one player, straight to their client.
     static void Tell(int entityId, string text)

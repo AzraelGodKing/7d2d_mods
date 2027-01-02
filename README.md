@@ -9,7 +9,7 @@ Small mods for 7 Days to Die. Every mod builds against **V3.5** (b16), and each 
 | [Azrael Block Guard](#azrael-block-guard) | Code (Harmony) | Server; players who fly too (for the gyro part) | 1.0.0 |
 | [Azrael Honk Sounds](#azrael-honk-sounds) | XML + Code (Harmony) | Server (sounds for everyone); players optional (own K9 clip) | 1.0.0 |
 | [Azrael Client Tweaks](#azrael-client-tweaks) | Code (Harmony) + UI | Players only | 1.0.0 |
-| [Azrael Smart Boxes](#azrael-smart-boxes) | Code (Harmony) + XML | Server only | 1.0.0 |
+| [Azrael Smart Boxes](#azrael-smart-boxes) | Code (Harmony) + XML | Server only | 1.0.1 |
 | [Azrael Project Z Fixes](#azrael-project-z-fixes) | XML only, for PROJECT Z 3.4 / 3.5 | Server only | 1.0.0 |
 | [Azrael Craftables](#azrael-craftables) | XML only | Server only | 1.0.0 |
 | [Craft From Chests](#craft-from-chests) | Code (Harmony) | Players only | 1.2.0 |
@@ -1151,6 +1151,7 @@ A part that is off loads nothing (no patches, no chat commands); its console com
 Its XML (sounds, blocks, recipes) is switched separately: put its `include` line in a comment in each `Config/*.xml` that has one.
 
 **Changelog**
+- 1.0.1: the Butcher Block also butchers rabbits from the Tame Rabbits hutch (10 raw meat, 2 leather, 5 bone). Without Tame Rabbits it works as before. Messages say rabbits, chickens or animals to match what's in the box.
 - 1.0.0: first version. Merges Big Magic Box 1.0.0 and Butcher Block 1.0.0 with no change to what they do. Each part can be turned off on its own.
 
 ### Big Magic Box
@@ -1249,6 +1250,10 @@ into a **Butcher Block**, close it, and the server turns them into raw meat, fea
 23 feathers, 5 bone), plus your harvesting bonus: The Huntsman perk, buffs and armor (Huntsman 5 doubles it).
 The item in your hands never counts.
 
+Rabbits from the **Rabbit Hutch** in [Tame Rabbits](#tame-rabbits) (**Domestic Rabbit**) work too:
+10 raw meat, 2 leather and 5 bone each. Without Tame Rabbits installed that entry is simply skipped. Animals
+you grab by hand (wild chickens and rabbits) can't be put into any box, so they can't go in either.
+
 | Block | Recipe | Notes |
 |---|---|---|
 | Butcher Block | Workbench: 1500 forged steel, 200 mechanical parts, 500 wood, 1 hunting knife | 54 slots (9 x 6), lockable, writable. No power needed. |
@@ -1265,7 +1270,7 @@ Rules:
 
 | Setting | Values | Default |
 |---|---|---|
-| `Animals` | what it butchers, as `item:entity` pairs separated by commas | `domesticatedChicken:animalChicken` |
+| `Animals` | what it butchers, as `item:entity` pairs separated by commas; items from a mod the server doesn't run are skipped | `domesticatedChicken:animalChicken,azrDomesticRabbit:animalRabbit` |
 | `SecondsPerAnimal` | seconds per chicken; `0` does the whole box at once | `2` |
 | `UsePerks` | add the closing player's harvesting bonus (`on`/`off`) | `on` |
 | `YieldMultiplier` | extra multiplier for server balance | `1` |

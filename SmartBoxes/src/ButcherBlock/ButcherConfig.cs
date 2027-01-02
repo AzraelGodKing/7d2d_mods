@@ -12,6 +12,7 @@ public sealed class ButcherAnimal
     public string ItemName;
     public string EntityName;
     public int ItemType;                                   // 0 = item not found
+    public string Noun;                                    // "chicken", "rabbit" or "animal", for messages
     public readonly List<Block.SItemDropProb> Drops = new List<Block.SItemDropProb>();
     public readonly List<int> DropTypes = new List<int>(); // item type of each drop, same order
 }
@@ -21,7 +22,8 @@ public static class ButcherConfig
     public const string HarvestTag = "butcherHarvest";
 
     public static string ModPath = "";
-    public static string AnimalsSetting = "domesticatedChicken:animalChicken";
+    public const string DefaultAnimals = "domesticatedChicken:animalChicken,azrDomesticRabbit:animalRabbit";
+    public static string AnimalsSetting = DefaultAnimals;
     public static float SecondsPerAnimal = 2f;
     public static bool UsePerks = true;
     public static float YieldMultiplier = 1f;
@@ -37,7 +39,7 @@ public static class ButcherConfig
 
     public static void Load()
     {
-        AnimalsSetting = "domesticatedChicken:animalChicken";
+        AnimalsSetting = DefaultAnimals;
         SecondsPerAnimal = 2f;
         UsePerks = true;
         YieldMultiplier = 1f;
@@ -110,7 +112,13 @@ public static class ButcherConfig
             var a = new ButcherAnimal { ItemName = pair.Substring(0, colon).Trim(), EntityName = pair.Substring(colon + 1).Trim() };
 
             ItemClass ic = ItemClass.GetItemClass(a.ItemName, true);
-            if (ic == null) { problems.Add("item '" + a.ItemName + "' does not exist"); continue; }
+            if (ic == null)
+            {
+                // Not an error: an item from another mod (azrDomesticRabbit = Azrael Tame Rabbits) that this server
+                // doesn't run. It is skipped, so the block works with or without that mod.
+                Log.Out(AzraelButcherBlock.Tag + " " + a.ItemName + " is not in this game (its mod isn't installed), skipped.");
+                continue;
+            }
             a.ItemType = ic.Id;
 
             int classId = EntityClass.FromString(a.EntityName);
@@ -131,6 +139,8 @@ public static class ButcherConfig
                 }
             }
             if (a.Drops.Count == 0) { problems.Add("entity '" + a.EntityName + "' has no " + HarvestTag + " drops"); continue; }
+            string en = a.EntityName.ToLowerInvariant();
+            a.Noun = en.Contains("chicken") ? "chicken" : en.Contains("rabbit") ? "rabbit" : "animal";
             ByItem[a.ItemType] = a;
         }
         foreach (var p in problems) Log.Warning(AzraelButcherBlock.Tag + " Animals setting: " + p + ".");
