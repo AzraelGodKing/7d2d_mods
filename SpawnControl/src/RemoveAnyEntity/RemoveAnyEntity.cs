@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using HarmonyLib;
-using AzraelSpawnControl;
+using AzraelShared;
 
 namespace AzraelSpawnControl.RemoveAnyEntity;
 

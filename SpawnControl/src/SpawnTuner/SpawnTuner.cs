@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using HarmonyLib;
-using AzraelSpawnControl;
+using AzraelShared;
 using SandboxOptions;
 
 namespace AzraelSpawnControl.SpawnTuner;

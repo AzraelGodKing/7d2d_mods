@@ -1,7 +1,7 @@
 # Zombie and Animal Bait - Client UI
 
-Optional **client side** add-on for [Zombie and Animal Bait](../Bait/README.md). Players install it; the server does not need it.
-It needs the Bait mod (1.3.0 or newer) on the server. Players without it lose nothing: the server only sends data to players whose client says hello.
+Optional **client side** add-on for [Zombie and Animal Bait](../README.md#zombie-and-animal-bait). Players install it; the server does not need it.
+It needs the Bait mod (**1.17.0** or newer) on the server for the current UI. Bait 1.3.0 is the oldest that can talk to it at all; buttons for features the server does not have yet stay blank. Players without this client mod lose nothing: the server only sends data to players whose client says hello.
 
 
 ## New in 1.11.1
