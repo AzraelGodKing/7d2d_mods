@@ -3,5 +3,5 @@
 # BigMagicBox: the sorting box (BigMagicBox/settings.txt)
 BigMagicBox=true
 
-# ButcherBlock: the chicken butcher box (ButcherBlock/settings.txt)
+# ButcherBlock: the chicken and rabbit butcher box (ButcherBlock/settings.txt)
 ButcherBlock=true
